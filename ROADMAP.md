@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The code for Phase 5 is finished on the local copy and not deployed yet. Next is Phase 6.
+- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The code for Phase 5 is finished and pushed; the test website still needs its update. Next is Phase 6.
 
 ## Decisions made
 

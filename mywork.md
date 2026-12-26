@@ -2,12 +2,12 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** Phases 1 to 4 of 9 are live on the test website. The code for Phase 5, the redesign, is finished and tested on my computer but not on the test website yet. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Status:** Phases 1 to 4 of 9 are live on the test website. The code for Phase 5, the redesign, is finished, tested and pushed. The test website still needs its update. We still need our profiles, logins and project details. The old website on Render has not changed.
 **Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phase 5 on the test website, then Phase 6 (SEO).
 
 ## 26 December 2026
 
-### Phase 5: Redesign (finished, not on the test website yet)
+### Phase 5: Redesign (finished and pushed; test website update pending)
 
 **On the website**
 - One light design on every public page: one blue, one font, the same buttons, cards and forms
