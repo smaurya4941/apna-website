@@ -28,14 +28,16 @@ bash ~/apna-website-app/deploy/hostinger.sh
 
 ## Email and automatic tasks (once)
 
-1. hPanel > Emails: create a mailbox on our domain, for example `hello@…`. Emails sent under other addresses, such as Gmail, are refused or land in spam.
-2. Run this and enter the mailbox and its password. Both stay in `.env` on the server:
+1. Choose the address the website sends from:
+   - **Gmail (used now):** turn on 2-Step Verification for the account, then create an app password at https://myaccount.google.com/apppasswords. The normal Gmail password does not work.
+   - **A mailbox on our own domain** (hPanel > Emails) looks more professional and is better for the launch.
+2. Run this and enter the address and its password. Both stay in `.env` on the server:
 
    ```bash
    bash ~/apna-website-app/deploy/hostinger.sh mail
    ```
 
-3. hPanel > Advanced > Cron Jobs: add the line the script prints at the end of an update, for every minute.
+3. hPanel > Advanced > Cron Jobs: choose **PHP**, enter `apna-website-app/artisan schedule:run` and run it every minute. Leave the jobs of other websites alone.
 4. Admin panel > Company settings: enter who gets the alerts, save, and press **Send a test email**. "Email" and "Automatic tasks" must both be green.
 5. Send a test enquiry from the contact page. The alert should arrive within a minute.
 

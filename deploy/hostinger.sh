@@ -65,10 +65,21 @@ if [ "${1:-}" = "mail" ]; then
     cd "$APP_DIR"
     [ -f "$INSTALLED" ] || fail "Install the website first: run this script without \"mail\"."
 
-    echo "Create the mailbox first in hPanel: Emails. The website sends its emails from there."
-    ask MAILBOX "Email address of the mailbox"
-    ask_secret MAILBOX_PASS "Password of the mailbox"
-    ask MAIL_SERVER "Mail server" "smtp.hostinger.com"
+    echo "The website sends its emails from this address: a Gmail account or a mailbox from hPanel."
+    ask MAILBOX "Email address"
+    case "$MAILBOX" in
+        *@gmail.com)
+            echo "Gmail needs an app password, not your normal one: https://myaccount.google.com/apppasswords"
+            ask_secret MAILBOX_PASS "App password, 16 letters"
+            MAILBOX_PASS="${MAILBOX_PASS// /}"
+            [ "${#MAILBOX_PASS}" -eq 16 ] || fail "An app password has 16 letters. Nothing was changed."
+            MAIL_SERVER="smtp.gmail.com"
+            ;;
+        *)
+            ask_secret MAILBOX_PASS "Password of the mailbox"
+            ask MAIL_SERVER "Mail server" "smtp.hostinger.com"
+            ;;
+    esac
 
     set_env MAIL_MAILER smtp
     set_env MAIL_SCHEME smtps
@@ -196,9 +207,9 @@ artisan view:cache
 
 cat <<CRON
 
-If you have not done it yet, add this cron job in hPanel (Advanced > Cron Jobs, custom, every minute):
+If you have not done it yet, add this cron job in hPanel (Advanced > Cron Jobs, type PHP, every minute):
 
-* * * * * cd $APP_DIR && $PHP artisan schedule:run >/dev/null 2>&1
+${APP_DIR#"$HOME"/}/artisan schedule:run
 
 It sends failed emails again and publishes scheduled posts.
 Company settings in the admin panel shows whether it is running.

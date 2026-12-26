@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. The code for Phases 6 and 7 is finished and tested on a local copy, but is not on the test website yet.
+- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. Phase 6 is live there too. Phase 7 finished on 26 December 2026: a test enquiry on the test website reached our inbox within a minute.
 
 ## Decisions made
 
@@ -180,7 +180,7 @@ Site-wide tasks:
 - [x] Publish scheduled posts automatically
 - [x] Add security headers and review login protection
 - [x] Tests for the contact form, estimator, admin access and roles
-- [ ] **(team)** On the server: create a mailbox, connect it and add the cron job (steps in `deploy/README.md`)
+- [x] **(team)** On the server: connect Gmail and add the cron job (steps in `deploy/README.md`)
 
 **Done when:** a test enquiry reaches our inbox within a minute, and every admin page is blocked for visitors.
 

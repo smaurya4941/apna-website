@@ -2,12 +2,12 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** The code for Phases 1 to 5 of 9 is finished and live on the test website. Phases 6 (SEO) and 7 (leads and security) are finished on a local copy and still have to go to the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phases 6 and 7 on the test website and connect a mailbox, then Phase 8 (launch).
+**Status:** The code for Phases 1 to 7 of 9 is finished and live on the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** Phase 8 (launch).
 
 ## 26 December 2026
 
-### Phase 7: Leads and security (finished, not on the test website yet)
+### Phase 7: Leads and security (done, live on the test website)
 
 **Enquiries**
 - We get an email for every enquiry, and "Reply" goes straight to the customer. The customer gets a confirmation
@@ -30,9 +30,9 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Setup for the team:** after pulling, run `php artisan migrate`. On the server, follow "Email and automatic tasks" in [deploy/README.md](deploy/README.md) once.
 
-**Tested:** all 161 automated tests pass. On a local copy in Chrome, an enquiry with a file reached a test mail receiver, and the lead was assigned and deleted. The database changes were also checked on MySQL. Still to do: a real email from the test website.
+**Tested:** all 161 automated tests pass. On a local copy in Chrome, an enquiry with a file reached a test mail receiver, and the lead was assigned and deleted. The database changes were also checked on MySQL. On the test website, a real enquiry reached our Gmail inbox and the customer within a minute, and the automatic tasks run every minute. A file upload there is still to be tried.
 
-### Phase 6: SEO (finished, not on the test website yet)
+### Phase 6: SEO (live on the test website)
 
 **On the website**
 - Every page tells Google its one correct address, and shows a title, text and picture when shared on WhatsApp, LinkedIn or Facebook
