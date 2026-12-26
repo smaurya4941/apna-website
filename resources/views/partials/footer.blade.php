@@ -10,7 +10,7 @@
             <div>
                 <a href="{{ route('home') }}" aria-label="{{ config('company.name') }} home"><x-application-logo inverse tagline /></a>
                 <p class="text-slate-400 text-xs sm:text-sm mt-2 max-w-sm leading-relaxed">
-                    Website and app development, SEO, CRM, school management and website optimization.
+                    Websites, mobile apps, custom software, SEO and digital marketing.
                 </p>
             </div>
 
@@ -54,8 +54,8 @@
                 </h4>
                 <ul class="space-y-1.5 text-xs sm:text-sm text-slate-400">
                     <li><a href="{{ route('services.index') }}" class="hover:text-blue-400 transition-colors font-medium text-slate-300">All Services</a></li>
-                    @foreach ($allServices as $service)
-                        <li><a href="{{ route('services.show', $service) }}" class="hover:text-blue-400 transition-colors">{{ $service->title }}</a></li>
+                    @foreach ($serviceGroups as $group)
+                        <li><a href="{{ route('services.index') }}#{{ $group->slug }}" class="hover:text-blue-400 transition-colors">{{ $group->name }}</a></li>
                     @endforeach
                 </ul>
             </div>
@@ -68,7 +68,7 @@
                 <ul class="space-y-1.5 text-xs sm:text-sm text-slate-400">
                     <li><a href="{{ route('about') }}" class="hover:text-blue-400 transition-colors">About Us</a></li>
                     <li><a href="{{ route('team') }}" class="hover:text-blue-400 transition-colors">Our Team</a></li>
-                    <li><a href="{{ route('portfolio') }}" class="hover:text-blue-400 transition-colors">Case Studies</a></li>
+                    <li><a href="{{ route('portfolio') }}" class="hover:text-blue-400 transition-colors">Our Work</a></li>
                     <li><a href="{{ route('estimator') }}" class="hover:text-blue-400 transition-colors">Cost Estimator</a></li>
                     <li><a href="{{ route('blog.index') }}" class="hover:text-blue-400 transition-colors">Tech Blog</a></li>
                     <li><a href="{{ route('testimonials.index') }}" class="hover:text-blue-400 transition-colors">Client Reviews</a></li>

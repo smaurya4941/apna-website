@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Portfolio')
+@section('title', 'Our Work')
 @section('meta_description', 'See projects by ' . config('company.name') . ': school management, inventory, attendance, healthcare, AI and e-commerce systems.')
 
 @section('content')

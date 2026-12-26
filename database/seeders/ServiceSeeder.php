@@ -36,9 +36,12 @@ class ServiceSeeder extends Seeder
             ])->id;
         }
 
+        $pages = require __DIR__.'/data/service-pages.php';
+
         foreach (require __DIR__.'/data/services.php' as $index => $service) {
             Service::create([
                 ...Arr::except($service, 'category'),
+                ...Arr::except($pages[$service['slug']], 'faqs'),
                 'service_category_id' => $ids[$service['category']],
                 'sort_order' => $index + 1,
             ]);

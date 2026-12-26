@@ -39,15 +39,16 @@ class PageController extends Controller
 
     public function services(): View
     {
-        return view('pages.services.index', ['services' => Service::listed()]);
+        return view('pages.services.index', ['categories' => Service::grouped()]);
     }
 
     public function service(Service $service): View
     {
         abort_unless($service->is_published, 404);
 
-        return view($service->viewName(), [
-            'service' => $service,
+        return view('pages.services.show', [
+            'service' => $service->load('category'),
+            'projects' => $service->projects()->published()->ordered()->with('industry')->take(3)->get(),
             'relatedServices' => $service->related(),
             'faqs' => $service->faqs()->published()->ordered()->get(),
         ]);
@@ -65,7 +66,10 @@ class PageController extends Controller
     {
         abort_unless($project->is_published, 404);
 
-        $project->load(['industry', 'technologies', 'images']);
+        $project->load([
+            'industry', 'technologies', 'images',
+            'services' => fn ($query) => $query->published()->ordered(),
+        ]);
 
         // Projects from the same industry first, then the normal order.
         $relatedProjects = Project::published()->ordered()
@@ -109,7 +113,7 @@ class PageController extends Controller
         $services = Service::listed();
 
         return view('pages.contact', [
-            'services' => $services,
+            'categories' => Service::grouped(),
             'selectedService' => $services->firstWhere('slug', $request->string('service')->toString())?->title,
         ]);
     }

@@ -80,7 +80,6 @@ class ServiceController extends Controller
         return view('admin.services.form', [
             'service' => $service,
             'categories' => ServiceCategory::query()->ordered()->pluck('name', 'id'),
-            'templates' => Service::templates(),
             'icons' => ServiceIcons::all(),
             'currentIcon' => ServiceIcons::keyOf($service->icon),
         ]);
@@ -94,6 +93,9 @@ class ServiceController extends Controller
 
         return [
             ...Arr::except($details, 'icon'),
+            // Empty steps bring back the standard process.
+            'features' => $details['features'] ?: null,
+            'process' => $details['process'] ?: null,
             // No choice means: keep the icon the service already has.
             ...($icon ? ['icon' => ServiceIcons::all()[$icon]['svg']] : []),
         ];

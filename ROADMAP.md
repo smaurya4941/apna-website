@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. Phase 3 is built; it still needs the team's profiles and logins.
+- Progress: Phases 1 and 2 finished on 26 December 2026. Phase 3 is built; it still needs the team's profiles and logins. The code for Phase 4 is built; the project stories still need details from the team.
 
 ## Decisions made
 
@@ -105,9 +105,11 @@ Move content out of the code and into well-structured tables. All changes are ma
 | SEO | SEO services, website optimization |
 | Digital Marketing | Google and Meta ads, social media marketing |
 
-- [ ] Build one shared layout for service pages: what we do, benefits, process, related work, FAQs, contact
-- [ ] Write the missing pages: MERN, WordPress, e-commerce, desktop applications, digital marketing
-- [ ] Redirect any page address that changes
+- [x] Build one shared layout for service pages: what we do, benefits, process, related work, FAQs, contact
+- [x] Write the missing pages: MERN, WordPress, e-commerce, desktop applications, digital marketing (Google and Meta ads, social media marketing). Android and iOS share the App Development page
+- [x] New menu, and a Services page grouped by the five service groups
+- [x] Service pages and projects link to each other
+- [x] Redirect any page address that changes (no address changed in this phase; changes made in the admin panel redirect automatically)
 - [ ] Write the full case study for each project (Smart Attendance, Blood Donation Matcher and Dynamic Pricing still need their problem and solution text)
 - [x] Fix the project filters (done in Phase 2)
 - [ ] **(team)** For each project: real screenshots, the problem, what we built, technologies, results we can support, and client permission

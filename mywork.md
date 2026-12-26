@@ -2,12 +2,30 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** Phases 1 and 2 of 9 are finished, and Phase 3 is built. All three are pushed to `smaurya4941/apna-website`. The live site has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** add our profiles and logins, then Phase 4, services and content.
+**Status:** Phases 1 and 2 of 9 are finished, and Phase 3 is built. All three are live on the test website. Phase 4 is built and pushed, and is not on the test website yet. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phase 4 on the test website, and collect our profiles and project details.
 
 ## 26 December 2026
 
-### Phase 3: Team page and admin panel (built, pushed)
+### Phase 4: Services and content (built, pushed)
+
+**On the website**
+- Six new service pages: MERN stack, WordPress, e-commerce, desktop applications, Google and Meta ads, and social media marketing. We now have 13
+- All service pages share one design: what we do, benefits, how we work, related work, FAQs and contact
+- The Services page is grouped into our five service groups
+- New menu: Home, Services, Work, Team, About, Blog, Contact and a "Get a Quote" button. The estimator opens from that button; reviews are linked in the footer
+- Service pages show related projects, and project pages link back to their services
+
+**In the admin panel**
+- All text on a service page can be edited under Services: heading, introduction, what we do and steps. Questions are under FAQs
+
+**Still needed:** real details for the projects. The Projects list in the admin panel shows what is missing for each one
+
+**Setup for the team:** after pulling, run `php artisan migrate`. It adds the new pages and does not overwrite changes made in the admin panel.
+
+**Tested:** all 117 automated tests pass, plus browser checks on phone, tablet and desktop sizes.
+
+### Phase 3: Team page and admin panel (live on the test website)
 
 **On the website**
 - New Team page at `/team`, linked in the menu, footer and sitemap. Initials show where there is no photo, and an empty designation stays hidden

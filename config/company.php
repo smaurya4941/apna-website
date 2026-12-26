@@ -17,7 +17,7 @@ use App\Support\CompanyDetails;
 return CompanyDetails::withLinks([
     'name' => env('APP_NAME', 'Apna Developer'),
     'tagline' => env('COMPANY_TAGLINE', 'Think Smart. Build Beyond.'),
-    'description' => 'We design and build websites, web applications and mobile apps, and help businesses grow with SEO.',
+    'description' => 'We design and build websites, web applications and mobile apps, and help businesses grow with SEO and digital marketing.',
 
     'email' => env('COMPANY_EMAIL', 'smaurya4941@gmail.com'),
     'phone' => env('COMPANY_PHONE', '+91 93050 32850'),

@@ -28,7 +28,9 @@ class SiteBrandingTest extends TestCase
             '/', '/about', '/team', '/services', '/services/laravel-development', '/services/crm-development',
             '/services/seo-services', '/services/business-website-development',
             '/services/school-management-software', '/services/website-optimization',
-            '/services/app-development', '/portfolio', '/portfolio/school-management-system',
+            '/services/app-development', '/services/mern-stack-development', '/services/wordpress-development',
+            '/services/ecommerce-development', '/services/desktop-application-development',
+            '/services/google-meta-ads', '/services/social-media-marketing', '/portfolio', '/portfolio/school-management-system',
             '/contact', '/project-estimator', '/testimonials', '/blog', '/login',
         ];
 

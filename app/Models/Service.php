@@ -8,22 +8,30 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 
 class Service extends Model
 {
     use Publishable;
 
     protected $fillable = [
-        'service_category_id', 'title', 'slug', 'summary', 'body', 'template', 'icon', 'benefits',
+        'service_category_id', 'title', 'slug', 'headline', 'summary', 'intro', 'body', 'icon', 'benefits', 'features', 'process',
         'base_price', 'base_weeks', 'meta_title', 'meta_description', 'og_image',
         'sort_order', 'is_featured', 'is_published',
+    ];
+
+    public const STANDARD_PROCESS = [
+        ['title' => 'Understand', 'text' => 'We discuss your goals, users and current way of working, then agree on the scope and cost before work starts.'],
+        ['title' => 'Design', 'text' => 'You review the main screens or a prototype, so changes are made while they are still easy.'],
+        ['title' => 'Build and test', 'text' => 'We build in stages, show you progress along the way and test on real devices.'],
+        ['title' => 'Launch and support', 'text' => 'We put it live, show your team how to use it and stay available for fixes and improvements.'],
     ];
 
     protected function casts(): array
     {
         return [
             'benefits' => 'array',
+            'features' => 'array',
+            'process' => 'array',
             'base_price' => 'integer',
             'base_weeks' => 'integer',
             'is_featured' => 'boolean',
@@ -63,7 +71,20 @@ class Service extends Model
      */
     public static function listed(): Collection
     {
-        return once(fn () => static::query()->published()->ordered()->get());
+        return once(fn () => static::query()->published()->ordered()->with('category')->get());
+    }
+
+    /**
+     * The published services by category, in category order. Each category has its "services" loaded.
+     *
+     * @return Collection<int, ServiceCategory>
+     */
+    public static function grouped(): Collection
+    {
+        $groups = static::listed()->groupBy('service_category_id')
+            ->map(fn (Collection $services) => (clone $services->first()->category)->setRelation('services', $services));
+
+        return Collection::make($groups->sortBy('sort_order')->values());
     }
 
     /**
@@ -80,30 +101,18 @@ class Service extends Model
             ->values();
     }
 
-    /**
-     * Hand-built pages an editor can choose from.
-     *
-     * @return array<string, string>
-     */
-    public static function templates(): array
-    {
-        return collect(glob(resource_path('views/pages/services/*.blade.php')) ?: [])
-            ->map(fn (string $file) => basename($file, '.blade.php'))
-            ->reject(fn (string $name) => in_array($name, ['index', 'show'], true))
-            ->mapWithKeys(fn (string $name) => [$name => strlen($name) <= 3 ? Str::upper($name) : Str::headline($name)])
-            ->all();
-    }
-
     public function hasEstimate(): bool
     {
         return $this->base_price !== null && $this->base_weeks !== null;
     }
 
-    /** The hand-built page for this service, or the standard one. */
-    public function viewName(): string
+    /**
+     * How we work on this service, or the standard steps when it has none of its own.
+     *
+     * @return list<array{title: string, text?: ?string}>
+     */
+    public function processSteps(): array
     {
-        $custom = "pages.services.{$this->template}";
-
-        return $this->template && view()->exists($custom) ? $custom : 'pages.services.show';
+        return $this->process ?: self::STANDARD_PROCESS;
     }
 }

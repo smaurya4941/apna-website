@@ -126,7 +126,8 @@ class AdminContentTest extends TestCase
 
         $this->post('/admin/services', [...$data, 'base_weeks' => ''])->assertSessionHasErrors('base_weeks');
         $this->post('/admin/services', [...$data, 'icon' => '<script>'])->assertSessionHasErrors('icon');
-        $this->post('/admin/services', [...$data, 'template' => '../../admin/dashboard'])->assertSessionHasErrors('template');
+        $this->post('/admin/services', [...$data, 'features' => [['title' => '', 'text' => 'No title']]])->assertSessionHasErrors('features.0.title');
+        $this->post('/admin/services', [...$data, 'process' => [['title' => 'A', 'icon' => 'x']]])->assertSessionHasErrors('process.0');
         $this->post('/admin/services', $data)->assertSessionHasNoErrors();
 
         $service = Service::firstWhere('slug', 'shop-development');
@@ -155,14 +156,39 @@ class AdminContentTest extends TestCase
     public function test_saving_an_unchanged_service_keeps_its_content(): void
     {
         $service = Service::firstWhere('slug', 'crm-development');
-        $before = $service->only(['title', 'summary', 'template', 'icon', 'benefits', 'base_price', 'meta_title', 'meta_description']);
+        $before = $service->only(['title', 'headline', 'summary', 'intro', 'body', 'icon', 'benefits', 'features', 'process', 'base_price', 'meta_title', 'meta_description']);
 
         $this->put(route('admin.services.update', $service), [
-            ...collect($before)->except('icon')->all(), 'icon' => '', 'slug' => $service->slug,
+            // A form sends nothing for a list without rows.
+            ...collect($before)->except('icon')->reject(fn ($value) => $value === null)->all(), 'icon' => '', 'slug' => $service->slug,
             'service_category_id' => $service->service_category_id, 'base_weeks' => $service->base_weeks, 'is_published' => '1',
         ])->assertSessionHasNoErrors();
 
         $this->assertSame($before, $service->fresh()->only(array_keys($before)));
+    }
+
+    public function test_service_page_text_comes_from_the_form(): void
+    {
+        $service = Service::firstWhere('slug', 'seo-services');
+        $data = ['title' => 'SEO', 'slug' => 'seo-services', 'summary' => 'Card text.', 'service_category_id' => $service->service_category_id, 'is_published' => '1'];
+
+        $this->put(route('admin.services.update', $service), [...$data,
+            'headline' => 'Be <found>', 'intro' => 'Opening text.',
+            'features' => [['title' => 'Audits', 'text' => 'Full check.'], ['title' => '', 'text' => '']],
+            'process' => [['title' => 'Only step', 'text' => '']],
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame([['title' => 'Audits', 'text' => 'Full check.']], $service->fresh()->features);
+        $this->get('/services/seo-services')->assertOk()
+            ->assertSeeInOrder(['Be <found>', 'Opening text.', 'Audits', 'Full check.', 'Only step'])
+            ->assertDontSee('Launch and support');
+
+        // Everything cleared: the title, summary and standard steps take over.
+        $this->put(route('admin.services.update', $service), [...$data, 'headline' => '', 'intro' => ''])->assertSessionHasNoErrors();
+        $this->assertNull($service->fresh()->process);
+        $this->get('/services/seo-services')->assertOk()
+            ->assertSeeInOrder(['Card text.', 'How we work', 'Launch and support'])
+            ->assertDontSee('What we do');
     }
 
     public function test_project_from_form_to_case_study(): void

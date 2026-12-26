@@ -24,6 +24,19 @@ trait CleansContentInput
             : $values]);
     }
 
+    /** Drops the empty rows of a repeating title and text field. */
+    protected function prepareTitledList(string $key): void
+    {
+        $rows = $this->input($key, []);
+
+        $this->merge([$key => is_array($rows)
+            ? array_values(array_filter(
+                $rows,
+                fn ($row) => ! is_array($row) || filled($row['title'] ?? null) || filled($row['text'] ?? null),
+            ))
+            : $rows]);
+    }
+
     protected function prepareCheckboxes(string ...$keys): void
     {
         foreach ($keys as $key) {

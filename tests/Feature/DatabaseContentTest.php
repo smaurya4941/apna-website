@@ -45,7 +45,7 @@ class DatabaseContentTest extends TestCase
 
         $this->assertSame($before, $count());
         $this->assertDatabaseHas('services', ['title' => 'Edited in admin']);
-        $this->assertSame([5, 7, 6, 4], [ServiceCategory::count(), Service::count(), Project::count(), TeamMember::count()]);
+        $this->assertSame([5, 13, 6, 4], [ServiceCategory::count(), Service::count(), Project::count(), TeamMember::count()]);
         $this->assertSame(5, Testimonial::where('is_sample', true)->count());
         $this->assertTrue(User::first()->isAdmin());
     }
@@ -63,7 +63,51 @@ class DatabaseContentTest extends TestCase
         }
     }
 
-    public function test_service_without_a_custom_page_uses_the_standard_page(): void
+    public function test_every_service_page_has_all_its_sections(): void
+    {
+        foreach (Service::all() as $service) {
+            $this->get(route('services.show', $service))
+                ->assertOk()
+                ->assertSeeInOrder([$service->headline, $service->intro, $service->benefits[0], 'What we do', $service->features[0]['title'],
+                    'How we work', $service->processSteps()[0]['title'], 'Frequently asked questions', $service->faqs()->first()->question, 'Related services'])
+                ->assertSee(route('contact', ['service' => $service->slug]));
+        }
+    }
+
+    public function test_services_page_groups_every_service(): void
+    {
+        $page = $this->get('/services')->assertOk()
+            ->assertSeeInOrder(['id="web-development"', 'id="mobile-apps"', 'id="desktop-custom-software"', 'id="seo"', 'id="digital-marketing"'], false);
+
+        foreach (Service::all() as $service) {
+            $page->assertSee(route('services.show', $service));
+        }
+    }
+
+    public function test_services_and_projects_link_to_each_other(): void
+    {
+        $this->get('/services/laravel-development')
+            ->assertSee('/portfolio/inventory-management-system')
+            ->assertDontSee('/portfolio/school-management-system');
+        $this->get('/services/wordpress-development')->assertDontSee('Related work');
+        $this->get('/portfolio/inventory-management-system')
+            ->assertSee('/services/laravel-development')
+            ->assertSee('/contact?service=laravel-development');
+
+        Project::firstWhere('slug', 'inventory-management-system')->update(['is_published' => false]);
+        $this->get('/services/laravel-development')->assertDontSee('/portfolio/inventory-management-system');
+    }
+
+    public function test_menu_has_the_agreed_links(): void
+    {
+        $header = str($this->get('/about')->getContent())->between('<header', '</header>');
+
+        preg_match_all('/<a [^>]*>\s*([\w ]+?)\s*<\/a>/', $header, $links);
+        $this->assertSame(['Home', 'Services', 'Work', 'Team', 'About', 'Blog', 'Contact', 'Get a Quote'], $links[1]);
+        $this->assertSame(1, $header->substrCount('aria-current="page"'));
+    }
+
+    public function test_service_with_only_a_summary_and_text_opens(): void
     {
         $service = Service::create([
             'service_category_id' => ServiceCategory::firstWhere('slug', 'digital-marketing')->id,

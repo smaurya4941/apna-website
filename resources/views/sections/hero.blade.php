@@ -47,7 +47,7 @@
 
             <!-- Key numbers -->
             <dl class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-slate-300/70">
-                @foreach ([['6+', 'Projects delivered'], ['10+', 'Technologies'], [$allServices->count(), 'Core services']] as [$value, $label])
+                @foreach ([['6+', 'Projects delivered'], ['10+', 'Technologies'], [$serviceGroups->sum(fn ($group) => $group->services->count()), 'Services']] as [$value, $label])
                     <div class="flex flex-col-reverse">
                         <dt class="text-xs sm:text-sm text-slate-600 font-medium mt-1">{{ $label }}</dt>
                         <dd class="text-2xl sm:text-3xl font-bold text-dark">{{ $value }}</dd>

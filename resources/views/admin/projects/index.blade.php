@@ -3,7 +3,7 @@
 @section('title', 'Projects')
 
 @section('content')
-    <x-admin.header title="Projects" text="Case studies on the Portfolio page, in this order. The homepage shows the first three marked for it.">
+    <x-admin.header title="Projects" text="Case studies on the Work page, in this order. The homepage shows the first three marked for it.">
         <a href="{{ route('admin.projects.create') }}" class="admin-button">Add project</a>
     </x-admin.header>
 

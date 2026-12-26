@@ -1,15 +1,16 @@
-@props([
-    'title',
-    'category',
-    'image' => 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
-])
+@props(['project'])
 
-<div class="group relative overflow-hidden rounded-xl bg-slate-100 shadow-sm">
-    <img src="{{ $image }}" alt="{{ $title }}" class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500">
-    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <div class="absolute bottom-0 left-0 right-0 p-6">
-            <span class="text-accent text-sm font-semibold tracking-wider uppercase mb-1 block">{{ $category }}</span>
-            <h3 class="text-xl font-bold text-white font-manrope">{{ $title }}</h3>
-        </div>
-    </div>
-</div>
+<a href="{{ route('portfolio.details', $project) }}" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <span class="block h-48 overflow-hidden bg-slate-100">
+        @if ($project->cover_url)
+            <img src="{{ $project->cover_url }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105">
+        @endif
+    </span>
+    <span class="flex flex-1 flex-col p-6">
+        @if ($project->industry)
+            <span class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">{{ $project->industry->name }}</span>
+        @endif
+        <h3 class="text-xl font-bold text-dark transition-colors group-hover:text-primary">{{ $project->title }}</h3>
+        <span class="mt-2 text-slate-600">{{ $project->summary }}</span>
+    </span>
+</a>

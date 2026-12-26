@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Faq;
+use App\Models\Service;
 use Illuminate\Database\Seeder;
 
 class FaqSeeder extends Seeder
@@ -27,6 +28,14 @@ class FaqSeeder extends Seeder
 
         foreach ($faqs as $question => $answer) {
             Faq::create(['question' => $question, 'answer' => $answer, 'sort_order' => ++$order]);
+        }
+
+        $services = Service::pluck('id', 'slug');
+
+        foreach (require __DIR__.'/data/service-pages.php' as $slug => $page) {
+            foreach (isset($services[$slug]) ? $page['faqs'] : [] as $question => $answer) {
+                Faq::create(['service_id' => $services[$slug], 'question' => $question, 'answer' => $answer, 'sort_order' => ++$order]);
+            }
         }
     }
 }

@@ -12,13 +12,16 @@
                 <x-admin.select name="service_category_id" label="Category" :value="$service->service_category_id" :options="$categories" placeholder="Choose a category" required />
             </div>
             <x-admin.input name="slug" label="Page address" :value="$service->slug" maxlength="150" :hint="url('/services').'/… Leave empty to make it from the title. After a change, the old address redirects to the new one.'" />
-            <x-admin.textarea name="summary" label="Summary" :value="$service->summary" rows="3" required maxlength="500" hint="Shown on cards and at the top of the standard page." />
-            <x-admin.repeater name="benefits" label="Key benefits" :rows="$service->benefits" add="Add benefit" placeholder="For example: Faster loading pages" hint="Cards show these as short bullet points." />
+            <x-admin.textarea name="summary" label="Summary" :value="$service->summary" rows="3" required maxlength="500" hint="Used on the Services page and in Google when the fields below are empty." />
+            <x-admin.repeater name="benefits" label="Key benefits" :rows="$service->benefits" add="Add benefit" placeholder="For example: Faster loading pages" hint="Short bullet points on the cards and at the top of the page. Three work best." />
         </x-admin.card>
 
-        <x-admin.card title="Page">
-            <x-admin.select name="template" label="Page design" :value="$service->template" :options="$templates" placeholder="Standard page" hint="The other designs were built by hand: their texts are in the code, and they do not show the text below." />
-            <x-admin.textarea name="body" label="Page text" :value="$service->body" rows="10" maxlength="20000" hint="Plain text for the standard page. Line breaks are kept." />
+        <x-admin.card title="Service page" text="Empty parts are left out of the page. Questions are added under FAQs, and related work in each project.">
+            <x-admin.input name="headline" label="Main heading" :value="$service->headline" maxlength="120" hint="Leave empty to use the title. Include the words customers search for." />
+            <x-admin.textarea name="intro" label="Introduction" :value="$service->intro" rows="3" maxlength="600" hint="Shown under the heading. Leave empty to use the summary." />
+            <x-admin.repeater name="features" label="What we do" :rows="$service->features" :fields="['title' => 'Title', 'text' => 'Short description']" add="Add item" />
+            <x-admin.textarea name="body" label="More text" :value="$service->body" rows="6" maxlength="20000" hint="Optional plain text below “What we do”. Line breaks are kept." />
+            <x-admin.repeater name="process" label="How we work" :rows="$service->process" :fields="['title' => 'Step', 'text' => 'Short description']" :max="6" add="Add step" :hint="'Leave empty to show our standard steps: '.implode(', ', array_column(\App\Models\Service::STANDARD_PROCESS, 'title')).'.'" />
         </x-admin.card>
 
         <x-admin.card title="Google listing" text="Optional. The title and summary are used when these are empty.">

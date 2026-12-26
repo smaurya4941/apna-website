@@ -16,18 +16,10 @@ class ProjectRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->prepareSlug();
+        $this->prepareTitledList('features');
         $this->prepareTextList('results');
         $this->prepareTextList('technologies');
         $this->prepareCheckboxes('is_published', 'is_featured');
-
-        $features = $this->input('features', []);
-
-        if (is_array($features)) {
-            $this->merge(['features' => array_values(array_filter(
-                $features,
-                fn ($row) => ! is_array($row) || filled($row['title'] ?? null) || filled($row['text'] ?? null),
-            ))]);
-        }
     }
 
     /** @return array<string, mixed> */
