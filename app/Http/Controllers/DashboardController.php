@@ -2,15 +2,36 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogPost;
+use App\Models\Faq;
 use App\Models\Lead;
 use App\Models\LeadTimeline;
+use App\Models\Project;
+use App\Models\Service;
+use App\Models\TeamMember;
+use App\Models\Testimonial;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Editors work on content only, so they do not see customer data.
+        if ($request->user()->cannot('admin-only')) {
+            return view('admin.content-dashboard', [
+                'counts' => [
+                    'team' => TeamMember::count(),
+                    'services' => Service::count(),
+                    'projects' => Project::count(),
+                    'faqs' => Faq::count(),
+                    'posts' => BlogPost::count(),
+                    'testimonials' => Testimonial::count(),
+                ],
+            ]);
+        }
+
         $totalLeads = Lead::count();
         $newLeads = Lead::where('status', 'New')->count();
         $activeDiscussions = Lead::whereIn('status', ['Contacted', 'Discovery Scheduled', 'Proposal Sent', 'Negotiation'])->count();

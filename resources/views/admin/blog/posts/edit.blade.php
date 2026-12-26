@@ -80,7 +80,7 @@
                     <label for="featured_image" class="block text-sm font-medium text-gray-700 mb-1">Featured Image</label>
                     @if($post->featured_image)
                         <div class="mb-2">
-                            <img src="{{ Storage::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-32 object-cover rounded-md">
+                            <img src="{{ \App\Support\Media::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-32 object-cover rounded-md">
                         </div>
                     @endif
                     <input type="file" name="featured_image" id="featured_image" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 border py-1 px-1 rounded-md">

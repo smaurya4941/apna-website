@@ -76,6 +76,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Times are stored in UTC; the admin panel shows them in this timezone.
+    'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Asia/Kolkata'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

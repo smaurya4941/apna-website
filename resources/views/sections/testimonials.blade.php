@@ -75,11 +75,7 @@
                             <div class="w-20 h-20 sm:w-32 sm:h-32 md:w-48 md:h-48 flex-shrink-0 relative">
                                 <div class="absolute inset-0 bg-blue-600 rounded-full blur-xl opacity-20"></div>
                                 @if($testimonial->photo)
-                                    @if(Str::startsWith($testimonial->photo, 'http'))
-                                        <img class="w-full h-full rounded-full object-cover border-4 border-white relative z-10 shadow-lg" src="{{ $testimonial->photo }}" alt="{{ $testimonial->client_name }}">
-                                    @else
-                                        <img class="w-full h-full rounded-full object-cover border-4 border-white relative z-10 shadow-lg" src="{{ Storage::url($testimonial->photo) }}" alt="{{ $testimonial->client_name }}">
-                                    @endif
+                                        <img class="w-full h-full rounded-full object-cover border-4 border-white relative z-10 shadow-lg" src="{{ \App\Support\Media::url($testimonial->photo) }}" alt="{{ $testimonial->client_name }}">
                                 @else
                                     <div class="w-full h-full rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-4xl border-4 border-white relative z-10 shadow-lg">
                                         {{ substr($testimonial->client_name, 0, 1) }}

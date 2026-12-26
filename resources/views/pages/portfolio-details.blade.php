@@ -88,7 +88,7 @@
                                     <svg class="w-6 h-6 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                                     <div>
                                         <strong class="block text-slate-800">{{ $feature['title'] }}</strong>
-                                        <span class="text-sm text-slate-600">{{ $feature['text'] }}</span>
+                                        <span class="text-sm text-slate-600">{{ $feature['text'] ?? '' }}</span>
                                     </div>
                                 </li>
                                 @endforeach
@@ -123,6 +123,23 @@
             <!-- Right Column: Sidebar -->
             <div class="lg:col-span-4 space-y-8">
                 
+                @if ($project->client_name || $project->completed_on || $project->live_url)
+                <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+                    <h3 class="mb-4 text-2xl font-bold text-slate-800">Project Details</h3>
+                    <dl class="space-y-3 text-slate-600">
+                        @if ($project->client_name)
+                            <div><dt class="text-sm font-semibold text-slate-800">Client</dt><dd>{{ $project->client_name }}</dd></div>
+                        @endif
+                        @if ($project->completed_on)
+                            <div><dt class="text-sm font-semibold text-slate-800">Completed</dt><dd>{{ $project->completed_on->format('F Y') }}</dd></div>
+                        @endif
+                    </dl>
+                    @if ($project->live_url)
+                        <a href="{{ $project->live_url }}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex font-semibold text-primary hover:underline">Visit the live website</a>
+                    @endif
+                </div>
+                @endif
+
                 <!-- Technology Stack -->
                 <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 transition-colors">
                     <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">

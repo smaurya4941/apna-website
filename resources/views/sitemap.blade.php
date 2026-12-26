@@ -13,6 +13,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>{{ route('team') }}</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>{{ route('portfolio') }}</loc>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>

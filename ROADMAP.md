@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. Next: Phase 3.
+- Progress: Phases 1 and 2 finished on 26 December 2026. Phase 3 is built; it still needs the team's profiles and logins.
 
 ## Decisions made
 
@@ -81,13 +81,14 @@ Move content out of the code and into well-structured tables. All changes are ma
 
 ## Phase 3: Team page and admin panel
 
-- [ ] Public `/team` page: photo, name, designation, short bio and social links
-- [ ] Hide the designation neatly while it is empty
-- [ ] Admin screens to add, edit, reorder, publish and hide team members, with photo upload
-- [ ] Admin screens for services, projects, FAQs and company settings
-- [ ] Roles: admins manage everything; editors manage content only
-- [ ] A separate login for each of the four of us
-- [ ] Make uploaded images display correctly
+- [x] Public `/team` page: photo, name, designation, short bio and social links
+- [x] Hide the designation neatly while it is empty
+- [x] Admin screens to add, edit, reorder, publish and hide team members, with photo upload
+- [x] Admin screens for services, projects, FAQs and company settings
+- [x] Roles: admins manage everything; editors manage content only
+- [x] Users screen for separate logins
+- [ ] **(team)** Create a login for each of the four of us on the website
+- [x] Make uploaded images display correctly
 - [ ] **(team)** Provide a photo, short bio, designation and social links for each person
 
 **Done when:** we can update the team, services and projects without touching code.
@@ -167,7 +168,7 @@ Site-wide tasks:
 - [ ] Spam protection and a limit on repeated form submissions
 - [ ] Assign leads to a team member
 - [ ] Store files uploaded by customers privately, for logged-in staff only
-- [ ] Clean blog content before displaying it
+- [x] Clean blog content before displaying it (done in Phase 3)
 - [ ] Publish scheduled posts automatically
 - [ ] Add security headers and review login protection
 - [ ] Tests for the contact form, estimator, admin access and roles

@@ -129,7 +129,7 @@
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ $lead->created_at->format('M d, Y') }}
+                            {{ $lead->created_at->forStaff()->format('M d, Y') }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                             <a href="{{ route('admin.leads.show', $lead) }}" class="text-blue-600 hover:text-blue-900">View</a>

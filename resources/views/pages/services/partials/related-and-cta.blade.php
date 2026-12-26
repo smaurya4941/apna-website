@@ -1,3 +1,5 @@
+@include('pages.services.partials.faqs')
+
 <!-- Related Services -->
 @if ($relatedServices->isNotEmpty())
 <section class="mt-20 pt-12 border-t border-slate-200">

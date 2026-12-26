@@ -6,6 +6,7 @@ use App\Models\Faq;
 use App\Models\Industry;
 use App\Models\Project;
 use App\Models\Service;
+use App\Models\TeamMember;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -31,6 +32,11 @@ class PageController extends Controller
         return view('pages.about', ['services' => Service::listed()]);
     }
 
+    public function team(): View
+    {
+        return view('pages.team', ['members' => TeamMember::published()->ordered()->get()]);
+    }
+
     public function services(): View
     {
         return view('pages.services.index', ['services' => Service::listed()]);
@@ -43,6 +49,7 @@ class PageController extends Controller
         return view($service->viewName(), [
             'service' => $service,
             'relatedServices' => $service->related(),
+            'faqs' => $service->faqs()->published()->ordered()->get(),
         ]);
     }
 

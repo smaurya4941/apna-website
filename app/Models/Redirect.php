@@ -30,6 +30,21 @@ class Redirect extends Model
         return $redirect?->to_path === $from ? null : $redirect;
     }
 
+    /** Keeps an old address working after a page has moved. */
+    public static function recordMove(string $from, string $to): void
+    {
+        [$from, $to] = [self::normalize($from), self::normalize($to)];
+
+        if ($from === $to) {
+            return;
+        }
+
+        // The new address is a real page again, and older redirects should go straight to it.
+        static::query()->where('from_path', $to)->delete();
+        static::query()->where('to_path', $from)->update(['to_path' => $to]);
+        static::query()->updateOrCreate(['from_path' => $from], ['to_path' => $to, 'status_code' => 301]);
+    }
+
     private static function normalize(string $path): string
     {
         return '/'.trim($path, '/');

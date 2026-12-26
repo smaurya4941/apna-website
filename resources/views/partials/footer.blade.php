@@ -67,6 +67,7 @@
                 </h4>
                 <ul class="space-y-1.5 text-xs sm:text-sm text-slate-400">
                     <li><a href="{{ route('about') }}" class="hover:text-blue-400 transition-colors">About Us</a></li>
+                    <li><a href="{{ route('team') }}" class="hover:text-blue-400 transition-colors">Our Team</a></li>
                     <li><a href="{{ route('portfolio') }}" class="hover:text-blue-400 transition-colors">Case Studies</a></li>
                     <li><a href="{{ route('estimator') }}" class="hover:text-blue-400 transition-colors">Cost Estimator</a></li>
                     <li><a href="{{ route('blog.index') }}" class="hover:text-blue-400 transition-colors">Tech Blog</a></li>

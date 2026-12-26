@@ -48,7 +48,7 @@
                         </div>
                         <div>
                             <label class="block text-sm font-medium mb-1">Date</label>
-                            <input type="date" name="date" class="w-full rounded border-gray-300" value="{{ old('date', $testimonial->date) }}">
+                            <input type="date" name="date" class="w-full rounded border-gray-300" value="{{ old('date', $testimonial->date?->format('Y-m-d')) }}">
                         </div>
                     </div>
 
@@ -56,11 +56,7 @@
                         <label class="block text-sm font-medium mb-1">Photo / Avatar</label>
                         @if($testimonial->photo)
                             <div class="mb-2">
-                                @if(Str::startsWith($testimonial->photo, 'http'))
-                                    <img class="w-16 h-16 rounded object-cover" src="{{ $testimonial->photo }}">
-                                @else
-                                    <img class="w-16 h-16 rounded object-cover" src="{{ Storage::url($testimonial->photo) }}">
-                                @endif
+                                    <img class="w-16 h-16 rounded object-cover" src="{{ \App\Support\Media::url($testimonial->photo) }}">
                             </div>
                         @endif
                         <input type="file" name="photo" accept="image/*" class="w-full">

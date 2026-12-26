@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Support\Initials;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -22,6 +23,12 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+    ];
+
+    /** Role => what it may do. */
+    public const ROLES = [
+        self::ROLE_ADMIN => 'Admin: everything, including leads, settings and users',
+        self::ROLE_EDITOR => 'Editor: website content only',
     ];
 
     public const ROLE_ADMIN = 'admin';
@@ -61,5 +68,20 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;
+    }
+
+    /** Without this account nobody could manage users any more. */
+    public function isLastActiveAdmin(): bool
+    {
+        return $this->isAdmin() && $this->is_active && ! static::query()
+            ->whereKeyNot($this->getKey())
+            ->where('role', self::ROLE_ADMIN)
+            ->where('is_active', true)
+            ->exists();
+    }
+
+    public function initials(): string
+    {
+        return Initials::of($this->name);
     }
 }

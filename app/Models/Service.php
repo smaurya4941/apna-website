@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Service extends Model
 {
@@ -77,6 +78,20 @@ class Service extends Model
             ->sortBy(fn (self $service) => $service->service_category_id === $this->service_category_id ? 0 : 1)
             ->take($limit)
             ->values();
+    }
+
+    /**
+     * Hand-built pages an editor can choose from.
+     *
+     * @return array<string, string>
+     */
+    public static function templates(): array
+    {
+        return collect(glob(resource_path('views/pages/services/*.blade.php')) ?: [])
+            ->map(fn (string $file) => basename($file, '.blade.php'))
+            ->reject(fn (string $name) => in_array($name, ['index', 'show'], true))
+            ->mapWithKeys(fn (string $name) => [$name => strlen($name) <= 3 ? Str::upper($name) : Str::headline($name)])
+            ->all();
     }
 
     public function hasEstimate(): bool

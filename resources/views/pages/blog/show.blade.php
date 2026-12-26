@@ -17,7 +17,7 @@
   },
   "headline": "{{ $post->title }}",
   "description": "{{ $post->meta_description ?? $post->excerpt ?? Str::limit(strip_tags($post->content), 150) }}",
-  "image": "{{ $post->featured_image ? url(Storage::url($post->featured_image)) : asset('logo.png') }}",  
+  "image": "{{ $post->featured_image ? \App\Support\Media::url($post->featured_image) : asset('logo.png') }}",  
   "author": {
     "@@type": "Person",
     "name": "{{ $post->author->name ?? 'Admin' }}"
@@ -65,13 +65,13 @@
         <!-- Featured Image -->
         @if($post->featured_image)
             <div class="mb-12 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
-                <img src="{{ Storage::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-auto max-h-[600px] object-cover">
+                <img src="{{ \App\Support\Media::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-auto max-h-[600px] object-cover">
             </div>
         @endif
 
         <!-- Content -->
         <div class="prose prose-lg prose-blue max-w-none mb-16">
-            {!! $post->content !!}
+            {!! $post->safe_content !!}
         </div>
 
     </article>
@@ -88,7 +88,7 @@
                     <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-gray-100 h-full flex flex-col">
                         <div class="h-40 bg-gray-200 relative overflow-hidden">
                             @if($related->featured_image)
-                                <img src="{{ Storage::url($related->featured_image) }}" alt="{{ $related->title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img src="{{ \App\Support\Media::url($related->featured_image) }}" alt="{{ $related->title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             @endif
                         </div>
                         <div class="p-5 flex-1 flex flex-col">

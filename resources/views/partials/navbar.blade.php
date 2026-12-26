@@ -13,16 +13,17 @@
                 </div>
 
                 <!-- Center/Right: Desktop Navigation -->
-                <nav class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                <nav class="hidden md:flex space-x-4 lg:space-x-8 items-center">
                     <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif
                        class="py-2 transition-colors hover:text-blue-600 hover:underline text-sm {{ request()->routeIs('home') ? 'font-semibold text-blue-600 ' : 'font-medium text-gray-700 ' }}">Home</a>
                     <a href="{{ route('services.index') }}" class="text-sm font-medium transition-colors {{ request()->routeIs('services*') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600 ' }}">Services</a>
                     <a href="{{ route('portfolio') }}" class="text-sm font-medium transition-colors {{ request()->routeIs('portfolio*') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600 ' }}">Portfolio</a>
+                    <a href="{{ route('team') }}" class="text-sm font-medium transition-colors {{ request()->routeIs('team') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600 ' }}">Team</a>
                     <a href="{{ route('estimator') }}" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">Estimator</a>
                     <a href="{{ route('blog.index') }}" class="text-sm font-medium transition-colors {{ request()->routeIs('blog*') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600 ' }}">Blog</a>
                     <a href="{{ route('testimonials.index') }}" class="text-sm font-medium transition-colors {{ request()->routeIs('testimonials*') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600 ' }}">Reviews</a>
                     
-                    <a href="{{ route('contact') }}" class="px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">
+                    <a href="{{ route('contact') }}" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">
                         Get a Quote
                     </a>
                 </nav>
@@ -114,6 +115,16 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                 </div>
                 <span>Portfolio</span>
+            </a>
+
+            <!-- Team -->
+            <a href="{{ route('team') }}"
+               @click="mobileMenuOpen = false"
+               class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-base transition-colors {{ request()->routeIs('team') ? 'bg-blue-50 text-blue-600 font-semibold' : 'font-medium text-gray-800 hover:text-blue-600 hover:bg-blue-50/60 ' }}">
+                <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </div>
+                <span>Our Team</span>
             </a>
 
             <!-- Project Estimator -->

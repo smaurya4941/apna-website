@@ -105,7 +105,7 @@
                             {{ $file->file_size ? round($file->file_size / 1024, 2) . ' KB' : 'Unknown' }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ $file->created_at->format('M d, Y') }}
+                            {{ $file->created_at->forStaff()->format('M d, Y') }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                             <a href="{{ route('admin.files.download', $file) }}" class="text-blue-600 hover:text-blue-900 ml-4">Download</a>

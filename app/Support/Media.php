@@ -14,7 +14,16 @@ class Media
             blank($path) => null,
             Str::startsWith($path, ['http://', 'https://']) => $path,
             Str::startsWith($path, 'images/') => asset($path),
-            default => url(Storage::disk('public')->url($path)),
+            // Follows the address in use, so uploads also show on a local server.
+            default => asset('storage/'.$path),
         };
+    }
+
+    /** Deletes an uploaded file. Links and files that belong to the project itself are left alone. */
+    public static function delete(?string $path): void
+    {
+        if (filled($path) && ! Str::startsWith($path, ['http://', 'https://', 'images/'])) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

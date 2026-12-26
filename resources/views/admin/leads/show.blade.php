@@ -7,7 +7,7 @@
             <a href="{{ route('admin.leads.index') }}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">← Back to Leads</a>
         </div>
         <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Lead Details: {{ $lead->name }}</h1>
-        <p class="text-gray-500 mt-1">Received {{ $lead->created_at->format('M d, Y \a\t h:i A') }}</p>
+        <p class="text-gray-500 mt-1">Received {{ $lead->created_at->forStaff()->format('M d, Y \a\t h:i A') }}</p>
     </div>
     
     <div class="flex items-center gap-3">
@@ -137,7 +137,7 @@
                     @forelse($lead->notes as $note)
                         <div class="bg-yellow-50 border border-yellow-100 p-4 rounded-lg">
                             <p class="text-sm text-gray-800">{{ $note->note }}</p>
-                            <p class="text-xs text-gray-500 mt-2 text-right">{{ $note->user?->name ? $note->user->name . ' • ' : '' }}{{ $note->created_at->format('M d, Y h:i A') }}</p>
+                            <p class="text-xs text-gray-500 mt-2 text-right">{{ $note->user?->name ? $note->user->name . ' • ' : '' }}{{ $note->created_at->forStaff()->format('M d, Y h:i A') }}</p>
                         </div>
                     @empty
                         <p class="text-gray-500 text-center py-4 text-sm">No internal notes added yet.</p>
@@ -216,7 +216,7 @@
                                 <div class="flex justify-between items-center mb-1">
                                     <span class="font-medium text-gray-900">{{ $timeline->action }}</span>
                                     <time datetime="{{ $timeline->created_at }}" class="flex-none text-xs text-gray-500">
-                                        {{ $timeline->created_at->format('M d, H:i') }}
+                                        {{ $timeline->created_at->forStaff()->format('M d, H:i') }}
                                     </time>
                                 </div>
                                 @if($timeline->description)

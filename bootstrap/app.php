@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HideFromSearchEngines;
 use App\Http\Middleware\RememberLeadOrigin;
 use App\Models\Redirect;
@@ -18,7 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
         $middleware->append(HideFromSearchEngines::class);
-        $middleware->alias(['lead.origin' => RememberLeadOrigin::class]);
+        $middleware->alias([
+            'lead.origin' => RememberLeadOrigin::class,
+            'active' => EnsureUserIsActive::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Pages that moved: look for a saved redirect before showing "not found".

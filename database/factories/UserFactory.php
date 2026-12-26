@@ -33,6 +33,13 @@ class UserFactory extends Factory
         ];
     }
 
+    public function admin(): static
+    {
+        return $this->afterMaking(function (User $user) {
+            $user->role = User::ROLE_ADMIN;
+        });
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      */

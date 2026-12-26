@@ -25,7 +25,7 @@ class SiteBrandingTest extends TestCase
     public static function publicPages(): array
     {
         $paths = [
-            '/', '/about', '/services', '/services/laravel-development', '/services/crm-development',
+            '/', '/about', '/team', '/services', '/services/laravel-development', '/services/crm-development',
             '/services/seo-services', '/services/business-website-development',
             '/services/school-management-software', '/services/website-optimization',
             '/services/app-development', '/portfolio', '/portfolio/school-management-system',
@@ -114,9 +114,10 @@ class SiteBrandingTest extends TestCase
 
     public function test_admin_pages_use_the_configured_name_and_light_theme(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->admin()->create();
 
-        foreach (['/dashboard', '/profile', '/admin/leads', '/admin/testimonials', '/admin/blog/posts'] as $path) {
+        foreach (['/dashboard', '/profile', '/admin/leads', '/admin/testimonials', '/admin/blog/posts',
+            '/admin/team', '/admin/services', '/admin/projects', '/admin/faqs', '/admin/settings', '/admin/users'] as $path) {
             $this->actingAs($user)->get($path)
                 ->assertOk()
                 ->assertSee('Admin | Example Studio')

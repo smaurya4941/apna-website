@@ -4,9 +4,13 @@ namespace App\Providers;
 
 use App\Models\Service;
 use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 use Throwable;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,11 +36,23 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        try {
-            Setting::applyToConfig();
-        } catch (Throwable) {
-            // The database is not ready yet (first install or image build): keep the defaults.
+        // The config cache must hold the defaults only. With saved settings baked in,
+        // clearing one in the admin panel would have no effect until the next deploy.
+        if (! $this->app->runningConsoleCommand('config:cache', 'optimize')) {
+            try {
+                Setting::applyToConfig();
+            } catch (Throwable) {
+                // The database is not ready yet (first install): keep the defaults.
+            }
         }
+
+        // Leads, files, settings and users. Everything else is open to editors too.
+        Gate::define('admin-only', fn (User $user) => $user->isAdmin());
+
+        Password::defaults(fn () => Password::min(10));
+
+        // Times are stored in UTC and shown to the team in local time.
+        Carbon::macro('forStaff', fn () => $this->copy()->setTimezone(config('app.display_timezone')));
 
         View::composer(['partials.footer', 'sections.hero', 'sections.services'], function ($view) {
             $view->with('allServices', Service::listed());

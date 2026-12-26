@@ -2,10 +2,31 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** Phases 1 and 2 of 9 are finished and pushed to `smaurya4941/apna-website`. The live site has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** Phase 3, the Team page and admin screens.
+**Status:** Phases 1 and 2 of 9 are finished, and Phase 3 is built. All three are pushed to `smaurya4941/apna-website`. The live site has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** add our profiles and logins, then Phase 4, services and content.
 
 ## 26 December 2026
+
+### Phase 3: Team page and admin panel (built, pushed)
+
+**On the website**
+- New Team page at `/team`, linked in the menu, footer and sitemap. Initials show where there is no photo, and an empty designation stays hidden
+- Service pages show their own FAQs; project pages can show the client, completion date and live link
+
+**In the admin panel**
+- New screens for team, services, projects, FAQs, company settings and users
+- Drag or use the arrows to change the order; one click hides or shows an item
+- Photos are made smaller automatically and turned the right way up; replaced photos are deleted
+- When a service or project address changes, the old link redirects to the new one
+- The search box, bell and Projects link now work. Lead times are in Indian time
+
+**Access**
+- Admins manage everything. Editors manage website content and cannot see leads, files, settings or users
+- Switching a user off, or giving them a new password, ends their open sessions
+- The last active admin cannot be removed by mistake
+- Blog content is cleaned, so unsafe code in a post cannot run
+
+**Setup for the team:** after pulling, run `composer install`. There are no database changes.
 
 ### Test website on Hostinger (done)
 
@@ -78,7 +99,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 ## What I need from the team
 
-- **Everyone:** photo, short bio, designation and social media links
+- **Everyone:** photo, short bio, designation and social media links. These can now be added in the admin panel under Team
 - **Projects:** real screenshots, the problem, what we built and the results, for all six projects
 - **Together:** the final company name and which email should receive leads
 

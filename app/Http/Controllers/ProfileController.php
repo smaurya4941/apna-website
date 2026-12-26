@@ -48,6 +48,10 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        if ($user->isLastActiveAdmin()) {
+            return back()->with('error', 'You are the only active admin. Make someone else an admin before deleting your account.');
+        }
+
         Auth::logout();
 
         $user->delete();

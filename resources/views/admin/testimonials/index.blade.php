@@ -14,12 +14,6 @@
 <div class="py-6">
     <div class="max-w-7xl mx-auto">
         
-        @if(session('success'))
-            <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative">
-                {{ session('success') }}
-            </div>
-        @endif
-
         <div class="bg-white overflow-hidden shadow-sm border border-gray-100 sm:rounded-xl">
             <div class="p-6">
                 
@@ -40,11 +34,7 @@
                                 <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
                                     <div class="flex items-center">
                                         @if($testimonial->photo)
-                                            @if(Str::startsWith($testimonial->photo, 'http'))
-                                                <img class="w-8 h-8 rounded-full mr-3 object-cover" src="{{ $testimonial->photo }}" alt="avatar">
-                                            @else
-                                                <img class="w-8 h-8 rounded-full mr-3 object-cover" src="{{ Storage::url($testimonial->photo) }}" alt="avatar">
-                                            @endif
+                                                <img class="w-8 h-8 rounded-full mr-3 object-cover" src="{{ \App\Support\Media::url($testimonial->photo) }}" alt="avatar">
                                         @else
                                             <div class="w-8 h-8 rounded-full mr-3 bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
                                                 {{ substr($testimonial->client_name, 0, 1) }}

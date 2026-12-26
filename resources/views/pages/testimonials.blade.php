@@ -48,11 +48,7 @@
                 <div class="flex items-center mt-auto border-t border-gray-100 pt-6 relative z-10">
                     <div class="flex-shrink-0">
                         @if($testimonial->photo)
-                            @if(Str::startsWith($testimonial->photo, 'http'))
-                                <img class="h-12 w-12 rounded-full object-cover" src="{{ $testimonial->photo }}" alt="{{ $testimonial->client_name }}">
-                            @else
-                                <img class="h-12 w-12 rounded-full object-cover" src="{{ Storage::url($testimonial->photo) }}" alt="{{ $testimonial->client_name }}">
-                            @endif
+                                <img class="h-12 w-12 rounded-full object-cover" src="{{ \App\Support\Media::url($testimonial->photo) }}" alt="{{ $testimonial->client_name }}">
                         @else
                             <div class="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-lg">
                                 {{ substr($testimonial->client_name, 0, 1) }}
