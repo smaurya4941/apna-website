@@ -2,12 +2,19 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** Phases 1 and 2 of 9 are finished. Phase 1 is pushed to `smaurya4941/apna-website`; Phase 2 is not pushed yet. The live site has not changed.
-**Next:** Phase 3, the Team page and admin screens.
+**Status:** Phases 1 and 2 of 9 are finished and pushed to `smaurya4941/apna-website`. The live site has not changed.
+**Now working on:** the test website on Hostinger. **Next:** Phase 3, the Team page and admin screens.
 
 ## 26 December 2026
 
-### Phase 2: Database (done, not pushed yet)
+### Test website on Hostinger (in progress)
+
+- Preparing `apna-website.kareonsherbal.com` as a test copy, hidden from Google
+- Added one script that installs and updates the site; steps are in [deploy/README.md](deploy/README.md)
+- Removed Docker and Render files: this is now a plain PHP Laravel project. **Do not push this version to the old `vexoriq` repo**, because the current live site on Render needs those files
+- Fixed uploaded photos (blog, testimonials) not showing on a server
+
+### Phase 2: Database (done, pushed)
 
 **Content now lives in the database**
 - Services, projects, FAQs, team members and company details have their own tables
@@ -30,7 +37,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Setup for the team:** after pulling, run `php artisan migrate`, then `php artisan db:seed`. Take a database backup first.
 
-**Tested:** 78 automated tests pass, and the upgrade kept all existing data on MySQL.
+**Tested:** 79 automated tests pass, and the upgrade kept all existing data on MySQL.
 
 ### Phase 1: Clean base (done, pushed)
 
