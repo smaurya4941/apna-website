@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,25 +16,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Primary Admin account
-        User::firstOrCreate(
-            ['email' => 'admin@trixoiq.com'],
-            [
-                'name' => 'Admin',
-                'password' => Hash::make('admin123'),
-                'email_verified_at' => now(),
-            ]
-        );
+        // Admin login comes from ADMIN_EMAIL / ADMIN_PASSWORD. Without a password
+        // the account is still created (blog posts need an author) but gets a
+        // random one, so nobody can sign in with it.
+        $email = config('app.admin.email');
+        $password = config('app.admin.password');
 
-        // Test User account
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'name' => 'Test User',
-                'password' => Hash::make('password'),
-                'email_verified_at' => now(),
-            ]
-        );
+        $admin = User::firstOrNew(['email' => $email]);
+
+        if (! $admin->exists || $password) {
+            $admin->fill(['name' => 'Admin', 'password' => $password ?: Str::random(40)]);
+            $admin->email_verified_at = now();
+            $admin->save();
+        }
 
         $this->call([
             BlogSeeder::class,

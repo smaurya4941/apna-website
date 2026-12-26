@@ -21,3 +21,7 @@ services:
         value: sqlite
       - key: SESSION_DRIVER
         value: cookie
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

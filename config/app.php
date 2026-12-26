@@ -15,6 +15,12 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Admin account created by the database seeder.
+    'admin' => [
+        'email' => env('ADMIN_EMAIL') ?: 'admin@trixoiq.com',
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
