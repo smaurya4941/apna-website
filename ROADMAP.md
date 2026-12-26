@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The code for Phase 5 is finished and pushed; the test website still needs its update. Next is Phase 6.
+- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. Next is Phase 6.
 
 ## Decisions made
 
@@ -137,7 +137,7 @@ Move content out of the code and into well-structured tables. All changes are ma
 - [x] Light animation only, and respect the reduced-motion setting
 - [x] Check at phone, tablet and desktop sizes, with keyboard use and readable contrast
 
-- [ ] Put it on the test website
+- [x] Put it on the test website
 - [ ] **(team)** Send real project screenshots and blog pictures. The project covers are still stock photos
 
 **Done when:** all pages share one design and work well on a phone.

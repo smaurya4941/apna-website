@@ -2,12 +2,12 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** Phases 1 to 4 of 9 are live on the test website. The code for Phase 5, the redesign, is finished, tested and pushed. The test website still needs its update. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phase 5 on the test website, then Phase 6 (SEO).
+**Status:** The code for Phases 1 to 5 of 9 is finished and live on the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** Phase 6 (SEO).
 
 ## 26 December 2026
 
-### Phase 5: Redesign (finished and pushed; test website update pending)
+### Phase 5: Redesign (live on the test website)
 
 **On the website**
 - One light design on every public page: one blue, one font, the same buttons, cards and forms
@@ -24,7 +24,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **For the team:** the design rules are at the top of the public section in `resources/css/app.css`. Build pages from the shared components (`x-section`, `x-page-header`, `x-button`, `x-card.*`, `x-form.*`) instead of copying styles. There are no database changes.
 
-**Tested:** all 125 automated tests pass. 15 pages checked in Chrome at four widths, from small phone to desktop, for layout, contrast and heading order. Enquiries were sent from the homepage and the estimator.
+**Tested:** all 125 automated tests pass. 15 pages checked in Chrome at four widths, from small phone to desktop, for layout, contrast and heading order. Enquiries were sent from the homepage and the estimator on a local copy. All 48 addresses checked on the test website open.
 
 ### Phase 4: Services and content (live on the test website)
 
