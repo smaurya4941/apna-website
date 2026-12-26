@@ -2,8 +2,12 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Models\Service;
+use App\Models\Setting;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+use Throwable;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,5 +32,15 @@ class AppServiceProvider extends ServiceProvider
         ) {
             URL::forceScheme('https');
         }
+
+        try {
+            Setting::applyToConfig();
+        } catch (Throwable) {
+            // The database is not ready yet (first install or image build): keep the defaults.
+        }
+
+        View::composer(['partials.footer', 'sections.hero', 'sections.services'], function ($view) {
+            $view->with('allServices', Service::listed());
+        });
     }
 }

@@ -36,6 +36,9 @@ if [ -z "$APP_KEY" ]; then
     php artisan key:generate --force || true
 fi
 
+# Make uploaded images available on the website
+php artisan storage:link || true
+
 # Run database migrations and seeders
 php artisan migrate --force || true
 php artisan db:seed --force || true

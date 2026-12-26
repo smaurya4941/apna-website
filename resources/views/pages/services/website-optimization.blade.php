@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Website Optimization Services | Speed, Core Web Vitals & SEO')
-@section('meta_description', 'Make your website lightning fast. Fix Core Web Vitals, reduce load times, improve technical SEO, and boost conversion rates.')
+@section('title', $service->meta_title ?? $service->title)
+@section('meta_description', $service->meta_description ?? $service->summary)
 
 @section('content')
 <div class="pt-24 sm:pt-32 pb-16 sm:pb-20 bg-slate-50 min-h-screen transition-colors duration-200">
@@ -22,7 +22,7 @@
                     Every second of delay costs leads and rankings. We audit, tune, and optimize your website for blazing speed, passing Core Web Vitals, and higher conversions.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="{{ route('contact', ['service' => 'website-optimization']) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
+                    <a href="{{ route('contact', ['service' => $service->slug]) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
                         Request a Speed Audit
                     </a>
                     <a href="{{ route('portfolio') }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-white text-dark border border-slate-200 font-semibold hover:border-primary hover:text-primary transition-colors shadow-sm">

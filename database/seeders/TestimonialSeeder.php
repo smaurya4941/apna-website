@@ -2,13 +2,18 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Testimonial;
+use Illuminate\Database\Seeder;
 
 class TestimonialSeeder extends Seeder
 {
     public function run(): void
     {
+        // Runs on every deploy, so it only fills an empty table.
+        if (Testimonial::query()->exists()) {
+            return;
+        }
+
         $testimonials = [
             [
                 'client_name' => 'Sarah Jenkins',
@@ -19,7 +24,7 @@ class TestimonialSeeder extends Seeder
                 'project_type' => 'Custom Web Application',
                 'is_featured' => true,
                 'date' => '2026-01-15',
-                'photo' => 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=256&h=256&q=80'
+                'photo' => 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=256&h=256&q=80',
             ],
             [
                 'client_name' => 'Marcus Chen',
@@ -30,7 +35,7 @@ class TestimonialSeeder extends Seeder
                 'project_type' => 'School Management System',
                 'is_featured' => true,
                 'date' => '2026-03-22',
-                'photo' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&h=256&q=80'
+                'photo' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&h=256&q=80',
             ],
             [
                 'client_name' => 'Elena Rodriguez',
@@ -41,7 +46,7 @@ class TestimonialSeeder extends Seeder
                 'project_type' => 'E-Commerce Website',
                 'is_featured' => true,
                 'date' => '2025-11-05',
-                'photo' => 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=256&h=256&q=80'
+                'photo' => 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=256&h=256&q=80',
             ],
             [
                 'client_name' => 'David Thompson',
@@ -52,7 +57,7 @@ class TestimonialSeeder extends Seeder
                 'project_type' => 'ERP System',
                 'is_featured' => false,
                 'date' => '2026-04-10',
-                'photo' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80'
+                'photo' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80',
             ],
             [
                 'client_name' => 'Jessica Wong',
@@ -63,12 +68,12 @@ class TestimonialSeeder extends Seeder
                 'project_type' => 'Portfolio Website',
                 'is_featured' => false,
                 'date' => '2026-05-02',
-                'photo' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80'
-            ]
+                'photo' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80',
+            ],
         ];
 
         foreach ($testimonials as $testimonial) {
-            Testimonial::create($testimonial);
+            Testimonial::create([...$testimonial, 'is_sample' => true]);
         }
     }
 }

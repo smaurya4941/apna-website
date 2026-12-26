@@ -63,12 +63,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-10 sm:mb-12">Our Expertise</h2>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 text-left">
-            @php
-                $expertises = array_column(config('offerings'), 'title');
-            @endphp
-            @foreach($expertises as $expertise)
+            @foreach ($services as $service)
             <div class="p-5 sm:p-6 bg-slate-50 rounded-xl border border-slate-100 font-semibold text-sm sm:text-base text-slate-700 hover:bg-primary hover:text-white transition-colors duration-300">
-                {{ $expertise }}
+                {{ $service->title }}
             </div>
             @endforeach
         </div>

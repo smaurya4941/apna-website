@@ -2,11 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 class BlogSeeder extends Seeder
@@ -16,6 +15,11 @@ class BlogSeeder extends Seeder
      */
     public function run(): void
     {
+        // Runs on every deploy, so it only fills an empty table.
+        if (BlogPost::query()->exists()) {
+            return;
+        }
+
         $admin = User::first() ?? User::factory()->create(['name' => 'Prabhat Mishra']);
 
         $categories = [
@@ -95,9 +99,9 @@ class BlogSeeder extends Seeder
 
         foreach ($posts as $postData) {
             $cat = BlogCategory::where('slug', $postData['category_slug'])->first();
-            
+
             $slug = Str::slug($postData['title']);
-            
+
             BlogPost::firstOrCreate(
                 ['slug' => $slug],
                 [

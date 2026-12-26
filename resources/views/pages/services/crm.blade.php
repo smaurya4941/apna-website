@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Custom CRM Development Services')
-@section('meta_description', 'Boost your sales and manage leads effectively with our custom CRM development services. Tailored to your unique business workflow.')
+@section('title', $service->meta_title ?? $service->title)
+@section('meta_description', $service->meta_description ?? $service->summary)
 
 @section('content')
 <div class="pt-24 sm:pt-32 pb-16 sm:pb-20 bg-slate-50 min-h-screen transition-colors duration-200">
@@ -22,7 +22,7 @@
                     Stop forcing your business into off-the-shelf CRMs. We build custom Customer Relationship Management systems tailored perfectly to your unique sales process.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="{{ route('contact', ['service' => 'crm']) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
+                    <a href="{{ route('contact', ['service' => $service->slug]) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
                         Discuss Your CRM
                     </a>
                     <a href="{{ route('portfolio') }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-white text-dark border border-slate-200 font-semibold hover:border-primary hover:text-primary transition-colors shadow-sm">

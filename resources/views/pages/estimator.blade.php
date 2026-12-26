@@ -255,11 +255,7 @@ function estimatorData() {
             timeline: null
         },
         
-        projectTypes: [
-            @foreach(config('offerings') as $key => $service)
-                @js(['value' => $key, 'label' => $service['title']] + ($service['estimate'] ?? ['quoteUrl' => route('contact', ['service' => $key])])),
-            @endforeach
-        ],
+        projectTypes: @js($projectTypes),
 
         get selectedService() {
             return this.projectTypes.find(option => option.value === this.form.projectType);

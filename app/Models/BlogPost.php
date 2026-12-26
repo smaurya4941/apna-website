@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class BlogPost extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'blog_category_id', 'author_id', 
-        'featured_image', 'excerpt', 'content', 
-        'meta_description', 'status', 'published_at'
+        'title', 'slug', 'blog_category_id', 'author_id',
+        'featured_image', 'excerpt', 'content',
+        'meta_title', 'meta_description', 'og_image', 'status', 'published_at',
     ];
 
     protected $casts = [

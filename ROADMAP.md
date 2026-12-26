@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phase 1 finished on 26 December 2026. Next: Phase 2.
+- Progress: Phases 1 and 2 finished on 26 December 2026. Next: Phase 3.
 
 ## Decisions made
 
@@ -64,18 +64,18 @@ Move content out of the code and into well-structured tables. All changes are ma
 
 ### Changes to existing tables
 
-- [ ] `users`: add `role` (admin, editor) and `is_active`
-- [ ] `leads`: add `service_id`, `assigned_to`, landing page and campaign (UTM) columns; correct the default status from `new` to `New`; remove the unused file columns after checking they are empty
-- [ ] `lead_notes` and `lead_timelines`: add `user_id`, so we know who did what
-- [ ] `testimonials`: add `project_id` (optional), `sort_order` and `is_sample`, so sample reviews are easy to find and replace
-- [ ] `blog_posts`: deleting a user or category must no longer delete its posts
-- [ ] Add indexes for common lookups: lead status and date, post status and publish date, published items and sort order
+- [x] `users`: add `role` (admin, editor) and `is_active`
+- [x] `leads`: add `service_id`, `assigned_to`, landing page and campaign (UTM) columns; correct the default status from `new` to `New`; remove the unused file columns after checking they are empty
+- [x] `lead_notes` and `lead_timelines`: add `user_id`, so we know who did what
+- [x] `testimonials`: add `project_id` (optional), `sort_order` and `is_sample`, so sample reviews are easy to find and replace
+- [x] `blog_posts`: deleting a user or category must no longer delete its posts
+- [x] Add indexes for common lookups: lead status and date, post status and publish date, published items and sort order
 
 ### Data
 
-- [ ] Move the current services, six projects and FAQs from code into these tables
-- [ ] Make the seeders safe to run more than once (testimonials currently duplicate)
-- [ ] Add tests for relationships and delete rules
+- [x] Move the current services, six projects and FAQs from code into these tables
+- [x] Make the seeders safe to run more than once (testimonials currently duplicate)
+- [x] Add tests for relationships and delete rules
 
 **Done when:** a fresh install and an upgrade of the current database both work, and the pages read their content from the database.
 
@@ -107,8 +107,8 @@ Move content out of the code and into well-structured tables. All changes are ma
 - [ ] Build one shared layout for service pages: what we do, benefits, process, related work, FAQs, contact
 - [ ] Write the missing pages: MERN, WordPress, e-commerce, desktop applications, digital marketing
 - [ ] Redirect any page address that changes
-- [ ] Give each project its own case study (every project currently shows the school system text)
-- [ ] Fix the project filters ("Dashboards" shows nothing)
+- [ ] Write the full case study for each project (Smart Attendance, Blood Donation Matcher and Dynamic Pricing still need their problem and solution text)
+- [x] Fix the project filters (done in Phase 2)
 - [ ] **(team)** For each project: real screenshots, the problem, what we built, technologies, results we can support, and client permission
 
 **Done when:** every service we sell has its own page and every project has its own story.

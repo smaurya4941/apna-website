@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\BlogPost;
 use App\Models\BlogCategory;
-use Illuminate\Http\Request;
+use App\Models\BlogPost;
+use App\Models\Project;
+use App\Models\Service;
 
 class SitemapController extends Controller
 {
@@ -14,8 +15,10 @@ class SitemapController extends Controller
         $categories = BlogCategory::all();
 
         return response()->view('sitemap', [
+            'services' => Service::listed(),
+            'projects' => Project::published()->ordered()->get(),
             'posts' => $posts,
-            'categories' => $categories
+            'categories' => $categories,
         ])->header('Content-Type', 'text/xml');
     }
 }

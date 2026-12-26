@@ -24,6 +24,16 @@ class User extends Authenticatable
         'password',
     ];
 
+    public const ROLE_ADMIN = 'admin';
+
+    public const ROLE_EDITOR = 'editor';
+
+    // role and is_active are not mass assignable: only trusted code may set them.
+    protected $attributes = [
+        'role' => self::ROLE_EDITOR,
+        'is_active' => true,
+    ];
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -44,6 +54,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
     }
 }

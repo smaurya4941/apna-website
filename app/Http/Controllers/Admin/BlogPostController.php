@@ -3,24 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\BlogPost;
 use App\Models\BlogCategory;
+use App\Models\BlogPost;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class BlogPostController extends Controller
 {
     public function index()
     {
         $posts = BlogPost::with('category', 'author')->latest()->paginate(10);
+
         return view('admin.blog.posts.index', compact('posts'));
     }
 
     public function create()
     {
         $categories = BlogCategory::all();
+
         return view('admin.blog.posts.create', compact('categories'));
     }
 
@@ -35,7 +37,7 @@ class BlogPostController extends Controller
             'content' => 'required|string',
             'meta_description' => 'nullable|string|max:160',
             'status' => 'required|in:Draft,Published,Scheduled',
-            'published_at' => 'nullable|date'
+            'published_at' => 'nullable|date',
         ]);
 
         $featured_image = null;
@@ -53,7 +55,7 @@ class BlogPostController extends Controller
             'content' => $request->content,
             'meta_description' => $request->meta_description,
             'status' => $request->status,
-            'published_at' => $request->status === 'Published' && !$request->published_at ? now() : $request->published_at
+            'published_at' => $request->status === 'Published' && ! $request->published_at ? now() : $request->published_at,
         ]);
 
         return redirect()->route('admin.blog.posts.index')->with('success', 'Post created successfully.');
@@ -62,6 +64,7 @@ class BlogPostController extends Controller
     public function edit(BlogPost $post)
     {
         $categories = BlogCategory::all();
+
         return view('admin.blog.posts.edit', compact('post', 'categories'));
     }
 
@@ -69,14 +72,14 @@ class BlogPostController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:blog_posts,slug,' . $post->id,
+            'slug' => 'nullable|string|max:255|unique:blog_posts,slug,'.$post->id,
             'blog_category_id' => 'required|exists:blog_categories,id',
             'featured_image' => 'nullable|image|max:2048',
             'excerpt' => 'nullable|string',
             'content' => 'required|string',
             'meta_description' => 'nullable|string|max:160',
             'status' => 'required|in:Draft,Published,Scheduled',
-            'published_at' => 'nullable|date'
+            'published_at' => 'nullable|date',
         ]);
 
         $featured_image = $post->featured_image;
@@ -96,7 +99,7 @@ class BlogPostController extends Controller
             'content' => $request->content,
             'meta_description' => $request->meta_description,
             'status' => $request->status,
-            'published_at' => $request->status === 'Published' && !$post->published_at ? now() : $request->published_at
+            'published_at' => $request->status === 'Published' && ! $post->published_at ? now() : $request->published_at,
         ]);
 
         return redirect()->route('admin.blog.posts.index')->with('success', 'Post updated successfully.');
@@ -108,6 +111,7 @@ class BlogPostController extends Controller
             Storage::disk('public')->delete($post->featured_image);
         }
         $post->delete();
+
         return redirect()->route('admin.blog.posts.index')->with('success', 'Post deleted successfully.');
     }
 }

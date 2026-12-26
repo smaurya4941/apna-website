@@ -1,5 +1,5 @@
 <!-- Related Services -->
-@if(!empty($relatedServices))
+@if ($relatedServices->isNotEmpty())
 <section class="mt-20 pt-12 border-t border-slate-200">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
@@ -15,12 +15,12 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        @foreach($relatedServices as $service)
+        @foreach ($relatedServices as $related)
             <x-card.service-premium
-                :title="$service['title']"
-                :href="route($service['route'])"
-                :benefits="$service['benefits']"
-                :icon="$service['icon']"
+                :title="$related->title"
+                :href="route('services.show', $related)"
+                :benefits="$related->benefits ?? []"
+                :icon="$related->icon"
             />
         @endforeach
     </div>
@@ -37,7 +37,7 @@
             {{ $ctaText ?? "Let's discuss your requirements and build a fast, scalable system tailored to your business goals." }}
         </p>
         <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-            <a href="{{ route('contact', ['service' => Str::after(request()->route()->getName(), 'services.')]) }}" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white text-primary font-bold hover:bg-gray-100 transition-colors shadow-lg">
+            <a href="{{ route('contact', ['service' => $service->slug]) }}" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white text-primary font-bold hover:bg-gray-100 transition-colors shadow-lg">
                 {{ $ctaButton ?? 'Get a Free Quote' }}
             </a>
             <a href="{{ route('estimator') }}" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white/10 hover:bg-blue-500 text-white border border-white/20 font-semibold transition-colors">

@@ -12,7 +12,7 @@ class LeadFile extends Model
         'file_path',
         'file_type',
         'file_size',
-        'category'
+        'category',
     ];
 
     public function lead()

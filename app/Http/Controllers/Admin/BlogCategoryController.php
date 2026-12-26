@@ -12,6 +12,7 @@ class BlogCategoryController extends Controller
     public function index()
     {
         $categories = BlogCategory::withCount('posts')->paginate(10);
+
         return view('admin.blog.categories.index', compact('categories'));
     }
 
@@ -25,7 +26,7 @@ class BlogCategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:blog_categories,slug',
-            'description' => 'nullable|string'
+            'description' => 'nullable|string',
         ]);
 
         BlogCategory::create([
@@ -46,8 +47,8 @@ class BlogCategoryController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:blog_categories,slug,' . $category->id,
-            'description' => 'nullable|string'
+            'slug' => 'nullable|string|max:255|unique:blog_categories,slug,'.$category->id,
+            'description' => 'nullable|string',
         ]);
 
         $category->update([
@@ -61,7 +62,13 @@ class BlogCategoryController extends Controller
 
     public function destroy(BlogCategory $category)
     {
+        if ($category->posts()->exists()) {
+            return redirect()->route('admin.blog.categories.index')
+                ->with('error', 'Move or delete the posts in this category before deleting it.');
+        }
+
         $category->delete();
+
         return redirect()->route('admin.blog.categories.index')->with('success', 'Category deleted successfully.');
     }
 }

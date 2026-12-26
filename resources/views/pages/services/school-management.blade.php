@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'School Management System')
-@section('meta_description', 'Modernize your educational institution with our custom School Management Software. Track attendance, grades, fees, and communication in one portal.')
+@section('title', $service->meta_title ?? $service->title)
+@section('meta_description', $service->meta_description ?? $service->summary)
 
 @section('content')
 <div class="pt-24 sm:pt-32 pb-16 sm:pb-20 bg-slate-50 min-h-screen transition-colors duration-200">
@@ -22,7 +22,7 @@
                     Bring administrators, teachers, students, and parents together in one secure, easy-to-use platform.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="{{ route('contact', ['service' => 'school-management']) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
+                    <a href="{{ route('contact', ['service' => $service->slug]) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
                         Request a Demo
                     </a>
                     <a href="{{ route('portfolio') }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-white text-dark border border-slate-200 font-semibold hover:border-primary hover:text-primary transition-colors shadow-sm">

@@ -1,3 +1,4 @@
+@if ($projects->isNotEmpty())
 <section class="py-14 sm:py-20 lg:py-24 bg-white relative transition-colors duration-200 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-20">
@@ -7,99 +8,42 @@
         </div>
 
         <div class="space-y-14 sm:space-y-20 lg:space-y-24">
-            <!-- Project 1 -->
+            @foreach ($projects as $project)
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div class="order-2 lg:order-1">
-                    <h3 class="text-2xl sm:text-3xl font-bold font-manrope text-dark mb-3 sm:mb-4">School Management System</h3>
+                <div class="order-2 {{ $loop->even ? 'lg:order-2' : 'lg:order-1' }}">
+                    <h3 class="text-2xl sm:text-3xl font-bold font-manrope text-dark mb-3 sm:mb-4">{{ $project->title }}</h3>
                     <div class="space-y-4 sm:space-y-6 mb-6 sm:mb-8 text-sm sm:text-base">
+                        @if ($project->problem)
                         <div>
                             <h4 class="text-xs sm:text-sm font-bold text-red-600 uppercase tracking-wider mb-1.5 flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg> The Problem</h4>
-                            <p class="text-slate-600">Manual operations led to data redundancy, lost fee records, and inefficient attendance tracking, causing administrative nightmares for the school staff.</p>
+                            <p class="text-slate-600">{{ $project->problem }}</p>
                         </div>
+                        @endif
+                        @if ($project->solution)
                         <div>
                             <h4 class="text-xs sm:text-sm font-bold text-emerald-600 uppercase tracking-wider mb-1.5 flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> The Solution</h4>
-                            <p class="text-slate-600">A complete school management platform centralizing attendance, automated fee collection, exams, and parent communication into one secure portal.</p>
+                            <p class="text-slate-600">{{ $project->solution }}</p>
                         </div>
+                        @endif
                     </div>
                     <div class="mb-6 sm:mb-8">
                         <h4 class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">Tech Stack</h4>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">Laravel</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">MySQL</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">Tailwind</span>
+                            @foreach ($project->technologies as $technology)
+                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">{{ $technology->name }}</span>
+                            @endforeach
                         </div>
                     </div>
-                    <a href="{{ route('portfolio') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:-translate-y-1 transition-transform text-center text-sm">Read Full Case Study</a>
+                    <a href="{{ route('portfolio.details', $project) }}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:-translate-y-1 transition-transform text-center text-sm">Read Full Case Study<span class="sr-only">: {{ $project->title }}</span></a>
                 </div>
-                <div class="order-1 lg:order-2">
+                <div class="order-1 {{ $loop->even ? 'lg:order-1' : 'lg:order-2' }}">
                     <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-slate-100 border border-slate-200">
-                        <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="School Management System" class="w-full h-[220px] sm:h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                        <img src="{{ $project->cover_url }}" loading="lazy" alt="{{ $project->title }}" class="w-full h-[220px] sm:h-[360px] object-cover transform hover:scale-105 transition-transform duration-700">
                     </div>
                 </div>
             </div>
-
-            <!-- Project 2 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div class="order-1 lg:order-1">
-                    <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-slate-100 border border-slate-200 h-[220px] sm:h-[360px] lg:h-[410px] w-full">
-                        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Inventory Management" class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700">
-                    </div>
-                </div>
-                <div class="order-2 lg:order-2">
-                    <h3 class="text-2xl sm:text-3xl font-bold font-manrope text-dark mb-3 sm:mb-4">Inventory Management System</h3>
-                    <div class="space-y-4 sm:space-y-6 mb-6 sm:mb-8 text-sm sm:text-base">
-                        <div>
-                            <h4 class="text-xs sm:text-sm font-bold text-red-600 uppercase tracking-wider mb-1.5 flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg> The Problem</h4>
-                            <p class="text-slate-600">The client struggled with stockouts, overstocking, and lost inventory due to a fragmented spreadsheet-based tracking system across multiple warehouses.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xs sm:text-sm font-bold text-emerald-600 uppercase tracking-wider mb-1.5 flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> The Solution</h4>
-                            <p class="text-slate-600">A cloud-based real-time inventory tracker with barcode scanning integration, automated low-stock alerts, and predictive ordering analytics.</p>
-                        </div>
-                    </div>
-                    <div class="mb-6 sm:mb-8">
-                        <h4 class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">Tech Stack</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">React</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">Node.js</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">MongoDB</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('portfolio') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:-translate-y-1 transition-transform text-center text-sm">Read Full Case Study</a>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div class="order-2 lg:order-1">
-                    <h3 class="text-2xl sm:text-3xl font-bold font-manrope text-dark mb-3 sm:mb-4">AI Resume Builder</h3>
-                    <div class="space-y-4 sm:space-y-6 mb-6 sm:mb-8 text-sm sm:text-base">
-                        <div>
-                            <h4 class="text-xs sm:text-sm font-bold text-red-600 uppercase tracking-wider mb-1.5 flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg> The Problem</h4>
-                            <p class="text-slate-600">Job seekers lacked the design skills and ATS-optimization knowledge to create resumes that successfully passed automated HR screening systems.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xs sm:text-sm font-bold text-emerald-600 uppercase tracking-wider mb-1.5 flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> The Solution</h4>
-                            <p class="text-slate-600">An AI-powered SaaS platform that dynamically generates ATS-friendly resumes, providing intelligent content suggestions based on job descriptions.</p>
-                        </div>
-                    </div>
-                    <div class="mb-6 sm:mb-8">
-                        <h4 class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">Tech Stack</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">Next.js</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">OpenAI API</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md">Tailwind</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('portfolio') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:-translate-y-1 transition-transform text-center text-sm">Read Full Case Study</a>
-                </div>
-                <div class="order-1 lg:order-2">
-                    <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-slate-100 border border-slate-200">
-                        <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" loading="lazy" alt="AI Resume Builder" class="w-full h-[220px] sm:h-auto object-cover transform hover:scale-105 transition-transform duration-700">
-                    </div>
-                </div>
-            </div>
-            
+            @endforeach
         </div>
     </div>
 </section>
+@endif

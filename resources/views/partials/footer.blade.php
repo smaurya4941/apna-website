@@ -54,8 +54,8 @@
                 </h4>
                 <ul class="space-y-1.5 text-xs sm:text-sm text-slate-400">
                     <li><a href="{{ route('services.index') }}" class="hover:text-blue-400 transition-colors font-medium text-slate-300">All Services</a></li>
-                    @foreach(config('offerings') as $service)
-                        <li><a href="{{ route($service['route']) }}" class="hover:text-blue-400 transition-colors">{{ $service['title'] }}</a></li>
+                    @foreach ($allServices as $service)
+                        <li><a href="{{ route('services.show', $service) }}" class="hover:text-blue-400 transition-colors">{{ $service->title }}</a></li>
                     @endforeach
                 </ul>
             </div>

@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', $post->title)
+@section('title', $post->meta_title ?? $post->title)
 @section('meta_description', $post->meta_description ?? $post->excerpt ?? Str::limit(strip_tags($post->content), 150))
-@if ($post->featured_image)
-    @section('og_image', url(Storage::url($post->featured_image)))
+@if ($shareImage = \App\Support\Media::url($post->og_image ?? $post->featured_image))
+    @section('og_image', $shareImage)
 @endif
 
 @push('schema')

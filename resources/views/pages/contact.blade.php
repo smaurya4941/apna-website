@@ -148,8 +148,8 @@
                                 <label for="project_type" class="block text-sm font-semibold text-slate-700 mb-2">Project Type</label>
                                 <select name="project_type" id="project_type" class="w-full rounded-lg border-slate-300 focus:border-primary focus:ring focus:ring-primary/20 shadow-sm transition-shadow">
                                     <option value="">Select project type</option>
-                                    @foreach(config('offerings') as $key => $service)
-                                        <option value="{{ $service['title'] }}" @selected(old('project_type', $selectedService ?? null) === $service['title'])>{{ $service['title'] }}</option>
+                                    @foreach ($services as $service)
+                                        <option value="{{ $service->title }}" @selected(old('project_type', $selectedService ?? null) === $service->title)>{{ $service->title }}</option>
                                     @endforeach
                                 </select>
                                 @error('project_type') <p class="mt-1 text-sm text-red-500">{{ $message }}</p> @enderror

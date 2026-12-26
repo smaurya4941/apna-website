@@ -2,10 +2,35 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** Phase 1 of 9 is finished and pushed to `smaurya4941/apna-website`. The live site has not changed yet.
-**Now working on:** Phase 2, the database.
+**Status:** Phases 1 and 2 of 9 are finished. Phase 1 is pushed to `smaurya4941/apna-website`; Phase 2 is not pushed yet. The live site has not changed.
+**Next:** Phase 3, the Team page and admin screens.
 
 ## 26 December 2026
+
+### Phase 2: Database (done, not pushed yet)
+
+**Content now lives in the database**
+- Services, projects, FAQs, team members and company details have their own tables
+- All seven service pages, the portfolio, the homepage, the footer, the estimator and the contact form read from them
+- Page addresses have not changed
+
+**Fixed on the way**
+- Project pages no longer all show the School Management text; each shows only its own details
+- Portfolio filters now match the projects' industries
+- "Read Full Case Study" on the homepage opens that project
+- Lead filters in the admin panel now show real project types and budgets
+- Laravel Development is now listed with the other services
+- Project pages are now in the sitemap for Google
+
+**Leads and users**
+- Each lead records the service, the first page visited and the ad campaign
+- Lead notes show who wrote them
+- Users have a role (admin or editor) and can be switched off. Roles do not limit access yet
+- Deleting a user no longer deletes blog posts, and a blog category with posts cannot be deleted
+
+**Setup for the team:** after pulling, run `php artisan migrate`, then `php artisan db:seed`. Take a database backup first.
+
+**Tested:** 78 automated tests pass, and the upgrade kept all existing data on MySQL.
 
 ### Phase 1: Clean base (done, pushed)
 

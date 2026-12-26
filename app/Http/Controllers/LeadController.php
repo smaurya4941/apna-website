@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\RememberLeadOrigin;
 use App\Models\Lead;
-use App\Models\LeadNote;
 use App\Models\LeadTimeline;
+use App\Models\Service;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class LeadController extends Controller
 {
@@ -26,6 +27,8 @@ class LeadController extends Controller
         ]);
 
         $lead = Lead::create([
+            ...$request->session()->get(RememberLeadOrigin::SESSION_KEY, []),
+            'service_id' => Service::where('title', $validated['project_type'] ?? null)->value('id'),
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
@@ -43,7 +46,7 @@ class LeadController extends Controller
         LeadTimeline::create([
             'lead_id' => $lead->id,
             'action' => 'Lead Created',
-            'description' => 'Lead submitted inquiry via Contact Form.'
+            'description' => 'Lead submitted inquiry via Contact Form.',
         ]);
 
         if ($request->hasFile('file')) {
@@ -51,7 +54,7 @@ class LeadController extends Controller
             $originalFileName = $file->getClientOriginalName();
             $fileType = $file->getClientOriginalExtension();
             $fileSize = $file->getSize();
-            
+
             $year = date('Y');
             $month = date('m');
             $filePath = $file->store("leads/{$year}/{$month}/lead_{$lead->id}", 'public');
@@ -61,13 +64,13 @@ class LeadController extends Controller
                 'file_path' => $filePath,
                 'file_type' => $fileType,
                 'file_size' => $fileSize,
-                'category' => 'Other'
+                'category' => 'Other',
             ]);
-            
+
             LeadTimeline::create([
                 'lead_id' => $lead->id,
                 'action' => 'File Uploaded',
-                'description' => "Uploaded: {$originalFileName}"
+                'description' => "Uploaded: {$originalFileName}",
             ]);
         }
 
@@ -77,6 +80,7 @@ class LeadController extends Controller
     public function pipeline()
     {
         $leads = Lead::all()->groupBy('status');
+
         return view('admin.leads.pipeline', compact('leads'));
     }
 
@@ -84,42 +88,47 @@ class LeadController extends Controller
     {
         $query = Lead::query();
 
-        if ($request->has('status') && $request->status !== 'All' && !empty($request->status)) {
+        if ($request->has('status') && $request->status !== 'All' && ! empty($request->status)) {
             $query->where('status', $request->status);
         }
 
-        if ($request->has('project_type') && $request->project_type !== 'All' && !empty($request->project_type)) {
+        if ($request->has('project_type') && $request->project_type !== 'All' && ! empty($request->project_type)) {
             $query->where('project_type', $request->project_type);
         }
 
-        if ($request->has('budget') && $request->budget !== 'All' && !empty($request->budget)) {
+        if ($request->has('budget') && $request->budget !== 'All' && ! empty($request->budget)) {
             $query->where('budget', $request->budget);
         }
-        
-        if ($request->has('search') && !empty($request->search)) {
-            $query->where(function($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%')
-                  ->orWhere('company', 'like', '%' . $request->search . '%')
-                  ->orWhere('phone', 'like', '%' . $request->search . '%');
+
+        if ($request->has('search') && ! empty($request->search)) {
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%'.$request->search.'%')
+                    ->orWhere('email', 'like', '%'.$request->search.'%')
+                    ->orWhere('company', 'like', '%'.$request->search.'%')
+                    ->orWhere('phone', 'like', '%'.$request->search.'%');
             });
         }
 
         $leads = $query->latest()->paginate(10);
-        
-        return view('admin.leads.index', compact('leads'));
+
+        return view('admin.leads.index', [
+            'leads' => $leads,
+            'projectTypes' => Lead::whereNotNull('project_type')->distinct()->orderBy('project_type')->pluck('project_type'),
+            'budgets' => Lead::whereNotNull('budget')->distinct()->orderBy('budget')->pluck('budget'),
+        ]);
     }
 
     public function show(Lead $lead)
     {
-        $lead->load(['notes', 'timelines', 'files']);
+        $lead->load(['notes.user', 'timelines.user', 'files', 'service']);
+
         return view('admin.leads.show', compact('lead'));
     }
 
     public function updateStatus(Request $request, Lead $lead)
     {
         $validated = $request->validate([
-            'status' => 'required|string|in:New,Contacted,Discovery Scheduled,Proposal Sent,Negotiation,Won,Lost',
+            'status' => ['required', 'string', Rule::in(Lead::STATUSES)],
         ]);
 
         $oldStatus = $lead->status;
@@ -128,8 +137,9 @@ class LeadController extends Controller
 
             LeadTimeline::create([
                 'lead_id' => $lead->id,
+                'user_id' => $request->user()->id,
                 'action' => 'Status Updated',
-                'description' => "Status changed from {$oldStatus} to {$validated['status']}."
+                'description' => "Status changed from {$oldStatus} to {$validated['status']}.",
             ]);
         }
 
@@ -142,12 +152,13 @@ class LeadController extends Controller
             'note' => 'required|string',
         ]);
 
-        $lead->notes()->create(['note' => $validated['note']]);
+        $lead->notes()->create(['note' => $validated['note'], 'user_id' => $request->user()->id]);
 
         LeadTimeline::create([
             'lead_id' => $lead->id,
+            'user_id' => $request->user()->id,
             'action' => 'Note Added',
-            'description' => 'A new internal note was added.'
+            'description' => 'A new internal note was added.',
         ]);
 
         return redirect()->back()->with('success', 'Note added successfully.');

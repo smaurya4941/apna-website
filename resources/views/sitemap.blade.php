@@ -29,18 +29,25 @@
         <changefreq>monthly</changefreq>
         <priority>0.95</priority>
     </url>
+    @foreach ($services as $service)
     <url>
-        <loc>{{ route('services.laravel') }}</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    @foreach(config('offerings') as $service)
-    <url>
-        <loc>{{ route($service['route']) }}</loc>
+        <loc>{{ route('services.show', $service) }}</loc>
+        <lastmod>{{ $service->updated_at->toAtomString() }}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     @endforeach
+
+    <!-- Projects -->
+    @foreach ($projects as $project)
+    <url>
+        <loc>{{ route('portfolio.details', $project) }}</loc>
+        <lastmod>{{ $project->updated_at->toAtomString() }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    @endforeach
+
     <!-- Blog Pages -->
     <url>
         <loc>{{ route('blog.index') }}</loc>

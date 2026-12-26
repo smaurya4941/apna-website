@@ -16,6 +16,9 @@ return [
     'name' => env('APP_NAME', 'Apna Developer'),
 
     // Admin account created by the database seeder.
+    // Keeps a test copy of the website out of search engines.
+    'noindex' => (bool) env('SITE_NOINDEX', false),
+
     'admin' => [
         'email' => env('ADMIN_EMAIL') ?: 'admin@example.com',
         'password' => env('ADMIN_PASSWORD'),

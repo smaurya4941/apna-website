@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'SEO Services | Technical, Local and On-Page SEO')
-@section('meta_description', 'Explore ' . config('company.name') . ' SEO services, from keyword research and local search to technical fixes, content improvements and reporting on organic enquiries.')
+@section('title', $service->meta_title ?? $service->title)
+@section('meta_description', $service->meta_description ?? $service->summary)
 
 @section('content')
 <div class="pt-24 sm:pt-32 pb-16 sm:pb-20 bg-slate-50 min-h-screen transition-colors duration-200">
@@ -16,17 +16,17 @@
                 <p class="text-lg sm:text-xl text-slate-600 mb-8">
                     We study how potential customers search for your services, identify pages they struggle to find and prioritize changes that can lead to more relevant visits and enquiries.
                 </p>
-                <a href="{{ route('contact', ['service' => 'seo']) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
+                <a href="{{ route('contact', ['service' => $service->slug]) }}" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-primary text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg">
                     Get a Quote
                 </a>
             </div>
             <div class="relative">
                 <div class="absolute -inset-4 bg-gradient-to-r from-primary via-secondary to-accent rounded-[2rem] blur-lg opacity-30"></div>
                 <div class="relative bg-white p-6 sm:p-8 rounded-2xl shadow-xl">
-                    <svg aria-hidden="true" class="w-12 h-12 text-primary mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! config('offerings.seo.icon') !!}</svg>
+                    <svg aria-hidden="true" class="w-12 h-12 text-primary mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $service->icon !!}</svg>
                     <h2 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">Key Benefits</h2>
                     <ul class="space-y-3 text-lg font-semibold text-dark">
-                        @foreach(config('offerings.seo.benefits') as $benefit)
+                        @foreach(($service->benefits ?? []) as $benefit)
                             <li><span class="text-primary mr-2" aria-hidden="true">✓</span>{{ $benefit }}</li>
                         @endforeach
                     </ul>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Laravel Development Services | Expert Laravel Agency')
-@section('meta_description', 'Hire expert Laravel developers for custom web applications, APIs, and complex business software. We build scalable and secure Laravel solutions.')
+@section('title', $service->meta_title ?? $service->title)
+@section('meta_description', $service->meta_description ?? $service->summary)
 
 @section('content')
 <div class="pt-24 sm:pt-32 pb-16 sm:pb-20 bg-slate-50 min-h-screen transition-colors duration-200">

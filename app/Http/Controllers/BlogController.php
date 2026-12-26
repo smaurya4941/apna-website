@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\BlogPost;
 use App\Models\BlogCategory;
-use Illuminate\Http\Request;
+use App\Models\BlogPost;
 
 class BlogController extends Controller
 {
@@ -23,7 +22,7 @@ class BlogController extends Controller
             ->latest('published_at')
             ->paginate(9);
 
-        $popularCategories = BlogCategory::withCount(['posts' => function($query) {
+        $popularCategories = BlogCategory::withCount(['posts' => function ($query) {
             $query->where('status', 'Published');
         }])->orderByDesc('posts_count')->take(5)->get();
 
@@ -33,7 +32,7 @@ class BlogController extends Controller
     public function category($slug)
     {
         $category = BlogCategory::where('slug', $slug)->firstOrFail();
-        
+
         $posts = BlogPost::with('category', 'author')
             ->where('blog_category_id', $category->id)
             ->where('status', 'Published')

@@ -64,6 +64,9 @@
                 <div>
                     <h4 class="text-sm font-medium text-gray-500 mb-1">Lead Source</h4>
                     <p class="text-gray-900 font-medium">{{ $lead->source ?? 'Direct Website' }}</p>
+                    @if ($lead->landing_page || $lead->utm_source)
+                        <p class="mt-1 text-sm text-gray-500">{{ collect(['First page: ' . $lead->landing_page, $lead->utm_source ? 'Campaign: ' . collect([$lead->utm_source, $lead->utm_medium, $lead->utm_campaign])->filter()->join(' / ') : null])->filter()->join(' • ') }}</p>
+                    @endif
                 </div>
             </div>
         </div>
@@ -134,7 +137,7 @@
                     @forelse($lead->notes as $note)
                         <div class="bg-yellow-50 border border-yellow-100 p-4 rounded-lg">
                             <p class="text-sm text-gray-800">{{ $note->note }}</p>
-                            <p class="text-xs text-gray-500 mt-2 text-right">{{ $note->created_at->format('M d, Y h:i A') }}</p>
+                            <p class="text-xs text-gray-500 mt-2 text-right">{{ $note->user?->name ? $note->user->name . ' • ' : '' }}{{ $note->created_at->format('M d, Y h:i A') }}</p>
                         </div>
                     @empty
                         <p class="text-gray-500 text-center py-4 text-sm">No internal notes added yet.</p>

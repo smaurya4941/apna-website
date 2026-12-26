@@ -27,10 +27,15 @@ class DatabaseSeeder extends Seeder
         if (! $admin->exists || $password) {
             $admin->fill(['name' => 'Admin', 'password' => $password ?: Str::random(40)]);
             $admin->email_verified_at = now();
+            $admin->role = User::ROLE_ADMIN;
             $admin->save();
         }
 
         $this->call([
+            ServiceSeeder::class,
+            ProjectSeeder::class,
+            FaqSeeder::class,
+            TeamMemberSeeder::class,
             BlogSeeder::class,
             TestimonialSeeder::class,
         ]);

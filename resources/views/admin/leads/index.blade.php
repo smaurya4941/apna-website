@@ -39,25 +39,18 @@
         </div>
         <div class="w-full sm:w-40">
             <select name="project_type" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3">
-                <option value="All" {{ request('project_type') == 'All' ? 'selected' : '' }}>All Projects</option>
-                @foreach(config('offerings') as $service)
-                    <option @selected(request('project_type') === $service['title'])>{{ $service['title'] }}</option>
+                <option value="All">All Projects</option>
+                @foreach ($projectTypes as $option)
+                    <option @selected(request('project_type') === $option)>{{ $option }}</option>
                 @endforeach
-                {{-- Keep filters for previously submitted leads. --}}
-                <option value="Website" {{ request('project_type') == 'Website' ? 'selected' : '' }}>Website</option>
-                <option value="CRM" {{ request('project_type') == 'CRM' ? 'selected' : '' }}>CRM</option>
-                <option value="ERP" {{ request('project_type') == 'ERP' ? 'selected' : '' }}>ERP</option>
-                <option value="School System" {{ request('project_type') == 'School System' ? 'selected' : '' }}>School System</option>
-                <option value="SaaS" {{ request('project_type') == 'SaaS' ? 'selected' : '' }}>SaaS</option>
-                <option value="Custom Software" {{ request('project_type') == 'Custom Software' ? 'selected' : '' }}>Custom Software</option>
             </select>
         </div>
         <div class="w-full sm:w-32">
             <select name="budget" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3">
-                <option value="All" {{ request('budget') == 'All' ? 'selected' : '' }}>All Budgets</option>
-                <option value="Low" {{ request('budget') == 'Low' ? 'selected' : '' }}>Low</option>
-                <option value="Medium" {{ request('budget') == 'Medium' ? 'selected' : '' }}>Medium</option>
-                <option value="High" {{ request('budget') == 'High' ? 'selected' : '' }}>High</option>
+                <option value="All">All Budgets</option>
+                @foreach ($budgets as $option)
+                    <option @selected(request('budget') === $option)>{{ $option }}</option>
+                @endforeach
             </select>
         </div>
         <div>

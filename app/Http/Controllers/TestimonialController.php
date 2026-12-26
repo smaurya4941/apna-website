@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class TestimonialController extends Controller
@@ -11,6 +12,7 @@ class TestimonialController extends Controller
     public function index()
     {
         $testimonials = Testimonial::latest()->paginate(10);
+
         return view('admin.testimonials.index', compact('testimonials'));
     }
 
@@ -90,16 +92,17 @@ class TestimonialController extends Controller
         }
         $testimonial->delete();
         $this->clearCache();
+
         return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial deleted.');
     }
 
     public function toggle(Request $request, Testimonial $testimonial)
     {
         if ($request->has('is_featured')) {
-            $testimonial->update(['is_featured' => !$testimonial->is_featured]);
+            $testimonial->update(['is_featured' => ! $testimonial->is_featured]);
         }
         if ($request->has('is_hidden')) {
-            $testimonial->update(['is_hidden' => !$testimonial->is_hidden]);
+            $testimonial->update(['is_hidden' => ! $testimonial->is_hidden]);
         }
 
         $this->clearCache();
@@ -109,12 +112,12 @@ class TestimonialController extends Controller
 
     private function clearCache()
     {
-        \Illuminate\Support\Facades\Cache::forget('featured_testimonials');
-        \Illuminate\Support\Facades\Cache::forget('total_testimonials_count');
-        
+        Cache::forget('featured_testimonials');
+        Cache::forget('total_testimonials_count');
+
         // Clear paginated pages up to page 10 to be safe
         for ($i = 1; $i <= 10; $i++) {
-            \Illuminate\Support\Facades\Cache::forget('testimonials_page_' . $i);
+            Cache::forget('testimonials_page_'.$i);
         }
     }
 }

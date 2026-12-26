@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', $project['title'] . ' | Case Study')
-@section('meta_description', $project['title'] . ' case study by ' . config('company.name') . ': the problem, the solution we built and the technology behind it.')
+@section('title', $project->meta_title ?? $project->title . ' | Case Study')
+@section('meta_description', $project->meta_description ?? $project->title . ' case study by ' . config('company.name') . '. ' . $project->summary)
 
 @section('content')
 <!-- Hero Section -->
 <section class="relative bg-slate-900 text-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
     <div class="absolute inset-0 z-0 opacity-20">
-        <img src="{{ $project['image'] }}" alt="Background" class="w-full h-full object-cover">
+        <img src="{{ $project->cover_url }}" alt="" class="w-full h-full object-cover">
     </div>
     <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/90 to-slate-900/80 z-10"></div>
     
@@ -18,24 +18,24 @@
                 Back to Portfolio
             </a>
             
+            @if ($project->industry)
             <div class="flex items-center gap-3 mb-6">
                 <span class="bg-blue-500/20 text-blue-300 border border-blue-400/30 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider">
-                    {{ $project['industry'] }}
+                    {{ $project->industry->name }}
                 </span>
             </div>
+            @endif
 
             <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-manrope leading-tight mb-6">
-                {{ $project['title'] }}
+                {{ $project->title }}
             </h1>
             
+            <p class="max-w-3xl text-lg text-slate-300 sm:text-xl">{{ $project->summary }}</p>
+
             <div class="flex flex-wrap gap-6 text-slate-300 mt-8">
                 <div class="flex items-center gap-2">
-                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <span><strong>Duration:</strong> {{ $project['duration'] }}</span>
-                </div>
-                <div class="flex items-center gap-2">
                     <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                    <span><strong>Tech:</strong> {{ implode(', ', array_keys($project['technologies'])) }}</span>
+                    <span><strong>Tech:</strong> {{ $project->technologies->pluck('name')->join(', ') }}</span>
                 </div>
             </div>
         </div>
@@ -50,6 +50,7 @@
             <!-- Left Column: Story -->
             <div class="lg:col-span-8">
                 
+                @if ($project->problem)
                 <!-- Business Problem -->
                 <div class="mb-12 sm:mb-16">
                     <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
@@ -57,69 +58,65 @@
                         The Business Problem
                     </h2>
                     <p class="text-base sm:text-lg text-slate-600 leading-relaxed bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 transition-colors">
-                        {{ $project['overview'] }}
+                        {{ $project->problem }}
                     </p>
                 </div>
+                @endif
 
-                <!-- Proposed Solution -->
+                @if ($project->solution || $project->features)
+                <!-- The Solution -->
                 <div class="mb-12 sm:mb-16">
                     <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
                         <svg class="w-8 h-8 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-                        Proposed Solution
+                        The Solution
                     </h2>
+                    @if ($project->solution)
                     <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-                        {{ $project['solution'] }}
+                        {{ $project->solution }}
                     </p>
-                    
+                    @endif
+
+                    @if ($project->features)
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden transition-colors">
                         <div class="bg-slate-800 px-6 sm:px-8 py-4">
                             <h3 class="text-white font-bold text-lg">Features Implemented</h3>
                         </div>
                         <div class="p-6 sm:p-8">
                             <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                @foreach($project['features'] as $feature => $desc)
+                                @foreach($project->features as $feature)
                                 <li class="flex items-start gap-3">
                                     <svg class="w-6 h-6 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                                     <div>
-                                        <strong class="block text-slate-800">{{ $feature }}</strong>
-                                        <span class="text-sm text-slate-600">{{ $desc }}</span>
+                                        <strong class="block text-slate-800">{{ $feature['title'] }}</strong>
+                                        <span class="text-sm text-slate-600">{{ $feature['text'] }}</span>
                                     </div>
                                 </li>
                                 @endforeach
                             </ul>
                         </div>
                     </div>
+                    @endif
                 </div>
+                @endif
 
-                <!-- Screenshots -->
+                @if ($project->images->isNotEmpty())
                 <div class="mb-12 sm:mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-8">System Interface</h2>
-                    <div class="space-y-8">
-                        <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200">
-                            <div class="bg-slate-800 px-4 py-2 flex items-center gap-2">
-                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                                <span class="text-xs text-slate-400 ml-2">Desktop View</span>
-                            </div>
-                            <img src="{{ $project['screenshots']['desktop'] }}" alt="Desktop View" class="w-full">
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200">
-                                <div class="bg-slate-800 px-4 py-2 text-center">
-                                    <span class="text-xs text-slate-400">Tablet View</span>
-                                </div>
-                                <img src="{{ $project['screenshots']['tablet'] }}" alt="Tablet View" class="w-full">
-                            </div>
-                            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200 mx-auto w-full max-w-[260px]">
-                                <div class="bg-slate-800 px-4 py-2 text-center rounded-t-xl">
-                                    <span class="text-xs text-slate-400">Mobile View</span>
-                                </div>
-                                <img src="{{ $project['screenshots']['mobile'] }}" alt="Mobile View" class="w-full">
-                            </div>
-                        </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-8">Screenshots</h2>
+                    <div class="grid gap-8 md:grid-cols-2">
+                        @foreach ($project->images as $image)
+                            <img src="{{ $image->url }}" alt="{{ $image->alt_text }}" loading="lazy" class="w-full rounded-xl border border-slate-200 shadow-lg">
+                        @endforeach
                     </div>
                 </div>
+                @endif
+
+                @if (! $project->problem && ! $project->solution)
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                    <h2 class="mb-3 text-2xl font-bold text-slate-800">About this project</h2>
+                    <p class="text-lg leading-relaxed text-slate-600">{{ $project->summary }}</p>
+                    <a href="{{ route('contact') }}" class="mt-6 inline-flex font-semibold text-primary hover:underline">Ask us about this project</a>
+                </div>
+                @endif
 
             </div>
 
@@ -132,26 +129,21 @@
                         <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                         Technology Stack
                     </h3>
-                    <div class="space-y-6">
-                        @foreach($project['technologies'] as $tech => $reason)
-                        <div>
-                            <span class="inline-block bg-slate-100 text-slate-800 font-bold px-3 py-1 rounded-md text-sm mb-2">
-                                {{ $tech }}
-                            </span>
-                            <p class="text-sm text-slate-600">{{ $reason }}</p>
-                        </div>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach ($project->technologies as $technology)
+                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-800">{{ $technology->name }}</span>
                         @endforeach
                     </div>
                 </div>
 
-                <!-- Outcomes -->
+                @if ($project->results)
                 <div class="bg-primary text-white p-6 sm:p-8 rounded-2xl shadow-lg">
                     <h3 class="text-2xl font-bold font-manrope mb-6 flex items-center gap-3">
                         <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
                         Outcome
                     </h3>
                     <ul class="space-y-4 text-base">
-                        @foreach($project['results'] as $result)
+                        @foreach($project->results as $result)
                         <li class="flex items-start gap-3">
                             <svg class="w-5 h-5 text-green-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                             <span>{{ $result }}</span>
@@ -159,6 +151,7 @@
                         @endforeach
                     </ul>
                 </div>
+                @endif
 
             </div>
         </div>
@@ -171,13 +164,13 @@
         <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-10 sm:mb-12">Related Projects</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach($relatedProjects as $related)
-            <a href="{{ route('portfolio.details', $related['slug']) }}" class="group block bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300">
+            <a href="{{ route('portfolio.details', $related) }}" class="group block bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300">
                 <div class="h-48 overflow-hidden">
-                    <img src="{{ $related['image'] }}" alt="{{ $related['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="{{ $related->cover_url }}" alt="{{ $related->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-6">
-                    <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-2">{{ $related['industry'] }}</span>
-                    <h3 class="text-xl font-bold text-slate-800 group-hover:text-primary transition-colors">{{ $related['title'] }}</h3>
+                    <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-2">{{ $related->industry?->name }}</span>
+                    <h3 class="text-xl font-bold text-slate-800 group-hover:text-primary transition-colors">{{ $related->title }}</h3>
                 </div>
             </a>
             @endforeach

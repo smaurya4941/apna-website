@@ -17,6 +17,7 @@ class SiteBrandingTest extends TestCase
     {
         parent::setUp();
 
+        $this->seed(DatabaseSeeder::class);
         config(['company.name' => 'Example Studio']);
     }
 
@@ -37,8 +38,6 @@ class SiteBrandingTest extends TestCase
     #[DataProvider('publicPages')]
     public function test_page_uses_the_configured_name_and_light_theme(string $path): void
     {
-        $this->seed(DatabaseSeeder::class);
-
         $response = $this->get($path)->assertOk();
         $html = $response->getContent();
 
