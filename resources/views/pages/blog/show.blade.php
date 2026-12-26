@@ -37,74 +37,46 @@
 @endpush
 
 @section('content')
-<div class="bg-white min-h-screen pt-24 pb-12 transition-colors duration-200">
-    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Header -->
-        <header class="text-center mb-10">
-            @if($post->category)
-                <a href="{{ route('blog.category', $post->category->slug) }}" class="inline-block text-sm font-semibold text-blue-600 mb-4 uppercase tracking-wider hover:underline">
-                    {{ $post->category->name }}
-                </a>
-            @endif
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight mb-6 transition-colors leading-tight">
-                {{ $post->title }}
-            </h1>
-            <div class="flex items-center justify-center text-gray-500 space-x-4">
-                <span class="flex items-center">
-                    <svg class="w-5 h-5 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                    {{ $post->author->name ?? 'Admin' }}
-                </span>
-                <span class="flex items-center">
-                    <svg class="w-5 h-5 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    <time datetime="{{ $post->published_at }}">{{ $post->published_at->format('F d, Y') }}</time>
-                </span>
-            </div>
-        </header>
-
-        <!-- Featured Image -->
-        @if($post->featured_image)
-            <div class="mb-12 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
-                <img src="{{ \App\Support\Media::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-auto max-h-[600px] object-cover">
-            </div>
-        @endif
-
-        <!-- Content -->
-        <div class="prose prose-lg prose-blue max-w-none mb-16">
-            {!! $post->safe_content !!}
-        </div>
-
-    </article>
-
-    <!-- Related Posts -->
-    @if($relatedPosts->count() > 0)
-    <div class="bg-gray-50 py-16 border-t border-gray-200 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-gray-900 mb-10 text-center">Read Next</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                @foreach($relatedPosts as $related)
-                <a href="{{ route('blog.show', $related->slug) }}" class="group block">
-                    <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-gray-100 h-full flex flex-col">
-                        <div class="h-40 bg-gray-200 relative overflow-hidden">
-                            @if($related->featured_image)
-                                <img src="{{ \App\Support\Media::url($related->featured_image) }}" alt="{{ $related->title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            @endif
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col">
-                            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
-                                {{ $related->title }}
-                            </h3>
-                            <p class="text-sm text-gray-500 mt-auto">
-                                {{ $related->published_at->format('M d, Y') }}
-                            </p>
-                        </div>
-                    </div>
-                </a>
-                @endforeach
-            </div>
+<article>
+    <div class="border-b border-slate-200 bg-slate-50 py-12 sm:py-16">
+        <div class="mx-auto max-w-3xl px-5 sm:px-6">
+            <nav aria-label="Breadcrumb" class="mb-6">
+                <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600">
+                    <li><a href="{{ route('blog.index') }}" class="underline-offset-4 hover:text-primary hover:underline">Blog</a></li>
+                    @if ($post->category)
+                        <li aria-hidden="true">/</li>
+                        <li><a href="{{ route('blog.category', $post->category->slug) }}" class="underline-offset-4 hover:text-primary hover:underline">{{ $post->category->name }}</a></li>
+                    @endif
+                </ol>
+            </nav>
+            <h1 class="heading-1">{{ $post->title }}</h1>
+            <p class="mt-5 text-slate-600">
+                By {{ $post->author->name ?? config('company.name') }}@if ($post->published_at), <time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time>@endif
+            </p>
         </div>
     </div>
-    @endif
-</div>
+
+    <div class="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
+        @if ($post->featured_image)
+            <img src="{{ \App\Support\Media::url($post->featured_image) }}" alt="" width="768" height="432" class="mb-10 aspect-video w-full rounded-xl border border-slate-200 object-cover">
+        @endif
+        <div class="article">
+            {!! $post->safe_content !!}
+        </div>
+    </div>
+</article>
+
+@if ($relatedPosts->isNotEmpty())
+    <x-section id="read-next" title="Read next" soft :more="['All posts' => route('blog.index')]">
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            @foreach ($relatedPosts as $related)
+                <li><x-card.post :post="$related" heading="h3" /></li>
+            @endforeach
+        </ul>
+    </x-section>
+@endif
+
+<x-cta title="Need help with this?" text="Tell us what you are working on and we will suggest a clear next step.">
+    <x-button :href="route('contact')" variant="inverse">Talk to Us</x-button>
+</x-cta>
 @endsection

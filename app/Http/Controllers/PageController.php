@@ -7,6 +7,7 @@ use App\Models\Industry;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\TeamMember;
+use App\Models\Technology;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -17,19 +18,33 @@ class PageController extends Controller
     public function home(): View
     {
         return view('home', [
-            'services' => Service::listed()->where('is_featured', true),
+            // The most used technologies first.
+            'technologies' => Technology::whereHas('projects', fn ($query) => $query->published())
+                ->withCount(['projects' => fn ($query) => $query->published()])
+                ->orderByDesc('projects_count')
+                ->orderBy('name')
+                ->take(8)
+                ->get(),
             'projects' => Project::published()->ordered()
                 ->where('is_featured', true)
-                ->with('technologies')
+                ->with(['industry', 'technologies'])
                 ->take(3)
                 ->get(),
+            'members' => TeamMember::published()->ordered()->take(4)->get(),
+            // Cleared by TestimonialController when a testimonial changes.
+            'testimonials' => Cache::remember('featured_testimonials', 3600, fn () => Testimonial::where('is_hidden', false)
+                ->where('is_featured', true)
+                ->orderBy('sort_order')
+                ->latest()
+                ->take(3)
+                ->get()),
             'faqs' => Faq::published()->ordered()->whereNull('service_id')->get(),
         ]);
     }
 
     public function about(): View
     {
-        return view('pages.about', ['services' => Service::listed()]);
+        return view('pages.about', ['members' => TeamMember::published()->ordered()->take(4)->get()]);
     }
 
     public function team(): View
@@ -82,7 +97,7 @@ class PageController extends Controller
         return view('pages.portfolio-details', compact('project', 'relatedProjects'));
     }
 
-    public function estimator(): View
+    public function estimator(Request $request): View
     {
         $projectTypes = Service::listed()->map(fn (Service $service) => [
             'value' => $service->slug,
@@ -92,7 +107,9 @@ class PageController extends Controller
                 : ['quoteUrl' => route('contact', ['service' => $service->slug])]),
         ])->values();
 
-        return view('pages.estimator', compact('projectTypes'));
+        $selected = $projectTypes->firstWhere('value', $request->string('service')->toString())['value'] ?? null;
+
+        return view('pages.estimator', compact('projectTypes', 'selected'));
     }
 
     public function testimonials(Request $request): View
@@ -110,11 +127,8 @@ class PageController extends Controller
 
     public function contact(Request $request): View
     {
-        $services = Service::listed();
-
         return view('pages.contact', [
-            'categories' => Service::grouped(),
-            'selectedService' => $services->firstWhere('slug', $request->string('service')->toString())?->title,
+            'selectedService' => Service::listed()->firstWhere('slug', $request->string('service')->toString())?->title,
         ]);
     }
 }

@@ -92,7 +92,6 @@ class SiteBrandingTest extends TestCase
     public function test_homepage_speaks_as_a_company(): void
     {
         $this->get('/')
-            ->assertSee('Why Choose Us')
             ->assertDontSee('Agency Leader')
             ->assertDontSee('Why Choose Me')
             ->assertDontSee('View My Work')

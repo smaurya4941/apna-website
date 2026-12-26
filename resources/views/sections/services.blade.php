@@ -1,29 +1,26 @@
-<section class="pt-8 pb-10 sm:pt-12 sm:pb-12 bg-slate-50 transition-colors duration-200 relative" id="services">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16">
-            <div class="max-w-2xl">
-                <span class="text-primary font-semibold tracking-wider uppercase text-sm flex items-center gap-2"><div class="w-8 h-0.5 bg-primary"></div> Our Expertise</span>
-                <h2 class="mt-4 text-3xl sm:text-4xl font-bold font-manrope text-dark">High-Impact Digital Solutions</h2>
+@if ($serviceGroups->isNotEmpty())
+<x-section id="services" title="What we do" intro="Your website, software and marketing from one team, so they work together." :more="['All services' => route('services.index')]">
+    <div class="divide-y divide-slate-200 border-y border-slate-200">
+        @foreach ($serviceGroups as $group)
+            <div class="grid gap-5 py-8 lg:grid-cols-12 lg:gap-10">
+                <div class="lg:col-span-5">
+                    <h3 class="text-xl font-semibold text-dark">{{ $group->name }}</h3>
+                    @if ($group->summary)
+                        <p class="mt-2 max-w-md leading-relaxed text-slate-600">{{ $group->summary }}</p>
+                    @endif
+                </div>
+                <ul class="grid content-start gap-x-8 sm:grid-cols-2 lg:col-span-7">
+                    @foreach ($group->services as $service)
+                        <li>
+                            <a href="{{ route('services.show', $service) }}" class="group flex min-h-[3rem] items-center gap-3 font-medium text-dark hover:text-primary">
+                                <svg class="h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">{!! $service->icon ?? '<circle cx="12" cy="12" r="9" stroke-width="2"></circle>' !!}</svg>
+                                <span class="underline-offset-4 group-hover:underline">{{ $service->title }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-            <div class="mt-6 md:mt-0 flex flex-wrap gap-3">
-                <a href="{{ route('services.index') }}" class="inline-flex items-center justify-center px-6 py-2.5 font-semibold rounded-lg bg-primary text-white hover:bg-blue-700 shadow-sm hover:shadow transition-all duration-200">
-                    View All Services
-                </a>
-                <a href="{{ route('portfolio') }}" class="inline-flex items-center justify-center px-6 py-2.5 font-medium rounded-lg border-2 border-slate-200 text-slate-700 hover:border-primary hover:text-primary bg-white shadow-sm hover:shadow transition-all duration-200">
-                    View Case Studies
-                </a>
-            </div>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" style="grid-auto-rows: 1fr">
-            @foreach ($services as $service)
-                <x-card.service-premium
-                    :title="$service->title"
-                    :href="route('services.show', $service)"
-                    :benefits="$service->benefits ?? []"
-                    :icon="$service->icon"
-                />
-            @endforeach
-        </div>
+        @endforeach
     </div>
-</section>
+</x-section>
+@endif

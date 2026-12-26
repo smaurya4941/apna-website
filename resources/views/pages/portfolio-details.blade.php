@@ -3,208 +3,128 @@
 @section('title', $project->meta_title ?? $project->title . ' | Case Study')
 @section('meta_description', $project->meta_description ?? $project->title . ' case study by ' . config('company.name') . '. ' . $project->summary)
 
+@php $contactUrl = route('contact', array_filter(['service' => $project->services->first()?->slug])); @endphp
+
 @section('content')
-<!-- Hero Section -->
-<section class="relative bg-slate-900 text-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
-    @if ($project->cover_url)
-    <div class="absolute inset-0 z-0 opacity-20">
-        <img src="{{ $project->cover_url }}" alt="" class="w-full h-full object-cover">
-    </div>
-    @endif
-    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/90 to-slate-900/80 z-10"></div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-        <div class="max-w-4xl">
-            <a href="{{ route('portfolio') }}" class="inline-flex items-center text-blue-400 hover:text-white transition-colors mb-8 font-medium">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                All projects
-            </a>
-            
-            @if ($project->industry)
-            <div class="flex items-center gap-3 mb-6">
-                <span class="bg-blue-500/20 text-blue-300 border border-blue-400/30 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider">
-                    {{ $project->industry->name }}
-                </span>
-            </div>
+<x-page-header :title="$project->title" :intro="$project->summary" :crumbs="['Home' => route('home'), 'Work' => route('portfolio')]" />
+
+<div class="section bg-white">
+    <div class="container-site grid gap-12 lg:grid-cols-12">
+        <div class="space-y-12 lg:col-span-8">
+            @if ($project->cover_url)
+                <img src="{{ $project->cover_url }}" alt="" width="960" height="540" class="aspect-video w-full rounded-xl border border-slate-200 object-cover">
             @endif
 
-            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-manrope leading-tight mb-6">
-                {{ $project->title }}
-            </h1>
-            
-            <p class="max-w-3xl text-lg text-slate-300 sm:text-xl">{{ $project->summary }}</p>
-        </div>
-    </div>
-</section>
+            @if ($project->problem)
+                <section aria-labelledby="problem">
+                    <h2 id="problem" class="heading-2">The problem</h2>
+                    <p class="lead mt-4">{{ $project->problem }}</p>
+                </section>
+            @endif
 
-<!-- Main Content -->
-<section class="py-16 sm:py-20 bg-slate-50 transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-            
-            <!-- Left Column: Story -->
-            <div class="lg:col-span-8">
-                
-                @if ($project->problem)
-                <!-- Business Problem -->
-                <div class="mb-12 sm:mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
-                        <svg class="w-8 h-8 text-red-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        The Business Problem
-                    </h2>
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 transition-colors">
-                        {{ $project->problem }}
-                    </p>
-                </div>
-                @endif
+            @if ($project->solution)
+                <section aria-labelledby="solution">
+                    <h2 id="solution" class="heading-2">The solution</h2>
+                    <p class="lead mt-4">{{ $project->solution }}</p>
+                </section>
+            @endif
 
-                @if ($project->solution || $project->features)
-                <!-- The Solution -->
-                <div class="mb-12 sm:mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
-                        <svg class="w-8 h-8 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-                        The Solution
-                    </h2>
-                    @if ($project->solution)
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-                        {{ $project->solution }}
-                    </p>
-                    @endif
+            @if (! $project->problem && ! $project->solution)
+                <section aria-labelledby="about-project">
+                    <h2 id="about-project" class="heading-2">About this project</h2>
+                    <p class="lead mt-4">Want to know how it works or what we could build for you? We are happy to walk you through it.</p>
+                    <a href="{{ $contactUrl }}" class="text-link mt-5">Ask us about this project <x-icon name="arrow-right" class="h-4 w-4" /></a>
+                </section>
+            @endif
 
-                    @if ($project->features)
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden transition-colors">
-                        <div class="bg-slate-800 px-6 sm:px-8 py-4">
-                            <h3 class="text-white font-bold text-lg">Features Implemented</h3>
-                        </div>
-                        <div class="p-6 sm:p-8">
-                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                @foreach($project->features as $feature)
-                                <li class="flex items-start gap-3">
-                                    <svg class="w-6 h-6 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                    <div>
-                                        <strong class="block text-slate-800">{{ $feature['title'] }}</strong>
-                                        <span class="text-sm text-slate-600">{{ $feature['text'] ?? '' }}</span>
-                                    </div>
-                                </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-                    @endif
-                </div>
-                @endif
+            @if ($project->features)
+                <section aria-labelledby="features">
+                    <h2 id="features" class="heading-2">What we built</h2>
+                    <ul class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                        @foreach ($project->features as $feature)
+                            <li class="border-t border-slate-300 pt-4">
+                                <h3 class="heading-3">{{ $feature['title'] }}</h3>
+                                @if ($feature['text'] ?? null)
+                                    <p class="mt-1.5 leading-relaxed text-slate-600">{{ $feature['text'] }}</p>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
 
-                @if ($project->images->isNotEmpty())
-                <div class="mb-12 sm:mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-8">Screenshots</h2>
-                    <div class="grid gap-8 md:grid-cols-2">
+            @if ($project->results)
+                <section aria-labelledby="results">
+                    <h2 id="results" class="heading-2">The outcome</h2>
+                    <ul class="mt-5 space-y-3 text-lg text-dark">
+                        @foreach ($project->results as $result)
+                            <li class="flex gap-3"><x-icon name="check" class="mt-1 h-5 w-5 text-primary" /> {{ $result }}</li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
+
+            @if ($project->images->isNotEmpty())
+                <section aria-labelledby="screenshots">
+                    <h2 id="screenshots" class="heading-2">Screenshots</h2>
+                    <div class="mt-6 grid gap-6 md:grid-cols-2">
                         @foreach ($project->images as $image)
-                            <img src="{{ $image->url }}" alt="{{ $image->alt_text }}" loading="lazy" class="w-full rounded-xl border border-slate-200 shadow-lg">
+                            <img src="{{ $image->url }}" alt="{{ $image->alt_text }}" loading="lazy" class="w-full rounded-xl border border-slate-200">
                         @endforeach
                     </div>
-                </div>
-                @endif
+                </section>
+            @endif
+        </div>
 
-                @if (! $project->problem && ! $project->solution)
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-                    <h2 class="mb-3 text-2xl font-bold text-slate-800">About this project</h2>
-                    <p class="text-lg leading-relaxed text-slate-600">{{ $project->summary }}</p>
-                    <a href="{{ route('contact', array_filter(['service' => $project->services->first()?->slug])) }}" class="mt-6 inline-flex font-semibold text-primary hover:underline">Ask us about this project</a>
-                </div>
-                @endif
-
-            </div>
-
-            <!-- Right Column: Sidebar -->
-            <div class="lg:col-span-4 space-y-8">
-                
-                @if ($project->client_name || $project->completed_on || $project->live_url)
-                <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
-                    <h3 class="mb-4 text-2xl font-bold text-slate-800">Project Details</h3>
-                    <dl class="space-y-3 text-slate-600">
-                        @if ($project->client_name)
-                            <div><dt class="text-sm font-semibold text-slate-800">Client</dt><dd>{{ $project->client_name }}</dd></div>
-                        @endif
-                        @if ($project->completed_on)
-                            <div><dt class="text-sm font-semibold text-slate-800">Completed</dt><dd>{{ $project->completed_on->format('F Y') }}</dd></div>
-                        @endif
-                    </dl>
+        <aside aria-label="Project details" class="lg:col-span-4">
+            <div class="card p-6 lg:sticky lg:top-28">
+                <dl class="space-y-5">
+                    @if ($project->client_name)
+                        <div><dt class="text-sm text-slate-600">Client</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->client_name }}</dd></div>
+                    @endif
+                    @if ($project->industry)
+                        <div><dt class="text-sm text-slate-600">Industry</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->industry->name }}</dd></div>
+                    @endif
+                    @if ($project->completed_on)
+                        <div><dt class="text-sm text-slate-600">Completed</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->completed_on->format('F Y') }}</dd></div>
+                    @endif
+                    @if ($project->services->isNotEmpty())
+                        <div>
+                            <dt class="text-sm text-slate-600">Services</dt>
+                            @foreach ($project->services as $service)
+                                <dd class="mt-0.5"><a href="{{ route('services.show', $service) }}" class="text-link">{{ $service->title }}</a></dd>
+                            @endforeach
+                        </div>
+                    @endif
+                    @if ($project->technologies->isNotEmpty())
+                        <div>
+                            <dt class="text-sm text-slate-600">Technologies</dt>
+                            <dd class="mt-2 flex flex-wrap gap-2">
+                                @foreach ($project->technologies as $technology)
+                                    <span class="tag">{{ $technology->name }}</span>
+                                @endforeach
+                            </dd>
+                        </div>
+                    @endif
+                </dl>
+                <div class="mt-7 grid gap-3">
+                    <x-button :href="$contactUrl">Discuss a similar project</x-button>
                     @if ($project->live_url)
-                        <a href="{{ $project->live_url }}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex font-semibold text-primary hover:underline">Visit the live website</a>
+                        <x-button :href="$project->live_url" variant="secondary" target="_blank" rel="noopener noreferrer">Visit the live website</x-button>
                     @endif
                 </div>
-                @endif
-
-                @if ($project->services->isNotEmpty())
-                <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
-                    <h3 class="mb-4 text-2xl font-bold text-slate-800">Services</h3>
-                    <ul class="space-y-2">
-                        @foreach ($project->services as $service)
-                            <li><a href="{{ route('services.show', $service) }}" class="font-semibold text-primary hover:underline">{{ $service->title }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                @endif
-
-                @if ($project->technologies->isNotEmpty())
-                <!-- Technology Stack -->
-                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 transition-colors">
-                    <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                        Technology Stack
-                    </h3>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach ($project->technologies as $technology)
-                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-800">{{ $technology->name }}</span>
-                        @endforeach
-                    </div>
-                </div>
-                @endif
-
-                @if ($project->results)
-                <div class="bg-primary text-white p-6 sm:p-8 rounded-2xl shadow-lg">
-                    <h3 class="text-2xl font-bold font-manrope mb-6 flex items-center gap-3">
-                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                        Outcome
-                    </h3>
-                    <ul class="space-y-4 text-base">
-                        @foreach($project->results as $result)
-                        <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-green-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            <span>{{ $result }}</span>
-                        </li>
-                        @endforeach
-                    </ul>
-                </div>
-                @endif
-
             </div>
-        </div>
+        </aside>
     </div>
-</section>
+</div>
 
 @if ($relatedProjects->isNotEmpty())
-<section class="border-t border-slate-100 bg-white py-16 sm:py-20" aria-labelledby="related-projects">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="related-projects" class="mb-10 text-2xl font-bold text-slate-800 sm:text-3xl">Related projects</h2>
+    <x-section id="related-projects" title="Related projects" soft :more="['All projects' => route('portfolio')]">
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($relatedProjects as $related)
                 <li><x-card.project :project="$related" /></li>
             @endforeach
         </ul>
-    </div>
-</section>
+    </x-section>
 @endif
-
-<!-- CTA -->
-<section class="py-20 sm:py-24 bg-primary text-white text-center">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl sm:text-4xl font-bold font-manrope mb-6">Interested in a similar solution?</h2>
-        <p class="text-lg sm:text-xl text-blue-100 mb-10">Let's discuss how we can engineer a custom system for your operations.</p>
-        <a href="{{ route('contact', array_filter(['service' => $project->services->first()?->slug])) }}" class="inline-block bg-white text-primary font-bold py-4 px-10 rounded-full hover:bg-slate-100 transition-colors shadow-lg text-lg">
-            Get Free Consultation
-        </a>
-    </div>
-</section>
-
 @endsection

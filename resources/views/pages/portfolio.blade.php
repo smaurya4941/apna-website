@@ -4,87 +4,29 @@
 @section('meta_description', 'See projects by ' . config('company.name') . ': school management, inventory, attendance, healthcare, AI and e-commerce systems.')
 
 @section('content')
-<!-- Hero Section -->
-<section class="bg-primary text-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:py-32">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-manrope leading-tight mb-4 sm:mb-6">
-            Real Projects. Real Solutions.
-        </h1>
-        <p class="text-lg sm:text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-            A collection of websites, platforms, and systems designed to solve real business problems.
-        </p>
-    </div>
-</section>
+<x-page-header title="Real projects, real solutions" intro="Websites, platforms and systems built to solve real business problems." />
 
-<!-- Portfolio Section -->
-<section class="py-20 bg-slate-50 transition-colors duration-200" x-data="{ filter: 'all' }">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Filters -->
-        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-16">
-            @foreach (['all' => 'All Projects'] + $industries->pluck('name', 'slug')->all() as $key => $label)
-            <button type="button" @click="filter = '{{ $key }}'"
-                    :aria-pressed="(filter === '{{ $key }}').toString()"
-                    :class="filter === '{{ $key }}' ? 'bg-primary text-white' : 'bg-white text-slate-600 hover:bg-slate-100'"
-                    class="px-4 sm:px-6 py-2 text-sm sm:text-base rounded-full font-medium transition-colors border border-slate-200 shadow-sm">
-                {{ $label }}
-            </button>
-            @endforeach
-        </div>
-
-        <!-- Case Study Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @foreach($projects as $project)
-            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col"
-                 x-show="filter === 'all' || filter === '{{ $project->industry?->slug }}'"
-                 x-transition>
-                <div class="h-64 overflow-hidden relative group">
-                    <img src="{{ $project->cover_url }}" loading="lazy" alt="{{ $project->title }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                </div>
-                <div class="p-8 flex flex-col flex-grow">
-                    @if ($project->industry)
-                    <div class="flex items-center gap-2 mb-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">
-                            {{ $project->industry->name }}
-                        </span>
-                    </div>
-                    @endif
-                    <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-3">{{ $project->title }}</h3>
-                    <p class="text-slate-600 mb-6 flex-grow">{{ $project->summary }}</p>
-                    
-                    <div class="space-y-3 mb-8">
-                        <div class="flex gap-2">
-                            <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                            <span class="text-sm text-slate-600"><strong>Tech:</strong> {{ $project->technologies->pluck('name')->join(', ') }}</span>
-                        </div>
-                        @if ($project->results)
-                        <div class="flex gap-2">
-                            <svg class="w-5 h-5 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span class="text-sm text-slate-600"><strong>Result:</strong> {{ $project->results[0] }}</span>
-                        </div>
-                        @endif
-                    </div>
-
-                    <a href="{{ route('portfolio.details', $project) }}" class="mt-auto block w-full text-center bg-slate-50 hover:bg-primary hover:text-white text-primary font-bold py-3 rounded-lg transition-colors border border-slate-100">
-                        View Case Study
-                    </a>
-                </div>
+<section class="section bg-white" aria-label="Projects" x-data="{ filter: 'all' }">
+    <div class="container-site">
+        @if ($industries->count() > 1)
+            <div role="group" aria-label="Filter by industry" class="mb-10 flex flex-wrap gap-2.5">
+                @foreach (['all' => 'All projects'] + $industries->pluck('name', 'slug')->all() as $key => $label)
+                    <button type="button" @click="filter = @js($key)" aria-pressed="{{ $key === 'all' ? 'true' : 'false' }}" :aria-pressed="(filter === @js($key)).toString()"
+                            class="btn btn-sm border-slate-300 bg-white text-dark hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white">{{ $label }}</button>
+                @endforeach
             </div>
+        @endif
+
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            @foreach ($projects as $project)
+                <li x-show="filter === 'all' || filter === @js($project->industry?->slug)"><x-card.project :$project heading="h2" /></li>
             @endforeach
-        </div>
-
+        </ul>
     </div>
 </section>
 
-<!-- CTA -->
-<section class="py-20 bg-white transition-colors duration-200 text-center">
-    <div class="max-w-3xl mx-auto px-4">
-        <h2 class="text-3xl font-bold font-manrope mb-6 text-dark">Have a similar project in mind?</h2>
-        <p class="text-xl text-slate-600 mb-8">Let's build a solution tailored to your specific business requirements.</p>
-        <a href="{{ route('contact') }}" class="inline-block bg-primary text-white font-bold py-4 px-10 rounded-full hover:bg-slate-800 transition-colors shadow-lg">
-            Start a Conversation
-        </a>
-    </div>
-</section>
+<x-cta title="Have a similar project in mind?" text="Tell us how you work today and we will suggest a solution that fits.">
+    <x-button :href="route('contact')" variant="inverse">Talk to Us</x-button>
+    <x-button :href="route('estimator')" variant="outline-inverse">Estimate the Cost</x-button>
+</x-cta>
 @endsection

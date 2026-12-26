@@ -113,7 +113,6 @@ class TestimonialController extends Controller
     private function clearCache()
     {
         Cache::forget('featured_testimonials');
-        Cache::forget('total_testimonials_count');
 
         // Clear paginated pages up to page 10 to be safe
         for ($i = 1; $i <= 10; $i++) {

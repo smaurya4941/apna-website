@@ -1,0 +1,129 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\BlogCategory;
+use App\Models\BlogPost;
+use App\Models\Lead;
+use App\Models\Project;
+use App\Models\Service;
+use App\Models\TeamMember;
+use App\Models\Testimonial;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class RedesignTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_homepage_sections_are_in_the_agreed_order(): void
+    {
+        $this->get('/')->assertOk()->assertSeeInOrder([
+            'Get a Quote', 'See Our Work', 'id="technologies-title"', 'id="services"', 'id="work"', 'id="how-we-work"',
+            'id="team"', 'id="testimonials"', 'id="faq"', 'id="contact"',
+        ], false);
+    }
+
+    public function test_homepage_opens_without_any_content(): void
+    {
+        Project::query()->delete();
+        TeamMember::query()->delete();
+        Testimonial::query()->delete();
+        Service::query()->update(['is_published' => false]);
+
+        $this->get('/')->assertOk()
+            ->assertDontSee('id="technologies-title"', false)
+            ->assertDontSee('id="services"', false)
+            ->assertDontSee('id="work"', false)
+            ->assertDontSee('id="team"', false)
+            ->assertDontSee('id="testimonials"', false)
+            ->assertSee('id="contact"', false);
+
+        foreach (['/services', '/portfolio', '/team', '/about', '/testimonials', '/contact', '/project-estimator'] as $path) {
+            $this->get($path)->assertOk();
+        }
+    }
+
+    public function test_every_public_page_has_one_main_heading(): void
+    {
+        foreach (array_keys(SiteBrandingTest::publicPages()) as $path) {
+            if ($path !== '/login') {
+                $this->assertSame(1, substr_count($this->get($path)->getContent(), '<h1'), $path);
+            }
+        }
+    }
+
+    public function test_enquiry_from_each_form_is_saved_and_confirmed(): void
+    {
+        foreach (['/', '/contact', '/project-estimator'] as $page) {
+            $this->from($page)->followingRedirects()->post('/contact/submit', [
+                'name' => 'Asha', 'email' => 'asha@example.com', 'message' => 'Need a website', 'project_type' => 'SEO Services',
+            ])->assertOk()->assertSee('Your message has been received');
+        }
+
+        $this->assertSame(3, Lead::whereNotNull('service_id')->count());
+    }
+
+    public function test_failed_enquiry_keeps_the_answers_and_marks_the_field(): void
+    {
+        $this->from('/contact')->followingRedirects()->post('/contact/submit', [
+            'name' => 'Asha', 'email' => 'not-an-email', 'message' => 'Need a website', 'project_type' => 'SEO Services',
+        ])
+            ->assertSee('Your message was not sent')
+            ->assertSee('id="email-error"', false)
+            ->assertSee('aria-describedby="email-error"', false)
+            ->assertSee('value="Asha"', false)
+            ->assertSee('value="SEO Services" selected', false);
+
+        $this->assertSame(0, Lead::count());
+    }
+
+    public function test_estimator_opens_with_the_service_from_the_address(): void
+    {
+        $this->get('/services/crm-development')->assertSee('/project-estimator?service=crm-development');
+        $this->get('/project-estimator?service=crm-development')->assertViewHas('selected', 'crm-development');
+        $this->get('/project-estimator?service=unknown')->assertOk()->assertViewHas('selected', null);
+        $this->get('/project-estimator')->assertOk()->assertViewHas('selected', null);
+    }
+
+    public function test_homepage_shows_testimonial_changes_at_once(): void
+    {
+        $testimonial = Testimonial::where('is_featured', true)->orderBy('sort_order')->latest()->first();
+        $this->get('/')->assertSee($testimonial->client_name);
+
+        $this->actingAs(User::first())->patch(route('admin.testimonials.toggle', $testimonial), ['is_hidden' => 1]);
+
+        $this->get('/')->assertDontSee($testimonial->client_name);
+    }
+
+    public function test_blog_lists_every_post_once_across_pages(): void
+    {
+        $category = BlogCategory::create(['name' => 'Many', 'slug' => 'many']);
+        BlogCategory::create(['name' => 'Nothing here', 'slug' => 'nothing-here']);
+
+        foreach (range(1, 12) as $number) {
+            BlogPost::create(['title' => "Post {$number}", 'slug' => "post-{$number}", 'blog_category_id' => $category->id,
+                'content' => '<h2>Part</h2><p>Text</p>', 'status' => 'Published', 'published_at' => now()->subDays($number)]);
+        }
+
+        $first = $this->get('/blog/category/many')->assertOk()->assertSee('Page 1 of 2')->assertDontSee('Nothing here');
+        $second = $this->get('/blog/category/many?page=2')->assertOk();
+
+        foreach (range(1, 12) as $number) {
+            $link = '"'.route('blog.show', "post-{$number}").'"';
+            $this->assertSame(1, substr_count($first->getContent().$second->getContent(), $link), "Post {$number}");
+        }
+
+        $this->get('/blog/category/nothing-here')->assertOk()->assertSee('no articles in this category');
+        $this->get('/blog/post-1')->assertOk()->assertSee('class="article"', false);
+    }
+}

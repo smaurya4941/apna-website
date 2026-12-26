@@ -2,12 +2,31 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** Phases 1 and 2 of 9 are finished, and Phase 3 is built. All three are live on the test website. Phase 4 is built and pushed, and is not on the test website yet. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phase 4 on the test website, and collect our profiles and project details.
+**Status:** Phases 1 to 4 of 9 are live on the test website. The code for Phase 5, the redesign, is finished and tested on my computer but not on the test website yet. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phase 5 on the test website, then Phase 6 (SEO).
 
 ## 26 December 2026
 
-### Phase 4: Services and content (built, pushed)
+### Phase 5: Redesign (finished, not on the test website yet)
+
+**On the website**
+- One light design on every public page: one blue, one font, the same buttons, cards and forms
+- New header, footer and full-screen phone menu
+- New homepage: promise, technologies, services, featured projects, how we work, team, testimonials, questions and an enquiry form
+- New layout for Services, Work, Team, About, Blog, Contact, reviews and the cost estimator
+- The hero photo with the AI watermark is gone; an original drawing replaces it. The stock photo on the About page is gone too
+- The fixed "6+ projects" and "10+ technologies" numbers, "Why Choose Us" and "Without Us / With Us" are gone from the homepage
+
+**Fixed on the way**
+- Blog articles had no heading or list styles
+- The estimator now confirms that an enquiry was sent, and opens with the right service from a service page
+- Forms show which field is wrong and keep the answers
+
+**For the team:** the design rules are at the top of the public section in `resources/css/app.css`. Build pages from the shared components (`x-section`, `x-page-header`, `x-button`, `x-card.*`, `x-form.*`) instead of copying styles. There are no database changes.
+
+**Tested:** all 125 automated tests pass. 15 pages checked in Chrome at four widths, from small phone to desktop, for layout, contrast and heading order. Enquiries were sent from the homepage and the estimator.
+
+### Phase 4: Services and content (live on the test website)
 
 **On the website**
 - Six new service pages: MERN stack, WordPress, e-commerce, desktop applications, Google and Meta ads, and social media marketing. We now have 13
@@ -23,7 +42,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Setup for the team:** after pulling, run `php artisan migrate`. It adds the new pages and does not overwrite changes made in the admin panel.
 
-**Tested:** all 117 automated tests pass, plus browser checks on phone, tablet and desktop sizes.
+**Tested:** all 117 automated tests pass, plus browser checks on phone, tablet and desktop sizes. All 13 service pages also open on the test website.
 
 ### Phase 3: Team page and admin panel (live on the test website)
 
@@ -118,7 +137,9 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 ## What I need from the team
 
 - **Everyone:** photo, short bio, designation and social media links. These can now be added in the admin panel under Team
-- **Projects:** real screenshots, the problem, what we built and the results, for all six projects
+- **Projects:** real screenshots, the problem, what we built and the results, for all six projects. Smart Attendance, Blood Donation Matcher and Dynamic Pricing have no problem or solution text yet
+- **Project results:** confirm the numbers shown on the website, or remove them
+- **Services:** read the new service pages and correct anything that does not match how we work. Send starting prices if we want them in the estimator
 - **Together:** the final company name and which email should receive leads
 
 ## After you pull the Phase 1 changes

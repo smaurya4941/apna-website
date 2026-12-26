@@ -16,12 +16,14 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-                manrope: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            // One accent colour. Everything else is white or slate.
             colors: {
-                primary: '#2563eb',
-                secondary: '#4f46e5',
-                accent: '#06b6d4',
+                primary: {
+                    DEFAULT: '#2563eb',
+                    dark: '#1d4ed8',
+                    soft: '#eff6ff',
+                },
                 dark: '#0f172a',
             },
         },

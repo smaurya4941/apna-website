@@ -34,3 +34,188 @@
 [x-cloak] {
     display: none !important;
 }
+
+/*
+ | Public website design rules
+ |
+ | Colour:  white and slate-50 backgrounds, slate text, one accent (primary).
+ | Type:    Figtree. heading-1 to heading-3, lead, then normal text.
+ | Shape:   rounded-lg for controls, rounded-xl for cards. Borders, not shadows.
+ | Spacing: container-site for width, section for vertical space.
+ |
+ | Use the Blade components (x-section, x-button, x-card.*, x-form.*) first.
+ */
+@layer base {
+    /* The admin panel keeps the smaller 90% size set above. */
+    html.site {
+        font-size: 100%;
+        scroll-padding-top: 6rem;
+    }
+
+    .site :focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-primary;
+    }
+
+    .site .on-primary :focus-visible {
+        @apply outline-white;
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+    }
+
+    .section {
+        @apply py-16 sm:py-20 lg:py-24;
+    }
+
+    .heading-1 {
+        @apply text-balance font-bold tracking-tight text-dark;
+        font-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+        line-height: 1.1;
+    }
+
+    .heading-2 {
+        @apply text-balance font-bold tracking-tight text-dark;
+        font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+        line-height: 1.2;
+    }
+
+    .heading-3 {
+        @apply text-lg font-semibold leading-snug text-dark;
+    }
+
+    .lead {
+        @apply text-pretty text-lg leading-relaxed text-slate-600;
+    }
+
+    .btn {
+        @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-lg border border-transparent px-6 py-2.5 text-center text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-sm {
+        @apply min-h-[2.75rem] px-5 py-2 text-[0.9375rem];
+    }
+
+    .btn-primary {
+        @apply bg-primary text-white hover:bg-primary-dark;
+    }
+
+    .btn-secondary {
+        @apply border-slate-300 bg-white text-dark hover:border-primary hover:text-primary;
+    }
+
+    .btn-inverse {
+        @apply bg-white text-primary hover:bg-primary-soft;
+    }
+
+    .btn-outline-inverse {
+        @apply border-white/60 text-white hover:bg-white/10;
+    }
+
+    .text-link {
+        @apply inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline;
+    }
+
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white;
+    }
+
+    .card-link {
+        @apply transition-colors hover:border-primary;
+    }
+
+    .tag {
+        @apply inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-700;
+    }
+
+    .field-label {
+        @apply mb-1.5 block text-sm font-semibold text-dark;
+    }
+
+    .field-input {
+        @apply block min-h-[3rem] w-full rounded-lg border-slate-400 bg-white text-base text-dark placeholder:text-slate-500 focus:border-primary focus:ring-1 focus:ring-primary;
+    }
+
+    .field-input[aria-invalid='true'] {
+        @apply border-red-600;
+    }
+
+    /* Blog articles: HTML written in the admin panel. */
+    .article {
+        @apply break-words text-lg leading-relaxed text-slate-700;
+    }
+
+    .article > * + * {
+        @apply mt-5;
+    }
+
+    .article h2 {
+        @apply mt-12 text-2xl font-bold leading-snug tracking-tight text-dark sm:text-3xl;
+    }
+
+    .article h3 {
+        @apply mt-9 text-xl font-semibold leading-snug text-dark;
+    }
+
+    .article h4 {
+        @apply mt-8 font-semibold text-dark;
+    }
+
+    .article a {
+        @apply font-medium text-primary underline underline-offset-4 hover:text-primary-dark;
+    }
+
+    .article strong {
+        @apply font-semibold text-dark;
+    }
+
+    .article ul {
+        @apply list-disc space-y-2 pl-6 marker:text-slate-400;
+    }
+
+    .article ol {
+        @apply list-decimal space-y-2 pl-6 marker:text-slate-500;
+    }
+
+    .article blockquote {
+        @apply border-l-4 border-slate-300 pl-5 text-slate-600;
+    }
+
+    .article img {
+        @apply h-auto max-w-full rounded-xl;
+    }
+
+    .article code {
+        @apply rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em] text-dark;
+    }
+
+    .article pre {
+        @apply overflow-x-auto rounded-xl bg-dark p-5 text-base text-slate-100;
+    }
+
+    .article pre code {
+        @apply bg-transparent p-0 text-inherit;
+    }
+
+    .article table {
+        @apply block w-full overflow-x-auto text-left text-base;
+    }
+
+    .article th,
+    .article td {
+        @apply border-b border-slate-200 px-3 py-2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

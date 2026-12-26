@@ -3,133 +3,72 @@
 @section('title', 'About Us')
 @section('meta_description', 'Meet ' . config('company.name') . ', a software team in ' . config('company.address.locality') . '. Learn how we work, the technologies we use and what we value.')
 
+@php
+    $principles = [
+        'Transparency' => 'You always know how the project is going and exactly what you are paying for.',
+        'Scalability' => 'We build for the growth you expect, not only for what you need today.',
+        'Security' => 'We follow secure development practices to protect your data.',
+        'Performance' => 'Pages and screens load quickly, on phones as well as on office computers.',
+        'Long-term support' => 'We stay available for fixes and improvements after launch.',
+    ];
+    $technologies = [
+        'Laravel' => 'Laravel, Livewire, Inertia, Forge, Vapor',
+        'Front end' => 'Vue.js, React, Tailwind CSS, Alpine.js',
+        'MERN stack' => 'MongoDB, Express, React, Node.js',
+        'Back end' => 'PHP, Node.js, Python, REST APIs, GraphQL',
+        'Databases' => 'MySQL, PostgreSQL, Redis, MongoDB',
+        'Tools and hosting' => 'Git, Docker, CI/CD, AWS, DigitalOcean',
+    ];
+@endphp
+
 @section('content')
-<!-- Hero Section -->
-<section class="bg-primary text-white pt-28 pb-16 sm:pt-32 sm:pb-24 lg:py-32">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-manrope leading-tight mb-6">
-            Helping Businesses Build Better Digital Systems
-        </h1>
-        <p class="text-lg sm:text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-            We help businesses, startups, educational institutes, and entrepreneurs create websites and software that improve operations and customer experience.
-        </p>
-    </div>
-</section>
+<x-page-header title="We help businesses build better digital systems" intro="We work with businesses, startups, educational institutes and entrepreneurs on websites and software that improve operations and customer experience." />
 
-<!-- Your Story Section -->
-<section class="py-16 sm:py-20 bg-white transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+<x-section id="our-story" title="Our story">
+    <div class="grid gap-12 lg:grid-cols-12">
+        <div class="space-y-5 text-lg leading-relaxed text-slate-600 lg:col-span-7">
+            <p>We started by building simple websites, and soon saw that the real value of digital systems lies deeper.</p>
+            <p>Working across industries, we kept meeting the same problems: slow manual work, tools that do not talk to each other, and systems that cannot keep up with growth.</p>
+            <p>So we focused on solving operational problems with technology. Today we build custom software that supports the daily work of our clients, along with the websites and marketing that bring customers to them.</p>
+        </div>
+        <dl class="space-y-8 border-l-2 border-primary pl-6 lg:col-span-4 lg:col-start-9">
             <div>
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" alt="Our Story" class="rounded-xl shadow-lg w-full object-cover">
+                <dt class="heading-3">Our mission</dt>
+                <dd class="mt-2 leading-relaxed text-slate-600">Help organizations move their operations to reliable, modern software.</dd>
             </div>
             <div>
-                <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6">Our Journey</h2>
-                <div class="space-y-4 text-base sm:text-lg text-slate-600">
-                    <p>It started with building simple websites, but we quickly realized the true value of digital systems lies deeper.</p>
-                    <p>Through working with various industries, we learned the core business challenges organizations face: inefficiencies, disconnected tools, and scaling bottlenecks.</p>
-                    <p>This led to a pivot. We focused our efforts entirely on solving operational problems through technology.</p>
-                    <p>Today, we specialize in moving beyond the brochure and delivering custom software solutions that serve as the backbone of our clients' operations.</p>
-                </div>
+                <dt class="heading-3">Our vision</dt>
+                <dd class="mt-2 leading-relaxed text-slate-600">Digital solutions that grow with our clients and make a measurable difference to their business.</dd>
             </div>
-        </div>
+        </dl>
     </div>
-</section>
+</x-section>
 
-<!-- Mission & Vision Section -->
-<section class="py-16 sm:py-20 bg-slate-50 transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-100 transition-colors">
-                <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-4">Our Mission</h3>
-                <p class="text-slate-600 text-base sm:text-lg">Helping organizations digitize their operations through robust, modern software.</p>
+<x-section id="principles" title="What you can expect from us" soft>
+    <dl class="divide-y divide-slate-200 border-y border-slate-200">
+        @foreach ($principles as $principle => $text)
+            <div class="grid gap-1 py-5 sm:grid-cols-12 sm:gap-8">
+                <dt class="heading-3 sm:col-span-4">{{ $principle }}</dt>
+                <dd class="leading-relaxed text-slate-600 sm:col-span-8">{{ $text }}</dd>
             </div>
-            <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-100 transition-colors">
-                <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                </div>
-                <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-4">Our Vision</h3>
-                <p class="text-slate-600 text-base sm:text-lg">Building scalable digital solutions that create measurable business impact for our clients worldwide.</p>
+        @endforeach
+    </dl>
+</x-section>
+
+<x-section id="technologies" title="Technologies and tools" :more="['Our services' => route('services.index')]">
+    <dl class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        @foreach ($technologies as $area => $tools)
+            <div class="border-t border-slate-300 pt-5">
+                <dt class="heading-3">{{ $area }}</dt>
+                <dd class="mt-2 leading-relaxed text-slate-600">{{ $tools }}</dd>
             </div>
-        </div>
-    </div>
-</section>
+        @endforeach
+    </dl>
+</x-section>
 
-<!-- Expertise Section -->
-<section class="py-16 sm:py-20 bg-white transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-10 sm:mb-12">Our Expertise</h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 text-left">
-            @foreach ($services as $service)
-            <a href="{{ route('services.show', $service) }}" class="p-5 sm:p-6 bg-slate-50 rounded-xl border border-slate-100 font-semibold text-sm sm:text-base text-slate-700 hover:bg-primary hover:text-white transition-colors duration-300">
-                {{ $service->title }}
-            </a>
-            @endforeach
-        </div>
-    </div>
-</section>
+@include('sections.team')
 
-<!-- Working Principles Section -->
-<section class="py-16 sm:py-20 bg-slate-900 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold font-manrope mb-10 sm:mb-12 text-center">Our Working Principles</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            @php
-                $principles = [
-                    ['title' => 'Transparency', 'desc' => 'Clients always know project progress and exactly what they are paying for.'],
-                    ['title' => 'Scalability', 'desc' => 'We engineer solutions built for future growth, not just current needs.'],
-                    ['title' => 'Security', 'desc' => 'Employing secure development practices to protect your critical data.'],
-                    ['title' => 'Performance', 'desc' => 'Fast-loading, highly optimized applications for maximum efficiency.'],
-                    ['title' => 'Long-Term Support', 'desc' => 'We provide reliable support far beyond the initial project launch.'],
-                ];
-            @endphp
-            @foreach($principles as $principle)
-            <div class="bg-slate-800 p-6 sm:p-8 rounded-2xl border border-slate-700/50">
-                <h3 class="text-xl font-bold mb-3">{{ $principle['title'] }}</h3>
-                <p class="text-slate-400">{{ $principle['desc'] }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<!-- Technologies Section -->
-<section class="py-16 sm:py-20 bg-white transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-10 sm:mb-12 text-center">Technology &amp; Tools</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10">
-            @php
-                $techs = [
-                    'Laravel Ecosystem' => 'Laravel, Livewire, Inertia, Forge, Vapor',
-                    'Frontend Development' => 'Vue.js, React, Tailwind CSS, Alpine.js',
-                    'MERN Stack' => 'MongoDB, Express, React, Node.js',
-                    'Backend Systems' => 'PHP, Node.js, Python, RESTful APIs, GraphQL',
-                    'Databases' => 'MySQL, PostgreSQL, Redis, MongoDB',
-                    'Development Tools' => 'Git, Docker, CI/CD, AWS, DigitalOcean'
-                ];
-            @endphp
-            @foreach($techs as $title => $stack)
-            <div class="border border-slate-200 bg-white p-6 rounded-xl transition-colors">
-                <h3 class="text-lg font-bold text-slate-800 mb-2">{{ $title }}</h3>
-                <p class="text-slate-600">{{ $stack }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<!-- CTA Section -->
-<section class="py-20 sm:py-24 bg-primary text-white text-center">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl sm:text-4xl font-bold font-manrope mb-6">Let's Discuss Your Project</h2>
-        <p class="text-lg sm:text-xl text-blue-100 mb-10">Ready to transform your operations with custom software?</p>
-        <a href="{{ route('contact') }}" class="inline-block bg-white text-primary font-bold py-4 px-10 rounded-full hover:bg-slate-100 transition-colors shadow-lg text-lg">
-            Get Free Consultation
-        </a>
-    </div>
-</section>
-
+<x-cta title="Let's discuss your project" text="Tell us what slows your team down. We will suggest what to build first.">
+    <x-button :href="route('contact')" variant="inverse">Talk to Us</x-button>
+</x-cta>
 @endsection

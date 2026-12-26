@@ -20,6 +20,8 @@ It asks for the database details and a new admin login. If it stops, fix the rea
 
 ## Update after a push to GitHub
 
+The script does not back up the database. Before an update with database changes, export a copy from phpMyAdmin in hPanel.
+
 ```bash
 bash ~/apna-website-app/deploy/hostinger.sh
 ```

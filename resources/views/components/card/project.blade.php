@@ -1,16 +1,20 @@
-@props(['project'])
+{{-- Load "industry" and, to list them, "technologies" before using this card. --}}
+@props(['project', 'heading' => 'h3'])
 
-<a href="{{ route('portfolio.details', $project) }}" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-    <span class="block h-48 overflow-hidden bg-slate-100">
+<a href="{{ route('portfolio.details', $project) }}" class="card card-link group flex h-full flex-col overflow-hidden">
+    <span class="block aspect-[16/10] overflow-hidden border-b border-slate-200 bg-slate-100">
         @if ($project->cover_url)
-            <img src="{{ $project->cover_url }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105">
+            <img src="{{ $project->cover_url }}" alt="" width="640" height="400" loading="lazy" class="h-full w-full object-cover">
         @endif
     </span>
-    <span class="flex flex-1 flex-col p-6">
+    <div class="flex flex-1 flex-col p-6">
         @if ($project->industry)
-            <span class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">{{ $project->industry->name }}</span>
+            <span class="mb-1.5 text-sm font-medium text-slate-600">{{ $project->industry->name }}</span>
         @endif
-        <h3 class="text-xl font-bold text-dark transition-colors group-hover:text-primary">{{ $project->title }}</h3>
-        <span class="mt-2 text-slate-600">{{ $project->summary }}</span>
-    </span>
+        <{{ $heading }} class="heading-3 text-xl group-hover:text-primary">{{ $project->title }}</{{ $heading }}>
+        <span class="mt-2 leading-relaxed text-slate-600">{{ $project->summary }}</span>
+        @if ($project->relationLoaded('technologies') && $project->technologies->isNotEmpty())
+            <span class="mt-auto pt-5 text-sm text-slate-600"><span class="sr-only">Technologies: </span>{{ $project->technologies->pluck('name')->join(', ') }}</span>
+        @endif
+    </div>
 </a>

@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. Phase 3 is built; it still needs the team's profiles and logins. The code for Phase 4 is built; the project stories still need details from the team.
+- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The code for Phase 5 is finished on the local copy and not deployed yet. Next is Phase 6.
 
 ## Decisions made
 
@@ -120,9 +120,9 @@ Move content out of the code and into well-structured tables. All changes are ma
 
 **Direction:** light, clean and confident. White space, one accent colour, one font family and real project screenshots instead of stock photos.
 
-- [ ] Set the design rules first: colours, type sizes, spacing, buttons, cards and forms
-- [ ] New header, footer and mobile menu
-- [ ] New homepage, in this order:
+- [x] Set the design rules first: colours, type sizes, spacing, buttons, cards and forms
+- [x] New header, footer and mobile menu
+- [x] New homepage, in this order:
   1. Clear promise with "Get a Quote" and "See Our Work"
   2. Technologies or client logos
   3. Five service groups
@@ -132,10 +132,13 @@ Move content out of the code and into well-structured tables. All changes are ma
   7. Testimonials
   8. FAQs
   9. Contact
-- [ ] Redesign the Services, Work, Team, About, Blog and Contact pages
-- [ ] Replace the hero image (it shows an AI watermark)
-- [ ] Light animation only, and respect the reduced-motion setting
-- [ ] Check at phone, tablet and desktop sizes, with keyboard use and readable contrast
+- [x] Redesign the Services, Work, Team, About, Blog and Contact pages
+- [x] Replace the hero image (it shows an AI watermark)
+- [x] Light animation only, and respect the reduced-motion setting
+- [x] Check at phone, tablet and desktop sizes, with keyboard use and readable contrast
+
+- [ ] Put it on the test website
+- [ ] **(team)** Send real project screenshots and blog pictures. The project covers are still stock photos
 
 **Done when:** all pages share one design and work well on a phone.
 
@@ -207,6 +210,7 @@ Site-wide tasks:
 | Needed | Needed for |
 |---|---|
 | Photo, bio, designation and social links for all four members | Phase 3 |
-| Details and screenshots for the six projects | Phase 4 |
+| Details and screenshots for the six projects, and proof for the results shown | Phase 4 |
+| A check of the new service page text, and starting prices if we want them shown | Phase 4 |
 | Email address that should receive leads | Phase 7 |
 | Final company name, domain and logo | Phase 8 |

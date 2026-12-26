@@ -1,19 +1,18 @@
-@props([
-    'variant' => 'primary', // primary, secondary, outline
-    'type' => 'button'
-])
+{{-- A link when it has an href, otherwise a button. Variants: primary, secondary, inverse, outline-inverse. --}}
+@props(['href' => null, 'variant' => 'primary', 'small' => false, 'type' => 'button'])
 
 @php
-    $baseClasses = 'inline-flex items-center justify-center px-6 py-2.5 font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
-    
-    $variantClasses = match($variant) {
-        'primary' => 'bg-primary text-white hover:bg-blue-700 focus:ring-primary shadow-sm hover:shadow',
-        'secondary' => 'bg-secondary text-white hover:bg-indigo-700 focus:ring-secondary shadow-sm hover:shadow',
-        'outline' => 'border-2 border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary',
-        default => 'bg-primary text-white hover:bg-blue-700 focus:ring-primary',
-    };
+    // Full class names, so Tailwind finds them.
+    $classes = ['btn', 'btn-sm' => $small, match ($variant) {
+        'primary' => 'btn-primary',
+        'secondary' => 'btn-secondary',
+        'inverse' => 'btn-inverse',
+        'outline-inverse' => 'btn-outline-inverse',
+    }];
 @endphp
 
-<button type="{{ $type }}" {{ $attributes->merge(['class' => "$baseClasses $variantClasses"]) }}>
-    {{ $slot }}
-</button>
+@if ($href)
+    <a href="{{ $href }}" {{ $attributes->class($classes) }}>{{ $slot }}</a>
+@else
+    <button type="{{ $type }}" {{ $attributes->class($classes) }}>{{ $slot }}</button>
+@endif

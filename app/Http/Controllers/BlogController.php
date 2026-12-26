@@ -22,9 +22,7 @@ class BlogController extends Controller
             ->latest('published_at')
             ->paginate(9);
 
-        $popularCategories = BlogCategory::withCount(['posts' => function ($query) {
-            $query->where('status', 'Published');
-        }])->orderByDesc('posts_count')->take(5)->get();
+        $popularCategories = $this->popularCategories();
 
         return view('pages.blog.index', compact('featuredPost', 'latestPosts', 'popularCategories'));
     }
@@ -37,9 +35,13 @@ class BlogController extends Controller
             ->where('blog_category_id', $category->id)
             ->where('status', 'Published')
             ->latest('published_at')
-            ->paginate(10);
+            ->paginate(9);
 
-        return view('pages.blog.category', compact('category', 'posts'));
+        return view('pages.blog.category', [
+            'category' => $category,
+            'posts' => $posts,
+            'popularCategories' => $this->popularCategories(),
+        ]);
     }
 
     public function show($slug)
@@ -58,5 +60,16 @@ class BlogController extends Controller
             ->get();
 
         return view('pages.blog.show', compact('post', 'relatedPosts'));
+    }
+
+    private function popularCategories()
+    {
+        $published = fn ($query) => $query->where('status', 'Published');
+
+        return BlogCategory::whereHas('posts', $published)
+            ->withCount(['posts' => $published])
+            ->orderByDesc('posts_count')
+            ->take(5)
+            ->get();
     }
 }

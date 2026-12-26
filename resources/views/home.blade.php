@@ -5,12 +5,12 @@
 
 @section('content')
     @include('sections.hero')
-    @include('sections.problem_solution')
+    @include('sections.technologies')
     @include('sections.services')
-    @include('sections.why_choose_us')
-    @include('sections.process')
     @include('sections.projects')
+    @include('sections.process')
+    @include('sections.team')
     @include('sections.testimonials')
-    @include('sections.estimator_preview')
     @include('sections.faq')
+    @include('sections.contact')
 @endsection
