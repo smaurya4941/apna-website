@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Http\Requests\Concerns\CleansContentInput;
+use App\Support\ImageUpload;
 use App\Support\ServiceIcons;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -46,6 +47,8 @@ class ServiceRequest extends FormRequest
             'base_weeks' => ['nullable', 'required_with:base_price', 'integer', 'min:1', 'max:200'],
             'meta_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:170'],
+            'share_image' => ['nullable', ...ImageUpload::rules()],
+            'remove_share_image' => ['boolean'],
             'is_featured' => ['boolean'],
             'is_published' => ['boolean'],
         ];

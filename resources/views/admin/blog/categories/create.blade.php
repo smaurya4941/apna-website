@@ -24,8 +24,8 @@
         </div>
 
         <div class="mb-6">
-            <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description (Optional)</label>
-            <textarea name="description" id="description" rows="3" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3">{{ old('description') }}</textarea>
+            <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description (shown on the category page and in Google)</label>
+            <textarea name="description" id="description" rows="3" maxlength="170" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3">{{ old('description') }}</textarea>
             @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
         </div>
 

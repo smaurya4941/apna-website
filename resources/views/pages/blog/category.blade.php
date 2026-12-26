@@ -1,7 +1,12 @@
 @extends('layouts.app')
+@use('App\Support\Seo')
 
-@section('title', $category->name . ' | Blog')
-@section('meta_description', $category->description ?? 'Read our latest posts about ' . $category->name)
+@section('title', Seo::paged($category->name . ' Articles', $posts))
+@section('meta_description', Seo::paged($category->description ?: 'Articles about ' . $category->name . ' from the team at ' . config('company.name') . '.', $posts))
+@section('canonical', Seo::canonical($posts))
+@if ($posts->isEmpty())
+    @section('robots', 'noindex, follow')
+@endif
 
 @section('content')
 <x-page-header :title="$category->name" :intro="$category->description" :crumbs="['Home' => route('home'), 'Blog' => route('blog.index')]">

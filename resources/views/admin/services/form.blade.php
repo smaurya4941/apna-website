@@ -24,10 +24,7 @@
             <x-admin.repeater name="process" label="How we work" :rows="$service->process" :fields="['title' => 'Step', 'text' => 'Short description']" :max="6" add="Add step" :hint="'Leave empty to show our standard steps: '.implode(', ', array_column(\App\Models\Service::STANDARD_PROCESS, 'title')).'.'" />
         </x-admin.card>
 
-        <x-admin.card title="Google listing" text="Optional. The title and summary are used when these are empty.">
-            <x-admin.input name="meta_title" label="Search title" :value="$service->meta_title" maxlength="70" />
-            <x-admin.textarea name="meta_description" label="Search description" :value="$service->meta_description" rows="2" maxlength="170" />
-        </x-admin.card>
+        <x-admin.search-listing :record="$service" :path="url('/services')" />
 
         <x-slot:aside>
             <x-admin.card title="Visibility">

@@ -1,5 +1,5 @@
 {{-- Original drawing: an order placed on a phone arrives in the office system. Decoration only. --}}
-<svg {{ $attributes }} viewBox="0 0 600 470" fill="none" aria-hidden="true" font-family="Figtree, sans-serif">
+<svg {{ $attributes }} viewBox="0 0 600 470" fill="none" aria-hidden="true" font-family="Figtree Variable, Figtree Fallback, sans-serif">
     <!-- Office system -->
     <rect x="60" y="20" width="520" height="350" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2" />
     <path d="M60 58h520" stroke="#e2e8f0" stroke-width="2" />

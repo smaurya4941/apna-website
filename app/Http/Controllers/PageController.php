@@ -121,8 +121,9 @@ class PageController extends Controller
             ->orderBy('sort_order')
             ->latest()
             ->paginate(12));
+        abort_if($page > 1 && $testimonials->isEmpty(), 404);
 
-        return view('pages.testimonials', compact('testimonials'));
+        return view('pages.testimonials', ['testimonials' => $testimonials, 'indexable' => Testimonial::anyReal()]);
     }
 
     public function contact(Request $request): View

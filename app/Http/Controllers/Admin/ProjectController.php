@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Concerns\ManagesListedContent;
+use App\Http\Controllers\Concerns\ManagesShareImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ProjectRequest;
 use App\Models\Industry;
@@ -21,7 +22,7 @@ use Illuminate\View\View;
 
 class ProjectController extends Controller
 {
-    use ManagesListedContent;
+    use ManagesListedContent, ManagesShareImage;
 
     public function index(): View
     {
@@ -56,7 +57,7 @@ class ProjectController extends Controller
 
     public function destroy(Project $project): RedirectResponse
     {
-        $files = [$project->cover_image, ...$project->images()->pluck('path')];
+        $files = [$project->cover_image, $project->og_image, ...$project->images()->pluck('path')];
         $project->delete();
         array_map(Media::delete(...), $files);
 
@@ -106,6 +107,7 @@ class ProjectController extends Controller
                 $project->cover_image = ImageUpload::store($request->file('cover'), 'projects');
             }
 
+            $unused[] = $this->fillShareImage($request, $project);
             $project->save();
             $project->technologies()->sync(Technology::idsFor($data['technologies']));
             $project->services()->sync($data['services'] ?? []);

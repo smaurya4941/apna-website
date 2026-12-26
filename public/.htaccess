@@ -23,3 +23,19 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# These file names change with their content, so browsers can keep them for a year.
+# Files sent by customers are also under /storage and must not be listed here.
+<IfModule mod_headers.c>
+    <IfModule mod_setenvif.c>
+        SetEnvIf Request_URI "^/build/assets/" LONG_CACHE
+        SetEnvIf Request_URI "^/storage/(blog|projects|share|team)/" LONG_CACHE
+        SetEnvIf Request_URI "^/(images/|favicon|logo\.png|apple-touch-icon)" SHORT_CACHE
+        Header set Cache-Control "public, max-age=31536000, immutable" env=LONG_CACHE
+        Header set Cache-Control "public, max-age=604800" env=SHORT_CACHE
+    </IfModule>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>

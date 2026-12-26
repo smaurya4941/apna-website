@@ -3,6 +3,10 @@
 @section('title', 'Our Team')
 @section('meta_description', 'Meet the people behind ' . config('company.name') . ' who design, build and support your website, app or software project.')
 
+@push('schema')
+    <x-json-ld :data="\App\Support\StructuredData::people($members)" />
+@endpush
+
 @section('content')
 <x-page-header title="Meet Our Team" intro="You work directly with the people who plan, build and support your project." />
 

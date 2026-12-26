@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    @include('partials.head-assets')
+    @include('partials.head-assets', ['script' => 'resources/js/admin-panel.js'])
     <meta name="robots" content="noindex, nofollow">
 
     <title>@hasSection('title')@yield('title') | @endif{{ 'Admin | '.config('company.name') }}</title>

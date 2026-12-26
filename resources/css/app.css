@@ -1,3 +1,26 @@
+@import '@fontsource-variable/figtree';
+
+/* Arial at the measured size of Figtree, so the text does not move when the font arrives. */
+@font-face {
+    font-family: 'Figtree Fallback';
+    font-weight: 300 500;
+    src: local('Arial');
+    size-adjust: 100.9%;
+    ascent-override: 94.2%;
+    descent-override: 24.8%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Figtree Fallback';
+    font-weight: 600 900;
+    src: local('Arial Bold');
+    size-adjust: 96.2%;
+    ascent-override: 98.7%;
+    descent-override: 26%;
+    line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

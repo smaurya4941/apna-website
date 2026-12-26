@@ -1,7 +1,7 @@
 {{-- "brief" shows the photo, name and designation only. "heading" keeps the heading order right. --}}
 @props(['member', 'brief' => false, 'heading' => 'h2'])
 
-<div class="card flex h-full {{ $brief ? 'items-center gap-4 p-5' : 'flex-col p-6' }}">
+<div @unless ($brief) id="{{ $member->slug }}" @endunless class="card flex h-full scroll-mt-28 {{ $brief ? 'items-center gap-4 p-5' : 'flex-col p-6' }}">
     <x-avatar :url="$member->photo_url" :initials="$member->initials()" :alt="'Photo of '.$member->name" :class="$brief ? 'h-16 w-16 text-xl' : 'h-28 w-28 text-3xl'" />
     <div class="{{ $brief ? 'min-w-0' : 'mt-5 flex flex-1 flex-col' }}">
         <{{ $heading }} class="heading-3">{{ $member->name }}</{{ $heading }}>

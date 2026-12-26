@@ -18,7 +18,11 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+// For crawlers: no session or cookies.
+Route::withoutMiddleware('web')->group(function () {
+    Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+    Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
+});
 
 Route::middleware('lead.origin')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');

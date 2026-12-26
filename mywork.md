@@ -2,10 +2,30 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** The code for Phases 1 to 5 of 9 is finished and live on the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** Phase 6 (SEO).
+**Status:** The code for Phases 1 to 5 of 9 is finished and live on the test website. Phase 6 (SEO) is finished on a local copy and still has to go to the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phase 6 on the test website, then Phase 7 (leads and security).
 
 ## 26 December 2026
+
+### Phase 6: SEO (finished, not on the test website yet)
+
+**On the website**
+- Every page tells Google its one correct address, and shows a title, text and picture when shared on WhatsApp, LinkedIn or Facebook
+- Data for Google about the company, services, blog articles, team and page paths. No review data while our reviews are samples
+- The sitemap is built from the database, and `robots.txt` has its full address. The sample reviews page and empty blog categories stay out of search results
+- New "page not found" page with useful links, and simple pages for other errors
+- The ten blog posts are rewritten: no invented statistics, prices in rupees, links to our services
+- Better search titles and descriptions for seven services. The plan is in [SEO.md](SEO.md)
+- Faster pages: visitors download half the JavaScript, the font comes from our own server, and phones get smaller pictures
+
+**In the admin panel**
+- Services, projects and blog posts show a live Google preview, a length check and a picture for link previews
+- Company settings has a standard picture for link previews
+- New blog post form. Dates are in Indian time, and a changed blog address redirects to the new one
+
+**Setup for the team:** after pulling, run `php artisan migrate`. It replaces the old blog and search texts only where nobody has edited them.
+
+**Tested:** all 141 automated tests pass. Lighthouse on a local copy: SEO 100 on 12 page types, mobile speed 95 to 100 on the 4 measured. Google's Rich Results Test is still to do, because it needs a website that Google can open.
 
 ### Phase 5: Redesign (live on the test website)
 

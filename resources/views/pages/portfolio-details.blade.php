@@ -2,6 +2,7 @@
 
 @section('title', $project->meta_title ?? $project->title . ' | Case Study')
 @section('meta_description', $project->meta_description ?? $project->title . ' case study by ' . config('company.name') . '. ' . $project->summary)
+@section('share_image', $project->og_image ?: $project->cover_image ?: '')
 
 @php $contactUrl = route('contact', array_filter(['service' => $project->services->first()?->slug])); @endphp
 
@@ -12,7 +13,7 @@
     <div class="container-site grid gap-12 lg:grid-cols-12">
         <div class="space-y-12 lg:col-span-8">
             @if ($project->cover_url)
-                <img src="{{ $project->cover_url }}" alt="" width="960" height="540" class="aspect-video w-full rounded-xl border border-slate-200 object-cover">
+                <x-image :path="$project->cover_image" eager sizes="(min-width: 1024px) 800px, 100vw" width="960" height="540" class="aspect-video w-full rounded-xl border border-slate-200 object-cover" />
             @endif
 
             @if ($project->problem)
@@ -69,7 +70,7 @@
                     <h2 id="screenshots" class="heading-2">Screenshots</h2>
                     <div class="mt-6 grid gap-6 md:grid-cols-2">
                         @foreach ($project->images as $image)
-                            <img src="{{ $image->url }}" alt="{{ $image->alt_text }}" loading="lazy" class="w-full rounded-xl border border-slate-200">
+                            <x-image :path="$image->path" :alt="$image->alt_text" sizes="(min-width: 1024px) 400px, 100vw" class="w-full rounded-xl border border-slate-200" />
                         @endforeach
                     </div>
                 </section>

@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Concerns\ManagesListedContent;
+use App\Http\Controllers\Concerns\ManagesShareImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ServiceRequest;
 use App\Models\Redirect;
 use App\Models\Service;
 use App\Models\ServiceCategory;
+use App\Support\Media;
 use App\Support\ServiceIcons;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -18,7 +20,7 @@ use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
-    use ManagesListedContent;
+    use ManagesListedContent, ManagesShareImage;
 
     public function index(): View
     {
@@ -34,10 +36,12 @@ class ServiceController extends Controller
 
     public function store(ServiceRequest $request): RedirectResponse
     {
-        $service = Service::create([
+        $service = new Service([
             ...$this->details($request),
             'sort_order' => $this->nextPosition(Service::class),
         ]);
+        $this->fillShareImage($request, $service);
+        $service->save();
 
         return redirect()->route('admin.services.index')->with('success', "{$service->title} was added.");
     }
@@ -49,11 +53,18 @@ class ServiceController extends Controller
 
     public function update(ServiceRequest $request, Service $service): RedirectResponse
     {
-        DB::transaction(function () use ($request, $service) {
+        $unused = DB::transaction(function () use ($request, $service) {
             $oldPath = route('services.show', $service, false);
-            $service->update($this->details($request));
+            $service->fill($this->details($request));
+            $unused = $this->fillShareImage($request, $service);
+            $service->save();
             Redirect::recordMove($oldPath, route('services.show', $service, false));
+
+            return $unused;
         });
+
+        // Only after the database has accepted the change.
+        Media::delete($unused);
 
         return redirect()->route('admin.services.index')->with('success', "{$service->title} was updated.");
     }
@@ -61,6 +72,7 @@ class ServiceController extends Controller
     public function destroy(Service $service): RedirectResponse
     {
         $service->delete();
+        Media::delete($service->og_image);
 
         return redirect()->route('admin.services.index')->with('success', "{$service->title} was deleted.");
     }
@@ -92,7 +104,7 @@ class ServiceController extends Controller
         $icon = $details['icon'] ?? null;
 
         return [
-            ...Arr::except($details, 'icon'),
+            ...Arr::except($details, ['icon', 'share_image', 'remove_share_image']),
             // Empty steps bring back the standard process.
             'features' => $details['features'] ?: null,
             'process' => $details['process'] ?: null,

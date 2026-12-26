@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. Next is Phase 6.
+- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. The code for Phase 6 is finished and tested on a local copy, but is not on the test website yet.
 
 ## Decisions made
 
@@ -153,17 +153,20 @@ Rules for every page we build, from Phase 1 onwards:
 
 Site-wide tasks:
 
-- [ ] Canonical address on every page
-- [ ] Sharing previews (Open Graph and Twitter), with a default image
-- [ ] Structured data: Organization, Service, Article, Breadcrumb and Person. No review markup while testimonials are samples
-- [ ] Sitemap built from the database, including services, projects, team and blog posts
-- [ ] `robots.txt` with the full sitemap address
-- [ ] Keep the admin, login and test sites out of search results
-- [ ] Custom 404 and 500 pages
-- [ ] Compressed, correctly sized images with lazy loading
-- [ ] Speed targets on mobile: main content within 2.5 s, layout shift under 0.1, interaction response under 200 ms
-- [ ] Keyword plan: one main search term per service page
-- [ ] Review the ten existing blog posts and rewrite the thin ones
+- [x] Canonical address on every page
+- [x] Sharing previews (Open Graph and Twitter), with a default image
+- [x] Structured data: Organization, Service, Article, Breadcrumb and Person. No review markup while testimonials are samples
+- [x] Sitemap built from the database, including services, projects, team and blog posts
+- [x] `robots.txt` with the full sitemap address
+- [x] Keep the admin, login and test sites out of search results
+- [x] Custom 404 and 500 pages
+- [x] Compressed, correctly sized images with lazy loading
+- [x] Speed targets on mobile: main content within 2.5 s, layout shift under 0.1, interaction response under 200 ms
+- [x] Keyword plan: one main search term per service page
+- [x] Review the ten existing blog posts and rewrite the thin ones
+- [ ] Put it on the test website
+- [ ] Check the structured data with Google's Rich Results Test, once a copy is open to Google
+- [ ] **(team)** Read the ten rewritten blog posts, above all the prices, and check the search terms in [SEO.md](SEO.md)
 
 **Done when:** Lighthouse SEO is 95 or higher on every main page type, and the structured data passes Google's Rich Results Test.
 

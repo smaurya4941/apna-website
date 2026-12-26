@@ -33,6 +33,12 @@
                     <x-admin.input type="url" name="social[{{ $network }}]" :$label :value="config('company.social.'.$network)" placeholder="https://" maxlength="255" />
                 @endforeach
             </x-admin.card>
+            <x-admin.card title="Link previews">
+                <x-admin.image name="share_image" label="Standard picture" :url="\App\Support\Seo::image()['url']" hint="Shown when a page without its own picture is shared on WhatsApp, LinkedIn or Facebook. Cut to 1200 × 630. JPG, PNG or WebP, up to 5 MB." />
+                @if (config('company.share_image'))
+                    <x-admin.toggle name="remove_share_image" label="Remove this picture" hint="The default picture is used instead." />
+                @endif
+            </x-admin.card>
         </x-slot:aside>
     </x-admin.form>
 @endsection

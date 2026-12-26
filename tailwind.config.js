@@ -15,7 +15,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Figtree Variable', 'Figtree Fallback', ...defaultTheme.fontFamily.sans],
             },
             // One accent colour. Everything else is white or slate.
             colors: {

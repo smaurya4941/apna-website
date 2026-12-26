@@ -2,6 +2,11 @@
 
 @section('title', $service->meta_title ?? $service->title)
 @section('meta_description', $service->meta_description ?? $service->summary)
+@section('share_image', $service->og_image ?? '')
+
+@push('schema')
+    <x-json-ld :data="\App\Support\StructuredData::service($service)" />
+@endpush
 
 @php $quoteUrl = route('contact', ['service' => $service->slug]); @endphp
 

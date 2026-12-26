@@ -18,6 +18,7 @@ class SafeHtml
             ->allowMediaSchemes(['http', 'https'])
             ->allowRelativeLinks()
             ->allowRelativeMedias()
+            ->forceAttribute('img', 'loading', 'lazy')
             ->withMaxInputLength(-1);
 
         return (new HtmlSanitizer($config))->sanitize((string) $html);

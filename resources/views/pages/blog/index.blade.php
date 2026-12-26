@@ -1,7 +1,9 @@
 @extends('layouts.app')
+@use('App\Support\Seo')
 
-@section('title', 'Blog & Insights')
-@section('meta_description', 'Discover the latest insights on web development, Laravel, React, and business software solutions.')
+@section('title', Seo::paged('Blog: Web Development, Software and SEO', $latestPosts))
+@section('meta_description', Seo::paged('Practical articles for business owners on websites, custom software, costs and SEO, written in plain language.', $latestPosts))
+@section('canonical', Seo::canonical($latestPosts))
 
 @section('content')
 <x-page-header title="Blog" intro="Practical articles on web development, business software and getting found online.">

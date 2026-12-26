@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogCategory;
+use App\Models\Redirect;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -23,15 +24,16 @@ class BlogCategoryController extends Controller
 
     public function store(Request $request)
     {
+        $this->prepareSlug($request);
         $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:blog_categories,slug',
-            'description' => 'nullable|string',
+            'slug' => 'required|string|max:255|unique:blog_categories,slug',
+            'description' => 'nullable|string|max:170',
         ]);
 
         BlogCategory::create([
             'name' => $request->name,
-            'slug' => $request->slug ? Str::slug($request->slug) : Str::slug($request->name),
+            'slug' => $request->slug,
             'description' => $request->description,
         ]);
 
@@ -45,17 +47,20 @@ class BlogCategoryController extends Controller
 
     public function update(Request $request, BlogCategory $category)
     {
+        $this->prepareSlug($request);
         $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:blog_categories,slug,'.$category->id,
-            'description' => 'nullable|string',
+            'slug' => 'required|string|max:255|unique:blog_categories,slug,'.$category->id,
+            'description' => 'nullable|string|max:170',
         ]);
 
+        $oldPath = route('blog.category', $category->slug, false);
         $category->update([
             'name' => $request->name,
-            'slug' => $request->slug ? Str::slug($request->slug) : Str::slug($request->name),
+            'slug' => $request->slug,
             'description' => $request->description,
         ]);
+        Redirect::recordMove($oldPath, route('blog.category', $category->slug, false));
 
         return redirect()->route('admin.blog.categories.index')->with('success', 'Category updated successfully.');
     }
@@ -70,5 +75,12 @@ class BlogCategoryController extends Controller
         $category->delete();
 
         return redirect()->route('admin.blog.categories.index')->with('success', 'Category deleted successfully.');
+    }
+
+    /** Before validation, so the address that is checked is the address that is saved. */
+    private function prepareSlug(Request $request): void
+    {
+        $slug = $request->input('slug') ?: $request->input('name');
+        $request->merge(['slug' => is_string($slug) ? Str::slug($slug) : null]);
     }
 }

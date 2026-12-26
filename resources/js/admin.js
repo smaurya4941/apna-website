@@ -135,3 +135,48 @@ Alpine.data('imagePreview', () => ({
 Alpine.data('adminForm', () => ({
     busy: false,
 }));
+
+// Google preview next to the search title and description. "title" and "text" are the fields used while those are empty.
+Alpine.data('searchPreview', ({ title, text, company }) => ({
+    values: {},
+
+    init() {
+        const form = this.$root.closest('form');
+        const read = () => {
+            this.values = Object.fromEntries(
+                [title, text, 'slug', 'meta_title', 'meta_description'].map((name) => [name, form.elements[name]?.value.trim() ?? '']),
+            );
+        };
+
+        form.addEventListener('input', read);
+        read();
+    },
+
+    get slug() {
+        return (this.values.slug || this.values[title] || '')
+            .normalize('NFKD').toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-');
+    },
+
+    get fullTitle() {
+        return `${this.values.meta_title || this.values[title] || 'Page title'} | ${company}`;
+    },
+
+    get description() {
+        return this.values.meta_description || this.values[text] || '';
+    },
+
+    // Google cuts by width, so these lengths are a guide and not a limit.
+    get titleState() {
+        return this.rate(this.fullTitle.length, 30, 65, 'with the company name');
+    },
+
+    get descriptionState() {
+        return this.rate(this.description.length, 70, 160, this.values.meta_description ? '' : 'from the text used instead');
+    },
+
+    rate(length, min, max, note) {
+        const advice = length > max ? 'the end may be cut off' : length < min ? 'there is room for more detail' : 'good length';
+
+        return { good: length >= min && length <= max, text: `${length} characters${note ? ` ${note}` : ''}: ${advice}.` };
+    },
+}));

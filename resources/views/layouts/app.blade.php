@@ -3,29 +3,45 @@
     <head>
         @include('partials.head-assets')
 
+        {{--
+            Sections a page can set: title, meta_description, canonical, robots, og_type,
+            share_image (a stored picture, see App\Support\Media).
+        --}}
         @php
-            $pageTitle = View::hasSection('title')
-                ? html_entity_decode(View::getSection('title'), ENT_QUOTES) . ' | ' . config('company.name')
+            $section = fn (string $name) => html_entity_decode(trim(View::getSection($name, '')), ENT_QUOTES);
+
+            $pageTitle = $section('title') !== ''
+                ? $section('title') . ' | ' . config('company.name')
                 : config('company.name') . ' | ' . config('company.tagline');
-            $pageDescription = View::hasSection('meta_description')
-                ? html_entity_decode(View::getSection('meta_description'), ENT_QUOTES)
-                : config('company.description');
+            $pageDescription = $section('meta_description') ?: config('company.description');
+            $robots = $section('robots') ?: 'index, follow, max-image-preview:large';
+            $canonical = $section('canonical') ?: \App\Support\Seo::canonical();
+            $shareImage = \App\Support\Seo::image($section('share_image'));
         @endphp
 
         <title>{{ $pageTitle }}</title>
         <meta name="description" content="{{ $pageDescription }}">
+        <meta name="robots" content="{{ $robots }}">
+        @unless (str_contains($robots, 'noindex'))
+            <link rel="canonical" href="{{ $canonical }}">
+        @endunless
 
-        <!-- Open Graph -->
+        <!-- Link previews: WhatsApp, LinkedIn, Facebook, X -->
         <meta property="og:site_name" content="{{ config('company.name') }}">
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:type" content="{{ $section('og_type') ?: 'website' }}">
+        <meta property="og:locale" content="en_IN">
+        <meta property="og:url" content="{{ $canonical }}">
         <meta property="og:title" content="{{ $pageTitle }}">
         <meta property="og:description" content="{{ $pageDescription }}">
-        @hasSection('og_image')
-            <meta property="og:image" content="@yield('og_image')">
+        <meta property="og:image" content="{{ $shareImage['url'] }}">
+        @if ($shareImage['width'])
+            <meta property="og:image:width" content="{{ $shareImage['width'] }}">
+            <meta property="og:image:height" content="{{ $shareImage['height'] }}">
         @endif
+        <meta name="twitter:card" content="summary_large_image">
+        @stack('meta')
 
-        @include('partials.organization-schema')
+        <x-json-ld :data="\App\Support\StructuredData::organization()" />
         @stack('schema')
     </head>
     <body class="min-w-[320px] bg-white font-sans text-slate-700 antialiased">

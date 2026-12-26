@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use App\Support\SafeHtml;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class BlogPost extends Model
 {
@@ -17,6 +20,26 @@ class BlogPost extends Model
     protected $casts = [
         'published_at' => 'datetime',
     ];
+
+    #[Scope]
+    protected function published(Builder $query): void
+    {
+        $query->where('status', 'Published');
+    }
+
+    /** The writer's name, or null for the shared "Admin" login: the company is the author then. */
+    public function authorName(): ?string
+    {
+        $name = trim((string) $this->author?->name);
+
+        return $name === '' || Str::lower($name) === 'admin' ? null : $name;
+    }
+
+    /** Short text for search results, link previews and cards. */
+    public function searchDescription(): string
+    {
+        return $this->meta_description ?: ($this->excerpt ?: Str::limit(Str::squish(strip_tags($this->content)), 150));
+    }
 
     /** Editors write HTML, so it is cleaned before it reaches a browser. */
     protected function safeContent(): Attribute

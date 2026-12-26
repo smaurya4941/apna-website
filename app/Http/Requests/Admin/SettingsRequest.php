@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Support\ImageUpload;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 
@@ -16,7 +17,7 @@ class SettingsRequest extends FormRequest
         }
     }
 
-    /** One rule per key in Setting::KEYS. @return array<string, mixed> */
+    /** At least one rule per key in Setting::KEYS. @return array<string, mixed> */
     public function rules(): array
     {
         $phone = ['required', 'string', 'max:20', 'regex:/^\+[0-9][0-9 ()-]{7,}$/'];
@@ -34,6 +35,8 @@ class SettingsRequest extends FormRequest
             'address.country_code' => ['required', 'alpha:ascii', 'size:2'],
             'social' => ['nullable', 'array:linkedin,instagram,facebook,github'],
             'social.*' => ['nullable', 'url:http,https', 'max:255'],
+            'share_image' => ['nullable', ...ImageUpload::rules()],
+            'remove_share_image' => ['boolean'],
         ];
     }
 

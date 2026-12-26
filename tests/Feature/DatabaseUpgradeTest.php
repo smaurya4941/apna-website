@@ -14,9 +14,9 @@ class DatabaseUpgradeTest extends TestCase
 {
     use DatabaseMigrations;
 
-    private const MIGRATIONS = 12;
+    private const MIGRATIONS = 13;
 
-    private const PHASE_4_MIGRATIONS = 3;
+    private const PHASE_4_MIGRATIONS = 4;
 
     public function test_existing_data_survives_the_upgrade(): void
     {
@@ -82,5 +82,29 @@ class DatabaseUpgradeTest extends TestCase
         foreach ($new as $slug) {
             $this->get("/services/{$slug}")->assertOk();
         }
+    }
+
+    public function test_first_texts_are_improved_but_edited_ones_are_kept(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->artisan('migrate:rollback', ['--step' => 1])->assertSuccessful();
+
+        $old = '<h2>Data at a Glance</h2><p>A good dashboard provides immediate answers. How many sales today? Which leads need follow-up? Are there pending approvals? Visualizing this data saves managers hours every week.</p>';
+        DB::table('blog_posts')->where('slug', 'benefits-of-admin-dashboards')->update(['content' => $old, 'title' => 'Old title', 'meta_title' => null]);
+        DB::table('blog_posts')->where('slug', 'crm-vs-erp-explained')->update(['content' => 'Our own text', 'title' => 'Our own title']);
+        DB::table('blog_categories')->where('slug', 'seo')->update(['description' => null]);
+        DB::table('blog_categories')->where('slug', 'tech-stacks')->update(['description' => 'Our own description']);
+        DB::table('services')->where('slug', 'website-optimization')->update([
+            'slug' => 'moved', 'meta_title' => 'Website Optimization Services | Speed, Core Web Vitals & SEO', 'meta_description' => 'Our own description']);
+
+        $this->artisan('migrate')->assertSuccessful();
+
+        $new = require database_path('seeders/data/blog-posts.php');
+        $this->assertDatabaseHas('blog_posts', ['slug' => 'benefits-of-admin-dashboards', 'title' => 'Benefits of Admin Dashboards',
+            'content' => $new['benefits-of-admin-dashboards']['content']]);
+        $this->assertDatabaseHas('blog_posts', ['slug' => 'crm-vs-erp-explained', 'title' => 'Our own title', 'content' => 'Our own text']);
+        $this->assertDatabaseMissing('blog_categories', ['slug' => 'seo', 'description' => null]);
+        $this->assertDatabaseHas('blog_categories', ['slug' => 'tech-stacks', 'description' => 'Our own description']);
+        $this->assertDatabaseHas('services', ['slug' => 'moved', 'meta_title' => 'Website Speed Optimization Services', 'meta_description' => 'Our own description']);
     }
 }

@@ -72,10 +72,7 @@
             </x-admin.field>
         </x-admin.card>
 
-        <x-admin.card title="Google listing" text="Optional. The title and summary are used when these are empty.">
-            <x-admin.input name="meta_title" label="Search title" :value="$project->meta_title" maxlength="70" />
-            <x-admin.textarea name="meta_description" label="Search description" :value="$project->meta_description" rows="2" maxlength="170" />
-        </x-admin.card>
+        <x-admin.search-listing :record="$project" :path="url('/portfolio')" :fallback-image="$project->cover_image" />
 
         <x-slot:aside>
             <x-admin.card title="Visibility">

@@ -29,6 +29,9 @@ return CompanyDetails::withLinks([
         'country_code' => env('COMPANY_COUNTRY_CODE', 'IN'),
     ],
 
+    // Picture for link previews. Empty means App\Support\Seo::DEFAULT_IMAGE.
+    'share_image' => null,
+
     // Full profile URLs. Empty entries are not shown.
     'social' => [
         'linkedin' => env('COMPANY_LINKEDIN'),

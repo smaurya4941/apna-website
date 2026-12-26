@@ -56,6 +56,8 @@ class ProjectRequest extends FormRequest
             'completed_on' => ['nullable', 'date_format:Y-m-d'],
             'meta_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:170'],
+            'share_image' => ['nullable', ...ImageUpload::rules()],
+            'remove_share_image' => ['boolean'],
             'is_featured' => ['boolean'],
             'is_published' => ['boolean'],
         ];

@@ -1,7 +1,13 @@
 @extends('layouts.app')
+@use('App\Support\Seo')
 
-@section('title', 'Client Success Stories & Testimonials')
+@section('title', Seo::paged('Client Reviews', $testimonials))
 @section('meta_description', 'Read what our clients have to say about working with ' . config('company.name') . ' on their custom websites, web applications, and software systems.')
+@section('canonical', Seo::canonical($testimonials))
+@unless ($indexable)
+    {{-- Only samples so far, see Testimonial::anyReal(). --}}
+    @section('robots', 'noindex, follow')
+@endunless
 
 @section('content')
 <x-page-header title="What clients say about us" intro="Reviews of our websites, web applications and software systems." />
