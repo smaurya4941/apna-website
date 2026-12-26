@@ -1,4 +1,4 @@
-<section class="py-12 sm:py-20 bg-blue-600 dark:bg-blue-900 relative overflow-hidden">
+<section class="py-12 sm:py-20 bg-blue-600 relative overflow-hidden">
     <!-- Abstract Background -->
     <div class="absolute inset-0 opacity-10 pointer-events-none">
         <svg class="absolute left-0 top-0 h-full w-full" fill="currentColor" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -48,31 +48,31 @@
             <!-- Estimator Preview visual -->
             <div class="relative">
                 <div class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-3xl blur-lg opacity-50"></div>
-                <div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-5 sm:p-8 border border-white/20">
-                    <div class="flex items-center space-x-2 mb-6 border-b border-gray-100 dark:border-slate-700 pb-4">
+                <div class="relative bg-white rounded-2xl shadow-2xl p-5 sm:p-8 border border-white/20">
+                    <div class="flex items-center space-x-2 mb-6 border-b border-gray-100 pb-4">
                         <div class="w-3 h-3 rounded-full bg-red-400"></div>
                         <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
                         <div class="w-3 h-3 rounded-full bg-green-400"></div>
-                        <span class="ml-4 text-xs font-medium text-gray-500 dark:text-gray-400">Project Estimator v2.0</span>
+                        <span class="ml-4 text-xs font-medium text-gray-500">Project Estimator v2.0</span>
                     </div>
 
                     <div class="space-y-6">
                         <div>
-                            <div class="h-4 w-3/4 bg-gray-200 dark:bg-slate-700 rounded mb-3"></div>
+                            <div class="h-4 w-3/4 bg-gray-200 rounded mb-3"></div>
                             <div class="flex gap-2">
-                                <div class="h-10 w-full bg-blue-50 dark:bg-slate-600 rounded-lg border border-blue-200 dark:border-slate-500"></div>
-                                <div class="h-10 w-full bg-gray-50 dark:bg-slate-700 rounded-lg border border-gray-100 dark:border-slate-600"></div>
+                                <div class="h-10 w-full bg-blue-50 rounded-lg border border-blue-200"></div>
+                                <div class="h-10 w-full bg-gray-50 rounded-lg border border-gray-100"></div>
                             </div>
                         </div>
                         <div>
-                            <div class="h-4 w-1/2 bg-gray-200 dark:bg-slate-700 rounded mb-3"></div>
+                            <div class="h-4 w-1/2 bg-gray-200 rounded mb-3"></div>
                             <div class="flex gap-2">
-                                <div class="h-10 w-full bg-gray-50 dark:bg-slate-700 rounded-lg border border-gray-100 dark:border-slate-600"></div>
-                                <div class="h-10 w-full bg-blue-50 dark:bg-slate-600 rounded-lg border border-blue-200 dark:border-slate-500"></div>
+                                <div class="h-10 w-full bg-gray-50 rounded-lg border border-gray-100"></div>
+                                <div class="h-10 w-full bg-blue-50 rounded-lg border border-blue-200"></div>
                             </div>
                         </div>
-                        <div class="pt-4 border-t border-gray-100 dark:border-slate-700 flex justify-between items-center">
-                            <div class="h-4 w-20 bg-gray-200 dark:bg-slate-700 rounded"></div>
+                        <div class="pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <div class="h-4 w-20 bg-gray-200 rounded"></div>
                             <div class="h-10 w-32 bg-blue-600 rounded-full"></div>
                         </div>
                     </div>

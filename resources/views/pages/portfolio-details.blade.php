@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $project['title'] . ' | Case Study | Trixoiq')
+@section('title', $project['title'] . ' | Case Study')
+@section('meta_description', $project['title'] . ' case study by ' . config('company.name') . ': the problem, the solution we built and the technology behind it.')
 
 @section('content')
 <!-- Hero Section -->
@@ -42,7 +43,7 @@
 </section>
 
 <!-- Main Content -->
-<section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
+<section class="py-16 sm:py-20 bg-slate-50 transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             
@@ -51,27 +52,27 @@
                 
                 <!-- Business Problem -->
                 <div class="mb-12 sm:mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 dark:text-white mb-6 flex items-center gap-3">
+                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
                         <svg class="w-8 h-8 text-red-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                         The Business Problem
                     </h2>
-                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 transition-colors">
                         {{ $project['overview'] }}
                     </p>
                 </div>
 
                 <!-- Proposed Solution -->
                 <div class="mb-12 sm:mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 dark:text-white mb-6 flex items-center gap-3">
+                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
                         <svg class="w-8 h-8 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
                         Proposed Solution
                     </h2>
-                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
                         {{ $project['solution'] }}
                     </p>
                     
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors">
-                        <div class="bg-slate-800 dark:bg-slate-950 px-6 sm:px-8 py-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden transition-colors">
+                        <div class="bg-slate-800 px-6 sm:px-8 py-4">
                             <h3 class="text-white font-bold text-lg">Features Implemented</h3>
                         </div>
                         <div class="p-6 sm:p-8">
@@ -80,8 +81,8 @@
                                 <li class="flex items-start gap-3">
                                     <svg class="w-6 h-6 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                                     <div>
-                                        <strong class="block text-slate-800 dark:text-white">{{ $feature }}</strong>
-                                        <span class="text-sm text-slate-600 dark:text-slate-400">{{ $desc }}</span>
+                                        <strong class="block text-slate-800">{{ $feature }}</strong>
+                                        <span class="text-sm text-slate-600">{{ $desc }}</span>
                                     </div>
                                 </li>
                                 @endforeach
@@ -92,9 +93,9 @@
 
                 <!-- Screenshots -->
                 <div class="mb-12 sm:mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 dark:text-white mb-8">System Interface</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-8">System Interface</h2>
                     <div class="space-y-8">
-                        <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                        <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200">
                             <div class="bg-slate-800 px-4 py-2 flex items-center gap-2">
                                 <div class="w-3 h-3 rounded-full bg-red-500"></div>
                                 <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -104,13 +105,13 @@
                             <img src="{{ $project['screenshots']['desktop'] }}" alt="Desktop View" class="w-full">
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200">
                                 <div class="bg-slate-800 px-4 py-2 text-center">
                                     <span class="text-xs text-slate-400">Tablet View</span>
                                 </div>
                                 <img src="{{ $project['screenshots']['tablet'] }}" alt="Tablet View" class="w-full">
                             </div>
-                            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700 mx-auto w-full max-w-[260px]">
+                            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200 mx-auto w-full max-w-[260px]">
                                 <div class="bg-slate-800 px-4 py-2 text-center rounded-t-xl">
                                     <span class="text-xs text-slate-400">Mobile View</span>
                                 </div>
@@ -126,18 +127,18 @@
             <div class="lg:col-span-4 space-y-8">
                 
                 <!-- Technology Stack -->
-                <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
-                    <h3 class="text-2xl font-bold font-manrope text-slate-800 dark:text-white mb-6 flex items-center gap-3">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 transition-colors">
+                    <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-6 flex items-center gap-3">
                         <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                         Technology Stack
                     </h3>
                     <div class="space-y-6">
                         @foreach($project['technologies'] as $tech => $reason)
                         <div>
-                            <span class="inline-block bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold px-3 py-1 rounded-md text-sm mb-2">
+                            <span class="inline-block bg-slate-100 text-slate-800 font-bold px-3 py-1 rounded-md text-sm mb-2">
                                 {{ $tech }}
                             </span>
-                            <p class="text-sm text-slate-600 dark:text-slate-400">{{ $reason }}</p>
+                            <p class="text-sm text-slate-600">{{ $reason }}</p>
                         </div>
                         @endforeach
                     </div>
@@ -165,18 +166,18 @@
 </section>
 
 <!-- Related Projects -->
-<section class="py-16 sm:py-20 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 transition-colors duration-200">
+<section class="py-16 sm:py-20 bg-white border-t border-slate-100 transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 dark:text-white mb-10 sm:mb-12">Related Projects</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-10 sm:mb-12">Related Projects</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach($relatedProjects as $related)
-            <a href="{{ route('portfolio.details', $related['slug']) }}" class="group block bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300">
+            <a href="{{ route('portfolio.details', $related['slug']) }}" class="group block bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300">
                 <div class="h-48 overflow-hidden">
                     <img src="{{ $related['image'] }}" alt="{{ $related['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-6">
                     <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-2">{{ $related['industry'] }}</span>
-                    <h3 class="text-xl font-bold text-slate-800 dark:text-white group-hover:text-primary transition-colors">{{ $related['title'] }}</h3>
+                    <h3 class="text-xl font-bold text-slate-800 group-hover:text-primary transition-colors">{{ $related['title'] }}</h3>
                 </div>
             </a>
             @endforeach

@@ -45,5 +45,5 @@ php artisan config:clear || true
 php artisan route:clear || true
 php artisan view:clear || true
 
-echo "Starting Trixoiq on port ${PORT:-10000}..."
+echo "Starting the website on port ${PORT:-10000}..."
 exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}"

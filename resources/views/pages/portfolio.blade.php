@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Portfolio | Trixoiq')
+@section('title', 'Portfolio')
+@section('meta_description', 'See projects by ' . config('company.name') . ': school management, inventory, attendance, healthcare, AI and e-commerce systems.')
 
 @section('content')
 <!-- Hero Section -->
@@ -16,7 +17,7 @@
 </section>
 
 <!-- Portfolio Section -->
-<section class="py-20 bg-slate-50 dark:bg-slate-900 transition-colors duration-200" x-data="{ filter: 'all' }">
+<section class="py-20 bg-slate-50 transition-colors duration-200" x-data="{ filter: 'all' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Filters -->
@@ -34,8 +35,8 @@
             @endphp
             @foreach($filters as $key => $label)
             <button @click="filter = '{{ $key }}'" 
-                    :class="filter === '{{ $key }}' ? 'bg-primary text-white' : 'bg-white text-slate-600 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'"
-                    class="px-4 sm:px-6 py-2 text-sm sm:text-base rounded-full font-medium transition-colors border border-slate-200 dark:border-slate-700 shadow-sm">
+                    :class="filter === '{{ $key }}' ? 'bg-primary text-white' : 'bg-white text-slate-600 hover:bg-slate-100 '"
+                    class="px-4 sm:px-6 py-2 text-sm sm:text-base rounded-full font-medium transition-colors border border-slate-200 shadow-sm">
                 {{ $label }}
             </button>
             @endforeach
@@ -44,7 +45,7 @@
         <!-- Case Study Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($projects as $project)
-            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 dark:border-slate-700 flex flex-col"
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col"
                  x-show="filter === 'all' || filter === '{{ strtolower($project['industry']) }}'"
                  x-transition>
                 <div class="h-64 overflow-hidden relative group">
@@ -57,21 +58,21 @@
                             {{ $project['industry'] }}
                         </span>
                     </div>
-                    <h3 class="text-2xl font-bold font-manrope text-slate-800 dark:text-white mb-3">{{ $project['title'] }}</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-6 flex-grow">{{ $project['description'] }}</p>
+                    <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-3">{{ $project['title'] }}</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">{{ $project['description'] }}</p>
                     
                     <div class="space-y-3 mb-8">
                         <div class="flex gap-2">
                             <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Tech:</strong> {{ $project['technology'] }}</span>
+                            <span class="text-sm text-slate-600"><strong>Tech:</strong> {{ $project['technology'] }}</span>
                         </div>
                         <div class="flex gap-2">
                             <svg class="w-5 h-5 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Result:</strong> {{ $project['result'] }}</span>
+                            <span class="text-sm text-slate-600"><strong>Result:</strong> {{ $project['result'] }}</span>
                         </div>
                     </div>
 
-                    <a href="{{ route('portfolio.details', $project['slug']) }}" class="mt-auto block w-full text-center bg-slate-50 dark:bg-slate-700/50 hover:bg-primary dark:hover:bg-primary hover:text-white text-primary font-bold py-3 rounded-lg transition-colors border border-slate-100 dark:border-slate-700">
+                    <a href="{{ route('portfolio.details', $project['slug']) }}" class="mt-auto block w-full text-center bg-slate-50 hover:bg-primary hover:text-white text-primary font-bold py-3 rounded-lg transition-colors border border-slate-100">
                         View Case Study
                     </a>
                 </div>
@@ -83,11 +84,11 @@
 </section>
 
 <!-- CTA -->
-<section class="py-20 bg-white dark:bg-slate-950 transition-colors duration-200 text-center">
+<section class="py-20 bg-white transition-colors duration-200 text-center">
     <div class="max-w-3xl mx-auto px-4">
-        <h2 class="text-3xl font-bold font-manrope mb-6 text-dark dark:text-white">Have a similar project in mind?</h2>
-        <p class="text-xl text-slate-600 dark:text-slate-400 mb-8">Let's build a solution tailored to your specific business requirements.</p>
-        <a href="{{ route('contact') }}" class="inline-block bg-primary text-white font-bold py-4 px-10 rounded-full hover:bg-slate-800 dark:hover:bg-primary/80 transition-colors shadow-lg">
+        <h2 class="text-3xl font-bold font-manrope mb-6 text-dark">Have a similar project in mind?</h2>
+        <p class="text-xl text-slate-600 mb-8">Let's build a solution tailored to your specific business requirements.</p>
+        <a href="{{ route('contact') }}" class="inline-block bg-primary text-white font-bold py-4 px-10 rounded-full hover:bg-slate-800 transition-colors shadow-lg">
             Start a Conversation
         </a>
     </div>

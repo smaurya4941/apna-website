@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'About Us | Trixoiq')
+@section('title', 'About Us')
+@section('meta_description', 'Meet ' . config('company.name') . ', a software team in ' . config('company.address.locality') . '. Learn how we work, the technologies we use and what we value.')
 
 @section('content')
 <!-- Hero Section -->
@@ -16,15 +17,15 @@
 </section>
 
 <!-- Your Story Section -->
-<section class="py-16 sm:py-20 bg-white dark:bg-slate-950 transition-colors duration-200">
+<section class="py-16 sm:py-20 bg-white transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div>
                 <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" alt="Our Story" class="rounded-xl shadow-lg w-full object-cover">
             </div>
             <div>
-                <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 dark:text-white mb-6">Our Journey</h2>
-                <div class="space-y-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-6">Our Journey</h2>
+                <div class="space-y-4 text-base sm:text-lg text-slate-600">
                     <p>It started with building simple websites, but we quickly realized the true value of digital systems lies deeper.</p>
                     <p>Through working with various industries, we learned the core business challenges organizations face: inefficiencies, disconnected tools, and scaling bottlenecks.</p>
                     <p>This led to a pivot. We focused our efforts entirely on solving operational problems through technology.</p>
@@ -36,37 +37,37 @@
 </section>
 
 <!-- Mission & Vision Section -->
-<section class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
+<section class="py-16 sm:py-20 bg-slate-50 transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+            <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-100 transition-colors">
                 <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
                     <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
-                <h3 class="text-2xl font-bold font-manrope text-slate-800 dark:text-white mb-4">Our Mission</h3>
-                <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">Helping organizations digitize their operations through robust, modern software.</p>
+                <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-4">Our Mission</h3>
+                <p class="text-slate-600 text-base sm:text-lg">Helping organizations digitize their operations through robust, modern software.</p>
             </div>
-            <div class="bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+            <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-100 transition-colors">
                 <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
                     <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                 </div>
-                <h3 class="text-2xl font-bold font-manrope text-slate-800 dark:text-white mb-4">Our Vision</h3>
-                <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">Building scalable digital solutions that create measurable business impact for our clients worldwide.</p>
+                <h3 class="text-2xl font-bold font-manrope text-slate-800 mb-4">Our Vision</h3>
+                <p class="text-slate-600 text-base sm:text-lg">Building scalable digital solutions that create measurable business impact for our clients worldwide.</p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Expertise Section -->
-<section class="py-16 sm:py-20 bg-white dark:bg-slate-950 transition-colors duration-200">
+<section class="py-16 sm:py-20 bg-white transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 dark:text-white mb-10 sm:mb-12">Our Expertise</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-10 sm:mb-12">Our Expertise</h2>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 text-left">
             @php
                 $expertises = array_column(config('offerings'), 'title');
             @endphp
             @foreach($expertises as $expertise)
-            <div class="p-5 sm:p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 font-semibold text-sm sm:text-base text-slate-700 dark:text-slate-200 hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white transition-colors duration-300">
+            <div class="p-5 sm:p-6 bg-slate-50 rounded-xl border border-slate-100 font-semibold text-sm sm:text-base text-slate-700 hover:bg-primary hover:text-white transition-colors duration-300">
                 {{ $expertise }}
             </div>
             @endforeach
@@ -99,9 +100,9 @@
 </section>
 
 <!-- Technologies Section -->
-<section class="py-16 sm:py-20 bg-white dark:bg-slate-950 transition-colors duration-200">
+<section class="py-16 sm:py-20 bg-white transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 dark:text-white mb-10 sm:mb-12 text-center">Technology &amp; Tools</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold font-manrope text-slate-800 mb-10 sm:mb-12 text-center">Technology &amp; Tools</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10">
             @php
                 $techs = [
@@ -114,9 +115,9 @@
                 ];
             @endphp
             @foreach($techs as $title => $stack)
-            <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 rounded-xl transition-colors">
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">{{ $title }}</h3>
-                <p class="text-slate-600 dark:text-slate-400">{{ $stack }}</p>
+            <div class="border border-slate-200 bg-white p-6 rounded-xl transition-colors">
+                <h3 class="text-lg font-bold text-slate-800 mb-2">{{ $title }}</h3>
+                <p class="text-slate-600">{{ $stack }}</p>
             </div>
             @endforeach
         </div>

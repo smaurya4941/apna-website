@@ -1,21 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Client Success Stories & Testimonials | Trixoiq')
-@section('meta_description', 'Read what our clients have to say about working with Trixoiq on their custom websites, web applications, and software systems.')
+@section('title', 'Client Success Stories & Testimonials')
+@section('meta_description', 'Read what our clients have to say about working with ' . config('company.name') . ' on their custom websites, web applications, and software systems.')
 
 @section('content')
-<div class="pt-24 sm:pt-32 pb-16 sm:pb-20 bg-gray-50 dark:bg-slate-900 min-h-screen transition-colors duration-200">
+<div class="pt-24 sm:pt-32 pb-16 sm:pb-20 bg-gray-50 min-h-screen transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
         <div class="text-center mb-16">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-semibold text-sm mb-4 uppercase tracking-wider">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 font-semibold text-sm mb-4 uppercase tracking-wider">
                 Client Success Stories
             </span>
-            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
                 Don't just take our word for it
             </h1>
-            <p class="text-xl text-gray-500 dark:text-gray-400 max-w-3xl mx-auto">
+            <p class="text-xl text-gray-500 max-w-3xl mx-auto">
                 Discover how we've helped businesses across various industries transform their digital presence and streamline their operations.
             </p>
         </div>
@@ -23,10 +23,10 @@
         <!-- Testimonials Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($testimonials as $testimonial)
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all border border-gray-100 dark:border-slate-700 flex flex-col h-full relative group">
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all border border-gray-100 flex flex-col h-full relative group">
                 
                 <!-- Quote Icon Background -->
-                <div class="absolute top-6 right-6 text-gray-100 dark:text-slate-700 opacity-50 group-hover:text-blue-50 dark:group-hover:text-blue-900/20 transition-colors">
+                <div class="absolute top-6 right-6 text-gray-100 opacity-50 group-hover:text-blue-50 transition-colors">
                     <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
@@ -40,12 +40,12 @@
                 </div>
 
                 <!-- Feedback -->
-                <p class="text-gray-600 dark:text-gray-300 italic mb-8 flex-grow relative z-10 text-lg leading-relaxed">
+                <p class="text-gray-600 italic mb-8 flex-grow relative z-10 text-lg leading-relaxed">
                     "{{ $testimonial->feedback }}"
                 </p>
 
                 <!-- Client Info -->
-                <div class="flex items-center mt-auto border-t border-gray-100 dark:border-slate-700 pt-6 relative z-10">
+                <div class="flex items-center mt-auto border-t border-gray-100 pt-6 relative z-10">
                     <div class="flex-shrink-0">
                         @if($testimonial->photo)
                             @if(Str::startsWith($testimonial->photo, 'http'))
@@ -54,18 +54,18 @@
                                 <img class="h-12 w-12 rounded-full object-cover" src="{{ Storage::url($testimonial->photo) }}" alt="{{ $testimonial->client_name }}">
                             @endif
                         @else
-                            <div class="h-12 w-12 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-300 font-bold text-lg">
+                            <div class="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-lg">
                                 {{ substr($testimonial->client_name, 0, 1) }}
                             </div>
                         @endif
                     </div>
                     <div class="ml-4">
-                        <h4 class="text-base font-bold text-gray-900 dark:text-white">{{ $testimonial->client_name }}</h4>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                        <h4 class="text-base font-bold text-gray-900">{{ $testimonial->client_name }}</h4>
+                        <p class="text-sm text-gray-500">
                             {{ $testimonial->designation }}@if($testimonial->company_name && $testimonial->designation), @endif{{ $testimonial->company_name }}
                         </p>
                         @if($testimonial->project_type)
-                            <p class="text-xs text-blue-600 dark:text-blue-400 mt-1 font-medium">{{ $testimonial->project_type }}</p>
+                            <p class="text-xs text-blue-600 mt-1 font-medium">{{ $testimonial->project_type }}</p>
                         @endif
                     </div>
                 </div>
@@ -79,7 +79,7 @@
         </div>
 
         <!-- CTA -->
-        <div class="mt-20 bg-blue-600 dark:bg-blue-900 rounded-3xl p-10 md:p-16 text-center relative overflow-hidden">
+        <div class="mt-20 bg-blue-600 rounded-3xl p-10 md:p-16 text-center relative overflow-hidden">
             <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white opacity-10 rounded-full blur-2xl"></div>
             <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-white opacity-10 rounded-full blur-2xl"></div>
             

@@ -13,11 +13,11 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Apna Developer'),
 
     // Admin account created by the database seeder.
     'admin' => [
-        'email' => env('ADMIN_EMAIL') ?: 'admin@trixoiq.com',
+        'email' => env('ADMIN_EMAIL') ?: 'admin@example.com',
         'password' => env('ADMIN_PASSWORD'),
     ],
 

@@ -5,6 +5,7 @@
 @layer base {
     html {
         font-size: 90%;
+        color-scheme: light;
     }
 }
 

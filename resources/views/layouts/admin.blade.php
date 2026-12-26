@@ -1,41 +1,12 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.head-assets')
+    <meta name="robots" content="noindex, nofollow">
 
-    <title>{{ config('app.name', 'Laravel') }} - Admin Dashboard</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|outfit:400,500,600,700,800&display=swap" rel="stylesheet" />
-
-    <!-- Scripts -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
-    <!-- AlpineJS for interactive elements -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; }
-        
-        .sidebar-link.active {
-            background-color: rgba(255, 255, 255, 0.1);
-            border-left: 4px solid #3b82f6; /* Tailwind blue-500 */
-        }
-    </style>
-    <!-- Dark Mode Script -->
-    <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-    </script>
+    <title>Admin | {{ config('company.name') }}</title>
 </head>
-<body class="bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-100 font-sans antialiased transition-colors duration-200" x-data="{ sidebarOpen: false }">
+<body class="bg-gray-50 text-gray-900 font-sans antialiased transition-colors duration-200" x-data="{ sidebarOpen: false }">
     <div class="flex h-screen overflow-hidden">
 
         <!-- Mobile Sidebar Backdrop -->
@@ -44,7 +15,7 @@
         <!-- Sidebar -->
         <div :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-30 w-64 bg-slate-900 text-white transition duration-300 transform lg:translate-x-0 lg:static lg:inset-auto">
             <div class="flex items-center justify-center h-20 border-b border-slate-800">
-                <a href="{{ route('dashboard') }}" class="text-2xl font-extrabold tracking-tighter text-white">TRIXO<span class="text-blue-500">IQ</span><span class="text-xs font-semibold tracking-normal text-slate-400 ml-1.5">Admin</span></a>
+                <a href="{{ route('dashboard') }}" aria-label="{{ config('company.name') }} admin dashboard"><x-application-logo inverse /></a>
             </div>
 
             <nav class="mt-5 px-4 space-y-2">
@@ -99,7 +70,7 @@
         <div class="flex-1 flex flex-col overflow-hidden">
             
             <!-- Top Navigation -->
-            <header class="flex items-center justify-between px-6 py-4 bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700 transition-colors duration-200">
+            <header class="flex items-center justify-between px-6 py-4 bg-white border-b border-gray-200 transition-colors duration-200">
                 <div class="flex items-center">
                     <button @click="sidebarOpen = true" class="text-gray-500 focus:outline-none lg:hidden">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -113,16 +84,11 @@
                                 <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                             </svg>
                         </span>
-                        <input class="w-full sm:w-64 pl-10 pr-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white" type="text" placeholder="Search...">
+                        <input class="w-full sm:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900" type="text" placeholder="Search...">
                     </div>
                 </div>
 
                 <div class="flex items-center space-x-4">
-                    <!-- Dark Mode Toggle -->
-                    <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-sm p-2.5 transition-colors">
-                        <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-                        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-                    </button>
                     <!-- Notifications -->
                     <button class="relative text-gray-500 hover:text-gray-700 focus:outline-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
@@ -138,15 +104,15 @@
                             <img class="object-cover w-9 h-9 border-2 border-blue-500 rounded-full" src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'Admin') }}&background=EBF4FF&color=1E3A8A" alt="Your avatar">
                         </button>
 
-                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" class="absolute right-0 w-48 mt-2 overflow-hidden bg-white dark:bg-slate-800 rounded-md shadow-xl z-20 border border-gray-100 dark:border-slate-700" style="display: none;">
-                            <div class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 border-b dark:border-slate-700">
+                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" class="absolute right-0 w-48 mt-2 overflow-hidden bg-white rounded-md shadow-xl z-20 border border-gray-100" style="display: none;">
+                            <div class="px-4 py-3 text-sm text-gray-900 border-b">
                                 <div class="font-medium truncate">{{ Auth::user()->name ?? 'Admin' }}</div>
-                                <div class="font-medium truncate text-gray-500 dark:text-gray-400">{{ Auth::user()->email ?? 'admin@example.com' }}</div>
+                                <div class="font-medium truncate text-gray-500">{{ Auth::user()->email ?? 'admin@example.com' }}</div>
                             </div>
-                            <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700">Profile</a>
+                            <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700">
+                                <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                     Log Out
                                 </button>
                             </form>
@@ -156,7 +122,7 @@
             </header>
 
             <!-- Main Content -->
-            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-slate-900 p-4 md:p-6 lg:p-8 transition-colors duration-200">
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 p-4 md:p-6 lg:p-8 transition-colors duration-200">
                 
                 @if (session('success'))
                     <div class="mb-6 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg relative" role="alert">
@@ -174,34 +140,5 @@
             </main>
         </div>
     </div>
-    
-    <!-- Dark Mode Toggle Logic -->
-    <script>
-        var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-        var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-        var themeToggleBtn = document.getElementById('theme-toggle');
-
-        // Initialize icons based on theme
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            if(themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
-        } else {
-            if(themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
-        }
-
-        function toggleTheme() {
-            if(themeToggleDarkIcon) themeToggleDarkIcon.classList.toggle('hidden');
-            if(themeToggleLightIcon) themeToggleLightIcon.classList.toggle('hidden');
-
-            if (localStorage.theme === 'dark') {
-                document.documentElement.classList.remove('dark');
-                localStorage.theme = 'light';
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.theme = 'dark';
-            }
-        }
-
-        if(themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
-    </script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 <!-- Related Services -->
 @if(!empty($relatedServices))
-<section class="mt-20 pt-12 border-t border-slate-200 dark:border-slate-800">
+<section class="mt-20 pt-12 border-t border-slate-200">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
             <span class="text-primary font-semibold tracking-wider uppercase text-xs flex items-center gap-2">
                 <span class="w-6 h-0.5 bg-primary inline-block"></span> Explore More
             </span>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-bold font-manrope text-dark dark:text-white">Related Services</h2>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold font-manrope text-dark">Related Services</h2>
         </div>
         <a href="{{ route('services.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-blue-700 transition-colors">
             <span>View All Services</span>
