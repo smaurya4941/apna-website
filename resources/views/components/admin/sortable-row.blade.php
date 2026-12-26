@@ -36,7 +36,7 @@
         <a href="{{ $edit }}" class="admin-icon-button" aria-label="Edit {{ $title }}" title="Edit">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536M9 13l-2 5 5-2 9.036-9.036a2.5 2.5 0 00-3.536-3.536L9 13z"></path></svg>
         </a>
-        <form action="{{ $destroy }}" method="POST" onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ $confirm }}">
+        <form action="{{ $destroy }}" method="POST" data-confirm="{{ $confirm }}">
             @csrf
             @method('DELETE')
             <button type="submit" class="admin-icon-button hover:!text-red-600" aria-label="Delete {{ $title }}" title="Delete">

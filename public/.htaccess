@@ -18,6 +18,9 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    # Files from customers are private. This also covers any left here by an old version.
+    RewriteRule ^storage/leads(/|$) - [F,L]
+
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
@@ -28,6 +31,8 @@
 # Files sent by customers are also under /storage and must not be listed here.
 <IfModule mod_headers.c>
     <IfModule mod_setenvif.c>
+        SetEnvIf Request_URI "^/(build|images|storage)/" STATIC_FILE
+        Header set X-Content-Type-Options "nosniff" env=STATIC_FILE
         SetEnvIf Request_URI "^/build/assets/" LONG_CACHE
         SetEnvIf Request_URI "^/storage/(blog|projects|share|team)/" LONG_CACHE
         SetEnvIf Request_URI "^/(images/|favicon|logo\.png|apple-touch-icon)" SHORT_CACHE

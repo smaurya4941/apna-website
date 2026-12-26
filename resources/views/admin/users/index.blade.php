@@ -19,7 +19,7 @@
                 <x-admin.badge :color="$user->is_active ? 'green' : 'amber'">{{ $user->is_active ? 'Active' : 'Switched off' }}</x-admin.badge>
                 <a href="{{ route('admin.users.edit', $user) }}" class="text-sm font-semibold text-blue-600 hover:text-blue-800" aria-label="Edit {{ $user->name }}">Edit</a>
                 @unless ($user->is(auth()->user()))
-                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" onsubmit="return confirm(this.dataset.confirm)" data-confirm="Delete the login of {{ $user->name }}? Their blog posts and lead notes are kept.">
+                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" data-confirm="Delete the login of {{ $user->name }}? Their blog posts and lead notes are kept.">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-800" aria-label="Delete {{ $user->name }}">Delete</button>

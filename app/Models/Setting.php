@@ -16,7 +16,7 @@ class Setting extends Model
         'name', 'tagline', 'description', 'email', 'phone', 'whatsapp',
         'address.locality', 'address.country', 'address.country_code',
         'social.linkedin', 'social.instagram', 'social.facebook', 'social.github',
-        'share_image',
+        'share_image', 'lead_emails',
     ];
 
     protected $fillable = ['key', 'value'];

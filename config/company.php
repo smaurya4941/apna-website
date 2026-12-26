@@ -32,6 +32,9 @@ return CompanyDetails::withLinks([
     // Picture for link previews. Empty means App\Support\Seo::DEFAULT_IMAGE.
     'share_image' => null,
 
+    // Who gets an email for each new enquiry, separated by commas. Empty: the company email above.
+    'lead_emails' => null,
+
     // Full profile URLs. Empty entries are not shown.
     'social' => [
         'linkedin' => env('COMPANY_LINKEDIN'),

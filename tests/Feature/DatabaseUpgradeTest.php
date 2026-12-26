@@ -14,9 +14,9 @@ class DatabaseUpgradeTest extends TestCase
 {
     use DatabaseMigrations;
 
-    private const MIGRATIONS = 13;
+    private const MIGRATIONS = 15;
 
-    private const PHASE_4_MIGRATIONS = 4;
+    private const PHASE_4_MIGRATIONS = 6;
 
     public function test_existing_data_survives_the_upgrade(): void
     {
@@ -87,7 +87,7 @@ class DatabaseUpgradeTest extends TestCase
     public function test_first_texts_are_improved_but_edited_ones_are_kept(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $this->artisan('migrate:rollback', ['--step' => 1])->assertSuccessful();
+        $this->artisan('migrate:rollback', ['--step' => 3])->assertSuccessful();
 
         $old = '<h2>Data at a Glance</h2><p>A good dashboard provides immediate answers. How many sales today? Which leads need follow-up? Are there pending approvals? Visualizing this data saves managers hours every week.</p>';
         DB::table('blog_posts')->where('slug', 'benefits-of-admin-dashboards')->update(['content' => $old, 'title' => 'Old title', 'meta_title' => null]);

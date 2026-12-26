@@ -3,8 +3,8 @@
 @section('content')
 <div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
     <div>
-        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">File Center</h1>
-        <p class="text-gray-500 mt-1">Manage and access all client documents securely.</p>
+        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Lead files</h1>
+        <p class="text-gray-500 mt-1">Documents sent by customers. Stored privately: only admins can download them.</p>
     </div>
 </div>
 
@@ -16,7 +16,7 @@
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </div>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search by file name or lead name..." class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3">
+                <input type="text" name="search" value="{{ is_string(request('search')) ? request('search') : '' }}" placeholder="Search by file name or lead name..." class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3">
             </div>
         </div>
         <div class="w-full sm:w-48">
@@ -91,7 +91,7 @@
                             <form action="{{ route('admin.files.update-category', $file) }}" method="POST" class="flex items-center">
                                 @csrf
                                 @method('PATCH')
-                                <select name="category" onchange="this.form.submit()" class="text-xs rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 py-1 pl-2 pr-6">
+                                <select name="category" data-autosubmit aria-label="Category" class="text-xs rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 py-1 pl-2 pr-6">
                                     <option value="Requirements" {{ $file->category == 'Requirements' ? 'selected' : '' }}>Requirements</option>
                                     <option value="Design Files" {{ $file->category == 'Design Files' ? 'selected' : '' }}>Design Files</option>
                                     <option value="References" {{ $file->category == 'References' ? 'selected' : '' }}>References</option>

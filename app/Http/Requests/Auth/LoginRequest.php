@@ -43,7 +43,9 @@ class LoginRequest extends FormRequest
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt([...$this->only('email', 'password'), 'is_active' => true], $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+            foreach ($this->limits() as $key => [, $seconds]) {
+                RateLimiter::hit($key, $seconds);
+            }
 
             throw ValidationException::withMessages([
                 'email' => trans('auth.failed'),
@@ -60,13 +62,15 @@ class LoginRequest extends FormRequest
      */
     public function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        $blocked = collect($this->limits())->filter(fn (array $limit, string $key) => RateLimiter::tooManyAttempts($key, $limit[0]));
+
+        if ($blocked->isEmpty()) {
             return;
         }
 
         event(new Lockout($this));
 
-        $seconds = RateLimiter::availableIn($this->throttleKey());
+        $seconds = $blocked->keys()->max(fn (string $key) => RateLimiter::availableIn($key));
 
         throw ValidationException::withMessages([
             'email' => trans('auth.throttle', [
@@ -74,6 +78,22 @@ class LoginRequest extends FormRequest
                 'minutes' => ceil($seconds / 60),
             ]),
         ]);
+    }
+
+    /**
+     * Wrong passwords allowed, and for how many seconds they count.
+     *
+     * @return array<string, array{int, int}>
+     */
+    private function limits(): array
+    {
+        return [
+            $this->throttleKey() => [5, 60],
+            // One connection trying many accounts.
+            'login-ip:'.$this->ip() => [30, 900],
+            // Many connections trying one account.
+            'login-email:'.Str::lower($this->string('email')) => [100, 3600],
+        ];
     }
 
     /**

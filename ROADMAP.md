@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. The code for Phase 6 is finished and tested on a local copy, but is not on the test website yet.
+- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. The code for Phases 6 and 7 is finished and tested on a local copy, but is not on the test website yet.
 
 ## Decisions made
 
@@ -172,14 +172,15 @@ Site-wide tasks:
 
 ## Phase 7: Leads and security
 
-- [ ] Email alert to the team for each new lead, and an automatic reply to the customer
-- [ ] Spam protection and a limit on repeated form submissions
-- [ ] Assign leads to a team member
-- [ ] Store files uploaded by customers privately, for logged-in staff only
+- [x] Email alert to the team for each new lead, and an automatic reply to the customer
+- [x] Spam protection and a limit on repeated form submissions
+- [x] Assign leads to a team member
+- [x] Store files uploaded by customers privately, for logged-in staff only
 - [x] Clean blog content before displaying it (done in Phase 3)
-- [ ] Publish scheduled posts automatically
-- [ ] Add security headers and review login protection
-- [ ] Tests for the contact form, estimator, admin access and roles
+- [x] Publish scheduled posts automatically
+- [x] Add security headers and review login protection
+- [x] Tests for the contact form, estimator, admin access and roles
+- [ ] **(team)** On the server: create a mailbox, connect it and add the cron job (steps in `deploy/README.md`)
 
 **Done when:** a test enquiry reaches our inbox within a minute, and every admin page is blocked for visitors.
 

@@ -27,6 +27,10 @@
             </div>
         </x-admin.card>
 
+        <x-admin.card title="New enquiries">
+            <x-admin.input name="lead_emails" label="Who gets an email" :value="config('company.lead_emails')" maxlength="1000" :placeholder="config('company.email')" hint="One or more addresses, separated by commas. Leave empty to use the company email. The customer gets a confirmation automatically." />
+        </x-admin.card>
+
         <x-slot:aside>
             <x-admin.card title="Social profiles" text="Full addresses. Empty ones are not shown.">
                 @foreach (['linkedin' => 'LinkedIn', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'github' => 'GitHub'] as $network => $label)
@@ -41,4 +45,35 @@
             </x-admin.card>
         </x-slot:aside>
     </x-admin.form>
+
+    <x-admin.card title="Email and automatic tasks" text="Whether the website can tell you about new enquiries." class="mt-6">
+        <dl class="grid gap-5 text-sm sm:grid-cols-3">
+            <div>
+                <dt class="mb-1.5 text-gray-500">Email</dt>
+                <dd>
+                    <x-admin.badge :color="$mailProblem ? 'red' : 'green'">{{ $mailProblem ? 'Not working' : 'Connected' }}</x-admin.badge>
+                    <p class="mt-1.5 text-gray-700">{{ $mailProblem ? $mailProblem.' The setup is described in deploy/README.md.' : 'Alerts go to '.implode(', ', $teamAddresses).'.' }}</p>
+                </dd>
+            </div>
+            <div>
+                <dt class="mb-1.5 text-gray-500">Automatic tasks</dt>
+                <dd>
+                    @php $tasksRun = $tasksLastRan?->isAfter(now()->subMinutes(5)); @endphp
+                    <x-admin.badge :color="$tasksRun ? 'green' : 'amber'">{{ $tasksRun ? 'Running' : 'Not running' }}</x-admin.badge>
+                    <p class="mt-1.5 text-gray-700">{{ $tasksLastRan ? 'Last run '.$tasksLastRan->diffForHumans().'.' : 'They have never run.' }} They send failed emails again and publish scheduled posts.{{ $tasksRun ? '' : ' Add the cron job from deploy/README.md.' }}</p>
+                </dd>
+            </div>
+            <div>
+                <dt class="mb-1.5 text-gray-500">Alerts not sent</dt>
+                <dd>
+                    <x-admin.badge :color="$unsentAlerts ? 'red' : 'green'">{{ $unsentAlerts }}</x-admin.badge>
+                    <p class="mt-1.5 text-gray-700">{{ $unsentAlerts ? 'You did not get an email about these enquiries. They are in the lead list.' : 'No alert is waiting or has failed.' }}</p>
+                </dd>
+            </div>
+        </dl>
+        <form action="{{ route('admin.settings.test-email') }}" method="POST">
+            @csrf
+            <button type="submit" class="admin-button-light">Send a test email</button>
+        </form>
+    </x-admin.card>
 @endsection

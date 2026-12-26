@@ -71,7 +71,7 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     <a href="{{ route('admin.testimonials.edit', $testimonial) }}" class="text-blue-600 hover:underline mr-3">Edit</a>
-                                    <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure?');">
+                                    <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" class="inline" data-confirm="Are you sure?">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="text-red-600 hover:underline">Delete</button>

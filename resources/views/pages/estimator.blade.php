@@ -60,6 +60,7 @@
                     <h3 class="heading-3 mt-10 text-xl">Send us this estimate</h3>
                     <form action="{{ route('contact.submit') }}" method="POST" class="mt-5 space-y-5">
                         @csrf
+                        <x-form.guard />
                         <input type="hidden" name="project_type" :value="service?.label">
                         <input type="hidden" name="budget" :value="`₹${min} - ₹${max}`">
                         <input type="hidden" name="timeline" :value="weeks">

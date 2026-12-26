@@ -1,6 +1,21 @@
 import Alpine from 'alpinejs';
 import axios from 'axios';
 
+// Inline handlers such as onsubmit="…" are blocked by the security policy, so these attributes replace them.
+document.addEventListener('submit', (event) => {
+    const question = event.target.dataset.confirm;
+
+    if (question && !window.confirm(question)) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener('change', (event) => {
+    if (event.target.matches('[data-autosubmit]')) {
+        event.target.form.requestSubmit();
+    }
+});
+
 // Rows with a data-id that can be moved by dragging the handle or with the arrow buttons.
 Alpine.data('sortableList', (url) => ({
     dragged: null,

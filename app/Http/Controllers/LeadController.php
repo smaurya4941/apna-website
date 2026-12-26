@@ -2,165 +2,150 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Middleware\RememberLeadOrigin;
+use App\Mail\LeadAssigned;
 use App\Models\Lead;
-use App\Models\LeadTimeline;
-use App\Models\Service;
+use App\Models\User;
+use App\Support\MailSetup;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class LeadController extends Controller
 {
-    public function store(Request $request)
+    public function index(Request $request): View
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'nullable|string|max:20',
-            'company' => 'nullable|string|max:255',
-            'industry' => 'nullable|string|max:255',
-            'project_type' => 'nullable|string|max:100',
-            'budget' => 'nullable|string|max:50',
-            'timeline' => 'nullable|string|max:50',
-            'message' => 'required|string',
-            'file' => 'nullable|file|mimes:pdf,docx,doc,png,jpg,jpeg|max:10240', // 10MB Max
-        ]);
+        // Anything but plain text in the address is ignored.
+        $filters = array_filter(
+            $request->only(['search', 'status', 'project_type', 'budget', 'assigned']),
+            fn ($value) => is_string($value) && $value !== '' && $value !== 'All',
+        );
+        $showSpam = $request->boolean('spam');
+        $assigned = $filters['assigned'] ?? null;
 
-        $lead = Lead::create([
-            ...$request->session()->get(RememberLeadOrigin::SESSION_KEY, []),
-            'service_id' => Service::where('title', $validated['project_type'] ?? null)->value('id'),
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'] ?? null,
-            'company' => $validated['company'] ?? null,
-            'industry' => $validated['industry'] ?? null,
-            'project_type' => $validated['project_type'] ?? null,
-            'budget' => $validated['budget'] ?? null,
-            'timeline' => $validated['timeline'] ?? null,
-            'message' => $validated['message'],
-            'status' => 'New',
-            'priority' => 'Medium',
-            'source' => 'Contact Form',
-        ]);
-
-        LeadTimeline::create([
-            'lead_id' => $lead->id,
-            'action' => 'Lead Created',
-            'description' => 'Lead submitted inquiry via Contact Form.',
-        ]);
-
-        if ($request->hasFile('file')) {
-            $file = $request->file('file');
-            $originalFileName = $file->getClientOriginalName();
-            $fileType = $file->getClientOriginalExtension();
-            $fileSize = $file->getSize();
-
-            $year = date('Y');
-            $month = date('m');
-            $filePath = $file->store("leads/{$year}/{$month}/lead_{$lead->id}", 'public');
-
-            $lead->files()->create([
-                'original_name' => $originalFileName,
-                'file_path' => $filePath,
-                'file_type' => $fileType,
-                'file_size' => $fileSize,
-                'category' => 'Other',
-            ]);
-
-            LeadTimeline::create([
-                'lead_id' => $lead->id,
-                'action' => 'File Uploaded',
-                'description' => "Uploaded: {$originalFileName}",
-            ]);
-        }
-
-        return redirect()->back()->with('success', 'Your message has been received. We will contact you shortly.');
-    }
-
-    public function pipeline()
-    {
-        $leads = Lead::all()->groupBy('status');
-
-        return view('admin.leads.pipeline', compact('leads'));
-    }
-
-    public function index(Request $request)
-    {
-        $query = Lead::query();
-
-        if ($request->has('status') && $request->status !== 'All' && ! empty($request->status)) {
-            $query->where('status', $request->status);
-        }
-
-        if ($request->has('project_type') && $request->project_type !== 'All' && ! empty($request->project_type)) {
-            $query->where('project_type', $request->project_type);
-        }
-
-        if ($request->has('budget') && $request->budget !== 'All' && ! empty($request->budget)) {
-            $query->where('budget', $request->budget);
-        }
-
-        if ($request->has('search') && ! empty($request->search)) {
-            $query->where(function ($q) use ($request) {
-                $q->where('name', 'like', '%'.$request->search.'%')
-                    ->orWhere('email', 'like', '%'.$request->search.'%')
-                    ->orWhere('company', 'like', '%'.$request->search.'%')
-                    ->orWhere('phone', 'like', '%'.$request->search.'%');
-            });
-        }
-
-        $leads = $query->latest()->paginate(10);
+        $leads = Lead::query()->with('assignee')
+            ->when($showSpam, fn ($query) => $query->spam(), fn ($query) => $query->genuine())
+            ->when($filters['status'] ?? null, fn ($query, $value) => $query->where('status', $value))
+            ->when($filters['project_type'] ?? null, fn ($query, $value) => $query->where('project_type', $value))
+            ->when($filters['budget'] ?? null, fn ($query, $value) => $query->where('budget', $value))
+            ->when($assigned, fn ($query) => match ($assigned) {
+                'none' => $query->whereNull('assigned_to'),
+                'me' => $query->where('assigned_to', $request->user()->id),
+                default => $query->where('assigned_to', (int) $assigned),
+            })
+            ->when($filters['search'] ?? null, fn ($query, $value) => $query->whereAny(['name', 'email', 'company', 'phone'], 'like', "%{$value}%"))
+            ->latest()->latest('id')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.leads.index', [
             'leads' => $leads,
-            'projectTypes' => Lead::whereNotNull('project_type')->distinct()->orderBy('project_type')->pluck('project_type'),
-            'budgets' => Lead::whereNotNull('budget')->distinct()->orderBy('budget')->pluck('budget'),
+            'filters' => $filters,
+            'showSpam' => $showSpam,
+            'spamCount' => Lead::query()->spam()->count(),
+            'team' => $this->team()->pluck('name', 'id')->except($request->user()->id),
+            'projectTypes' => Lead::query()->genuine()->whereNotNull('project_type')->distinct()->orderBy('project_type')->pluck('project_type'),
+            'budgets' => Lead::query()->genuine()->whereNotNull('budget')->distinct()->orderBy('budget')->pluck('budget'),
         ]);
     }
 
-    public function show(Lead $lead)
+    public function pipeline(): View
     {
-        $lead->load(['notes.user', 'timelines.user', 'files', 'service']);
-
-        return view('admin.leads.show', compact('lead'));
+        return view('admin.leads.pipeline', [
+            'leads' => Lead::query()->genuine()->with('assignee')->latest()->get()->groupBy('status'),
+        ]);
     }
 
-    public function updateStatus(Request $request, Lead $lead)
+    public function show(Lead $lead): View
     {
-        $validated = $request->validate([
-            'status' => ['required', 'string', Rule::in(Lead::STATUSES)],
-        ]);
+        $lead->load(['notes.user', 'timelines.user', 'files', 'service', 'assignee']);
 
-        $oldStatus = $lead->status;
-        if ($oldStatus !== $validated['status']) {
-            $lead->update(['status' => $validated['status']]);
+        // Somebody who has left stays visible on the leads they had.
+        $team = $this->team()->push($lead->assignee)->filter()->unique('id')->pluck('name', 'id');
 
-            LeadTimeline::create([
-                'lead_id' => $lead->id,
-                'user_id' => $request->user()->id,
-                'action' => 'Status Updated',
-                'description' => "Status changed from {$oldStatus} to {$validated['status']}.",
-            ]);
+        return view('admin.leads.show', compact('lead', 'team'));
+    }
+
+    public function update(Request $request, Lead $lead): RedirectResponse
+    {
+        $data = $request->validate([
+            'status' => ['required', Rule::in(Lead::STATUSES)],
+            'priority' => ['required', Rule::in(Lead::PRIORITIES)],
+            'assigned_to' => ['nullable', 'integer', Rule::in([...$this->team()->modelKeys(), $lead->assigned_to])],
+        ], ['assigned_to.in' => 'Choose an active admin. Editors cannot open leads.']);
+
+        $lead->fill($data);
+        $changes = $lead->getDirty();
+        $before = $lead->getOriginal();
+
+        if ($changes === []) {
+            return back()->with('success', 'There was nothing to change.');
         }
 
-        return redirect()->back()->with('success', 'Lead status updated successfully.');
+        $lead->save();
+        $lead->load('assignee');
+
+        if (isset($changes['status'])) {
+            $lead->record('Status Updated', "Status changed from {$before['status']} to {$lead->status}.");
+        }
+
+        if (isset($changes['priority'])) {
+            $lead->record('Priority Updated', "Priority changed from {$before['priority']} to {$lead->priority}.");
+        }
+
+        if (array_key_exists('assigned_to', $changes)) {
+            $lead->record('Lead Assigned', $lead->assignee ? "Assigned to {$lead->assignee->name}." : 'No longer assigned to anyone.');
+            $this->tellAssignee($lead, $request->user());
+        }
+
+        return back()->with('success', 'The lead was updated.');
     }
 
-    public function storeNote(Request $request, Lead $lead)
+    public function storeNote(Request $request, Lead $lead): RedirectResponse
     {
-        $validated = $request->validate([
-            'note' => 'required|string',
-        ]);
+        $data = $request->validate(['note' => ['required', 'string', 'max:5000']]);
 
-        $lead->notes()->create(['note' => $validated['note'], 'user_id' => $request->user()->id]);
+        $lead->notes()->create([...$data, 'user_id' => $request->user()->id]);
+        $lead->record('Note Added', 'A new internal note was added.');
 
-        LeadTimeline::create([
-            'lead_id' => $lead->id,
-            'user_id' => $request->user()->id,
-            'action' => 'Note Added',
-            'description' => 'A new internal note was added.',
-        ]);
+        return back()->with('success', 'Note added successfully.');
+    }
 
-        return redirect()->back()->with('success', 'Note added successfully.');
+    /** Moves a lead to the spam list or back. */
+    public function spam(Request $request, Lead $lead): RedirectResponse
+    {
+        $isSpam = $request->validate(['is_spam' => ['required', 'boolean']])['is_spam'];
+
+        $lead->forceFill([
+            'spam_reason' => $isSpam ? "Marked by {$request->user()->name}" : null,
+            // No emails for spam, and none long after the enquiry either.
+            'mail_retry_at' => null,
+        ])->save();
+        $lead->record($isSpam ? 'Marked as Spam' : 'Not Spam', null);
+
+        return back()->with('success', $isSpam
+            ? 'Moved to spam. It is deleted after '.Lead::SPAM_DAYS.' days.'
+            : 'Moved back to your leads. No confirmation email was sent, so please contact the customer.');
+    }
+
+    public function destroy(Lead $lead): RedirectResponse
+    {
+        $lead->delete();
+
+        return redirect()->route('admin.leads.index')->with('success', "The lead from {$lead->name} was deleted, with its notes and files.");
+    }
+
+    /** Only admins can open leads, so only they can be given one. */
+    private function team()
+    {
+        return User::where('role', User::ROLE_ADMIN)->where('is_active', true)->orderBy('name')->get();
+    }
+
+    private function tellAssignee(Lead $lead, User $by): void
+    {
+        if ($lead->assignee && ! $lead->assignee->is($by) && MailSetup::ready()) {
+            defer(fn () => rescue(fn () => Mail::to($lead->assignee)->send(new LeadAssigned($lead, $by->name))));
+        }
     }
 }

@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\PageController;
@@ -45,7 +46,7 @@ Route::middleware('lead.origin')->group(function () {
     Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonials.index');
 });
 
-Route::post('/contact/submit', [LeadController::class, 'store'])->name('contact.submit');
+Route::post('/contact/submit', [EnquiryController::class, 'store'])->middleware('throttle:enquiries')->name('contact.submit');
 
 Route::middleware(['auth', 'auth.session', 'active', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -82,7 +83,9 @@ Route::middleware(['auth', 'auth.session', 'active', 'verified'])->group(functio
             Route::get('leads', [LeadController::class, 'index'])->name('leads.index');
             Route::get('leads/pipeline', [LeadController::class, 'pipeline'])->name('leads.pipeline');
             Route::get('leads/{lead}', [LeadController::class, 'show'])->name('leads.show');
-            Route::patch('leads/{lead}/status', [LeadController::class, 'updateStatus'])->name('leads.update-status');
+            Route::patch('leads/{lead}', [LeadController::class, 'update'])->name('leads.update');
+            Route::delete('leads/{lead}', [LeadController::class, 'destroy'])->name('leads.destroy');
+            Route::patch('leads/{lead}/spam', [LeadController::class, 'spam'])->name('leads.spam');
             Route::post('leads/{lead}/notes', [LeadController::class, 'storeNote'])->name('leads.notes.store');
 
             Route::get('files', [FileController::class, 'index'])->name('files.index');
@@ -91,6 +94,7 @@ Route::middleware(['auth', 'auth.session', 'active', 'verified'])->group(functio
 
             Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
             Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+            Route::post('settings/test-email', [SettingController::class, 'testEmail'])->middleware('throttle:5,1,test-email')->name('settings.test-email');
 
             Route::resource('users', UserController::class)->except('show');
         });

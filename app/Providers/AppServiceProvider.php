@@ -5,8 +5,13 @@ namespace App\Providers;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\Seo;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -48,6 +53,17 @@ class AppServiceProvider extends ServiceProvider
 
         // Leads, files, settings and users. Everything else is open to editors too.
         Gate::define('admin-only', fn (User $user) => $user->isAdmin());
+
+        // Always on our own address, whatever address the request claims to use.
+        ResetPassword::createUrlUsing(fn (User $user, string $token) => Seo::route('password.reset', ['token' => $token, 'email' => $user->getEmailForPasswordReset()]));
+
+        // Enough for honest mistakes and shared connections, too few for a spam program.
+        RateLimiter::for('enquiries', fn (Request $request) => array_map(
+            fn (Limit $limit) => $limit->by($limit->decaySeconds.':'.$request->ip())->response(fn () => back()->withInput()->withErrors([
+                'limit' => 'We received several messages from your connection. Please wait a few minutes, or call us at '.config('company.phone').'.',
+            ])),
+            [Limit::perMinutes(10, 10), Limit::perDay(50)],
+        ));
 
         Password::defaults(fn () => Password::min(10));
 

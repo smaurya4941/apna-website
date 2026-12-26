@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HideFromSearchEngines;
 use App\Http\Middleware\RememberLeadOrigin;
+use App\Http\Middleware\SecurityHeaders;
 use App\Models\Redirect;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -17,8 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: '*');
-        $middleware->append(HideFromSearchEngines::class);
+        // Hostinger's network stands between visitors and the server and passes on their real address.
+        // The host name is not taken from it: a made-up one could end up in links.
+        $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PORT | Request::HEADER_X_FORWARDED_PROTO);
+        $middleware->append([HideFromSearchEngines::class, SecurityHeaders::class]);
         $middleware->alias([
             'lead.origin' => RememberLeadOrigin::class,
             'active' => EnsureUserIsActive::class,

@@ -9,6 +9,7 @@
 <form action="{{ route('contact.submit') }}" method="POST" @if ($full) enctype="multipart/form-data" @endif
       x-data="{ sending: false }" @submit="sending = true" @pageshow.window="sending = false" class="space-y-5">
     @csrf
+    <x-form.guard />
 
     <div class="grid gap-5 sm:grid-cols-2">
         <x-form.input name="name" label="Full name" required autocomplete="name" maxlength="255" />
@@ -46,7 +47,7 @@
         @endif
     </div>
 
-    <x-form.textarea name="message" label="What do you need?" required placeholder="Your goals, what you use today and what you would like to change" />
+    <x-form.textarea name="message" label="What do you need?" required maxlength="5000" placeholder="Your goals, what you use today and what you would like to change" />
 
     @if ($full)
         <x-form.input name="file" label="Attach a file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" help="PDF, Word, PNG or JPG, up to 10 MB" />

@@ -24,7 +24,16 @@ class BlogPost extends Model
     #[Scope]
     protected function published(Builder $query): void
     {
-        $query->where('status', 'Published');
+        // A scheduled post appears at its time, even if the server's scheduled tasks are late.
+        $query->where(fn (Builder $live) => $live
+            ->where('status', 'Published')
+            ->orWhere(fn (Builder $due) => $due->where('status', 'Scheduled')->where('published_at', '<=', now())));
+    }
+
+    /** Whether visitors can see this post: the same rule as the published scope. */
+    public function isLive(): bool
+    {
+        return $this->status === 'Published' || ($this->status === 'Scheduled' && $this->published_at?->isPast());
     }
 
     /** The writer's name, or null for the shared "Admin" login: the company is the author then. */

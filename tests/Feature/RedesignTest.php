@@ -66,7 +66,7 @@ class RedesignTest extends TestCase
     {
         foreach (['/', '/contact', '/project-estimator'] as $page) {
             $this->from($page)->followingRedirects()->post('/contact/submit', [
-                'name' => 'Asha', 'email' => 'asha@example.com', 'message' => 'Need a website', 'project_type' => 'SEO Services',
+                'name' => 'Asha', 'email' => 'asha@example.com', 'message' => "Need a website, sent from {$page}", 'project_type' => 'SEO Services',
             ])->assertOk()->assertSee('Your message has been received');
         }
 

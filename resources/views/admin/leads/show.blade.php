@@ -1,236 +1,133 @@
 @extends('layouts.admin')
 
+@section('title', $lead->name)
+
 @section('content')
-<div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-    <div>
-        <div class="flex items-center gap-2 mb-1">
-            <a href="{{ route('admin.leads.index') }}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">← Back to Leads</a>
-        </div>
-        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Lead Details: {{ $lead->name }}</h1>
-        <p class="text-gray-500 mt-1">Received {{ $lead->created_at->forStaff()->format('M d, Y \a\t h:i A') }}</p>
-    </div>
-    
-    <div class="flex items-center gap-3">
-        <form action="{{ route('admin.leads.update-status', $lead) }}" method="POST" class="flex items-center gap-2">
-            @csrf
-            @method('PATCH')
-            <select name="status" class="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3">
-                <option value="New" {{ $lead->status == 'New' ? 'selected' : '' }}>New</option>
-                <option value="Contacted" {{ $lead->status == 'Contacted' ? 'selected' : '' }}>Contacted</option>
-                <option value="Discussion" {{ $lead->status == 'Discussion' ? 'selected' : '' }}>Discussion</option>
-                <option value="Proposal Sent" {{ $lead->status == 'Proposal Sent' ? 'selected' : '' }}>Proposal Sent</option>
-                <option value="Won" {{ $lead->status == 'Won' ? 'selected' : '' }}>Won</option>
-                <option value="Lost" {{ $lead->status == 'Lost' ? 'selected' : '' }}>Lost</option>
-            </select>
-            <button type="submit" class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-colors">
-                Update Status
-            </button>
-        </form>
-    </div>
-</div>
+    <x-admin.header :title="$lead->name" :text="'Received '.$lead->created_at->forStaff()->format('M d, Y \a\t h:i A')" :back="route('admin.leads.index', $lead->spam_reason ? ['spam' => 1] : [])" :back-label="$lead->spam_reason ? 'Back to spam' : 'Back to leads'">
+        <a href="mailto:{{ $lead->email }}" class="admin-button-light">Email</a>
+        @if ($lead->phone)
+            <a href="tel:{{ preg_replace('/[^\d+]/', '', $lead->phone) }}" class="admin-button-light">Call</a>
+        @endif
+    </x-admin.header>
 
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Main Info Column -->
-    <div class="lg:col-span-2 space-y-6">
-        
-        <!-- Message Box -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex items-center justify-between">
-                <h3 class="text-lg font-semibold text-gray-900">Inquiry Message</h3>
-            </div>
-            <div class="p-6">
-                <div class="prose max-w-none text-gray-700 whitespace-pre-wrap">{{ $lead->message }}</div>
-            </div>
+    @if ($lead->spam_reason)
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <p><strong>In the spam list.</strong> {{ $lead->spam_reason }}. No emails were sent about it.</p>
+            <form action="{{ route('admin.leads.spam', $lead) }}" method="POST">
+                @csrf
+                @method('PATCH')
+                <input type="hidden" name="is_spam" value="0">
+                <button type="submit" class="admin-button">This is a real customer</button>
+            </form>
         </div>
+    @endif
 
-        <!-- Project Requirements -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
-                <h3 class="text-lg font-semibold text-gray-900">Project Requirements</h3>
-            </div>
-            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500 mb-1">Project Type</h4>
-                    <p class="text-gray-900 font-medium">{{ $lead->project_type ?? 'Not specified' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500 mb-1">Estimated Budget</h4>
-                    <p class="text-gray-900 font-medium">{{ $lead->budget ?? 'Not specified' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500 mb-1">Timeline Expectation</h4>
-                    <p class="text-gray-900 font-medium">{{ $lead->timeline ?? 'Not specified' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500 mb-1">Lead Source</h4>
-                    <p class="text-gray-900 font-medium">{{ $lead->source ?? 'Direct Website' }}</p>
-                    @if ($lead->landing_page || $lead->utm_source)
-                        <p class="mt-1 text-sm text-gray-500">{{ collect(['First page: ' . $lead->landing_page, $lead->utm_source ? 'Campaign: ' . collect([$lead->utm_source, $lead->utm_medium, $lead->utm_campaign])->filter()->join(' / ') : null])->filter()->join(' • ') }}</p>
-                    @endif
-                </div>
-            </div>
-        </div>
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+        <div class="space-y-6 lg:col-span-2">
+            <x-admin.card title="Message">
+                <p class="whitespace-pre-wrap break-words text-gray-700">{{ $lead->message }}</p>
+            </x-admin.card>
 
-        <!-- Uploaded Files -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
-                <h3 class="text-lg font-semibold text-gray-900">Attached Files</h3>
-                <a href="{{ route('admin.files.index', ['search' => $lead->name]) }}" class="text-sm text-blue-600 hover:underline">View in File Center</a>
-            </div>
-            <div class="p-6">
-                @if($lead->files->count() > 0)
-                    <div class="space-y-3">
-                        @foreach($lead->files as $file)
-                        <div class="flex items-center p-4 border border-gray-200 rounded-lg bg-gray-50">
-                            <div class="flex-shrink-0 mr-4">
-                                @php
-                                    $ext = strtolower($file->file_type);
-                                    $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'gif']);
-                                @endphp
-                                
-                                @if($isImage)
-                                    <svg class="w-10 h-10 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                @elseif($ext == 'pdf')
-                                    <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                                @else
-                                    <svg class="w-10 h-10 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                @endif
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-medium text-gray-900 truncate">{{ $file->original_name }}</p>
-                                <p class="text-xs text-gray-500 uppercase">{{ $file->file_type }} • {{ $file->category }}</p>
-                            </div>
-                            <div class="ml-4 flex-shrink-0">
-                                <a href="{{ route('admin.files.download', $file) }}" class="font-medium text-blue-600 hover:text-blue-500 text-sm">Download</a>
-                            </div>
+            <x-admin.card title="Details">
+                <dl class="grid gap-5 sm:grid-cols-2">
+                    @foreach ($lead->summary() as $label => $value)
+                        <div class="min-w-0">
+                            <dt class="text-sm text-gray-500">{{ $label }}</dt>
+                            <dd class="break-words font-medium text-gray-900">{{ $value }}</dd>
                         </div>
-                        @endforeach
+                    @endforeach
+                </dl>
+            </x-admin.card>
+
+            <x-admin.card title="Files" text="Stored privately. Only admins can download them.">
+                @forelse ($lead->files as $file)
+                    <div class="flex items-center gap-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-medium text-gray-900">{{ $file->original_name }}</p>
+                            <p class="text-xs text-gray-500">{{ $file->category }}{{ $file->file_size ? ' · '.Number::fileSize($file->file_size) : '' }}</p>
+                        </div>
+                        <a href="{{ route('admin.files.download', $file) }}" class="text-sm font-semibold text-blue-600 hover:text-blue-800" aria-label="Download {{ $file->original_name }}">Download</a>
                     </div>
-                @else
-                    <p class="text-gray-500 text-center py-4">No files were attached to this inquiry.</p>
-                @endif
-            </div>
+                @empty
+                    <p class="text-sm text-gray-500">No files were attached.</p>
+                @endforelse
+            </x-admin.card>
+
+            <x-admin.card title="Notes" text="Only for the team. The customer never sees them.">
+                <form action="{{ route('admin.leads.notes.store', $lead) }}" method="POST">
+                    @csrf
+                    <x-admin.textarea name="note" label="New note" rows="3" required maxlength="5000" />
+                    <button type="submit" class="admin-button mt-3">Add note</button>
+                </form>
+                @foreach ($lead->notes as $note)
+                    <div class="rounded-lg border border-amber-100 bg-amber-50 p-4">
+                        <p class="whitespace-pre-wrap break-words text-sm text-gray-800">{{ $note->note }}</p>
+                        <p class="mt-2 text-xs text-gray-600">{{ $note->user?->name ? $note->user->name.' · ' : '' }}{{ $note->created_at->forStaff()->format('d M Y, h:i A') }}</p>
+                    </div>
+                @endforeach
+            </x-admin.card>
         </div>
 
-        <!-- Internal Notes -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
-                <h3 class="text-lg font-semibold text-gray-900">Internal Notes</h3>
-            </div>
-            <div class="p-6">
-                <!-- Add Note Form -->
-                <form action="{{ route('admin.leads.notes.store', $lead) }}" method="POST" class="mb-6">
+        <div class="space-y-6">
+            <x-admin.card title="Manage lead">
+                <form action="{{ route('admin.leads.update', $lead) }}" method="POST">
                     @csrf
-                    <div>
-                        <label for="note" class="sr-only">Add a note</label>
-                        <textarea id="note" name="note" rows="3" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border py-2 px-3" placeholder="Add a private note about this lead..."></textarea>
-                    </div>
-                    <div class="mt-3 flex justify-end">
-                        <button type="submit" class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-colors">
-                            Add Note
-                        </button>
+                    @method('PATCH')
+                    <div class="space-y-5">
+                    <x-admin.select name="status" label="Status" :value="$lead->status" :options="array_combine(\App\Models\Lead::STATUSES, \App\Models\Lead::STATUSES)" required />
+                    <x-admin.select name="priority" label="Priority" :value="$lead->priority" :options="array_combine(\App\Models\Lead::PRIORITIES, \App\Models\Lead::PRIORITIES)" required />
+                    <x-admin.select name="assigned_to" label="Assigned to" :value="$lead->assigned_to" :options="$team" placeholder="Nobody yet" hint="Only admins can open leads. The person gets an email." />
+                    <button type="submit" class="admin-button w-full">Save</button>
                     </div>
                 </form>
+            </x-admin.card>
 
-                <!-- Notes List -->
-                <div class="space-y-4">
-                    @forelse($lead->notes as $note)
-                        <div class="bg-yellow-50 border border-yellow-100 p-4 rounded-lg">
-                            <p class="text-sm text-gray-800">{{ $note->note }}</p>
-                            <p class="text-xs text-gray-500 mt-2 text-right">{{ $note->user?->name ? $note->user->name . ' • ' : '' }}{{ $note->created_at->forStaff()->format('M d, Y h:i A') }}</p>
+            @unless ($lead->spam_reason)
+                <x-admin.card title="Emails">
+                    <dl class="space-y-3 text-sm">
+                        <div>
+                            <dt class="text-gray-500">Alert to the team</dt>
+                            <dd class="font-medium text-gray-900">{{ $lead->mailStatus('team_alerted_at') }}</dd>
                         </div>
-                    @empty
-                        <p class="text-gray-500 text-center py-4 text-sm">No internal notes added yet.</p>
-                    @endforelse
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Sidebar Column -->
-    <div class="space-y-6">
-        
-        <!-- Client Details -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
-                <h3 class="text-lg font-semibold text-gray-900">Client Information</h3>
-            </div>
-            <div class="p-6">
-                <div class="flex items-center mb-6">
-                    <div class="h-14 w-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xl">
-                        {{ substr($lead->name, 0, 1) }}
-                    </div>
-                    <div class="ml-4">
-                        <h4 class="text-lg font-bold text-gray-900">{{ $lead->name }}</h4>
-                        <p class="text-sm text-gray-500">{{ $lead->company ?? 'Individual Client' }}</p>
-                    </div>
-                </div>
-                
-                <div class="space-y-4">
-                    <div>
-                        <div class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Email Address</div>
-                        <div class="flex items-center">
-                            <svg class="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                            <a href="mailto:{{ $lead->email }}" class="text-blue-600 hover:underline font-medium">{{ $lead->email }}</a>
+                        <div>
+                            <dt class="text-gray-500">Confirmation to the customer</dt>
+                            <dd class="font-medium text-gray-900">{{ $lead->mailStatus('customer_replied_at') }}</dd>
                         </div>
-                    </div>
-                    
-                    @if($lead->phone)
-                    <div>
-                        <div class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Phone Number</div>
-                        <div class="flex items-center">
-                            <svg class="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            <a href="tel:{{ $lead->phone }}" class="text-gray-900 hover:text-blue-600 font-medium">{{ $lead->phone }}</a>
-                        </div>
-                    </div>
-                    @endif
-                </div>
+                    </dl>
+                </x-admin.card>
+            @endunless
 
-                <div class="mt-6 pt-6 border-t border-gray-100">
-                    <a href="mailto:{{ $lead->email }}" class="w-full flex justify-center items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors">
-                        Reply via Email
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Lead Timeline -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
-                <h3 class="text-lg font-semibold text-gray-900">Lead Timeline</h3>
-            </div>
-            <div class="p-6">
-                <ul class="space-y-6">
-                    @forelse($lead->timelines as $timeline)
-                        <li class="relative flex gap-x-4">
-                            @if(!$loop->last)
-                            <div class="absolute left-0 top-0 flex w-6 justify-center -bottom-6">
-                                <div class="w-px bg-gray-200"></div>
-                            </div>
+            <x-admin.card title="History">
+                <ol class="space-y-4">
+                    @forelse ($lead->timelines as $entry)
+                        <li class="border-l-2 border-blue-200 pl-4 text-sm">
+                            <p class="font-medium text-gray-900">{{ $entry->action }}</p>
+                            @if ($entry->description)
+                                <p class="break-words text-gray-600">{{ $entry->description }}</p>
                             @endif
-                            <div class="relative flex h-6 w-6 flex-none items-center justify-center bg-white">
-                                <div class="h-1.5 w-1.5 rounded-full bg-blue-600 ring-1 ring-blue-600"></div>
-                            </div>
-                            <div class="flex-auto py-0.5 text-sm leading-5">
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="font-medium text-gray-900">{{ $timeline->action }}</span>
-                                    <time datetime="{{ $timeline->created_at }}" class="flex-none text-xs text-gray-500">
-                                        {{ $timeline->created_at->forStaff()->format('M d, H:i') }}
-                                    </time>
-                                </div>
-                                @if($timeline->description)
-                                    <p class="text-gray-600 text-xs">{{ $timeline->description }}</p>
-                                @endif
-                            </div>
+                            <p class="mt-0.5 text-xs text-gray-500">{{ $entry->user?->name ? $entry->user->name.' · ' : '' }}{{ $entry->created_at->forStaff()->format('d M Y, h:i A') }}</p>
                         </li>
                     @empty
-                        <li class="text-sm text-gray-500 text-center">No timeline events recorded.</li>
+                        <li class="text-sm text-gray-500">Nothing recorded yet.</li>
                     @endforelse
-                </ul>
+                </ol>
+            </x-admin.card>
+
+            <div class="flex flex-wrap gap-3">
+                @unless ($lead->spam_reason)
+                    <form action="{{ route('admin.leads.spam', $lead) }}" method="POST" class="flex-1">
+                        @csrf
+                        @method('PATCH')
+                        <input type="hidden" name="is_spam" value="1">
+                        <button type="submit" class="admin-button-light w-full">Move to spam</button>
+                    </form>
+                @endunless
+                <form action="{{ route('admin.leads.destroy', $lead) }}" method="POST" class="flex-1" data-confirm="Delete the lead from {{ $lead->name }}? The notes and files are deleted too. This cannot be undone.">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="admin-button-light w-full text-red-700">Delete</button>
+                </form>
             </div>
         </div>
-
     </div>
-</div>
 @endsection

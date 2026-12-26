@@ -16,7 +16,7 @@
     "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-Vygj_5HD.css",
+    "file": "assets/app-Bxo6Ya6B.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -25,7 +25,7 @@
     ]
   },
   "resources/js/admin-panel.js": {
-    "file": "assets/admin-panel-DTFiZM0W.js",
+    "file": "assets/admin-panel-B8fX5nAg.js",
     "name": "admin-panel",
     "src": "resources/js/admin-panel.js",
     "isEntry": true,

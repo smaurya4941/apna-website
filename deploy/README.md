@@ -26,6 +26,21 @@ The script does not back up the database. Before an update with database changes
 bash ~/apna-website-app/deploy/hostinger.sh
 ```
 
+## Email and automatic tasks (once)
+
+1. hPanel > Emails: create a mailbox on our domain, for example `hello@…`. Emails sent under other addresses, such as Gmail, are refused or land in spam.
+2. Run this and enter the mailbox and its password. Both stay in `.env` on the server:
+
+   ```bash
+   bash ~/apna-website-app/deploy/hostinger.sh mail
+   ```
+
+3. hPanel > Advanced > Cron Jobs: add the line the script prints at the end of an update, for every minute.
+4. Admin panel > Company settings: enter who gets the alerts, save, and press **Send a test email**. "Email" and "Automatic tasks" must both be green.
+5. Send a test enquiry from the contact page. The alert should arrive within a minute.
+
+Until email works, enquiries are still saved and shown under Leads.
+
 ## Good to know
 
 - `SITE_NOINDEX=true` in `.env` keeps this test copy out of Google. For the real website, set it to `false`.

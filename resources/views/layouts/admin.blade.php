@@ -62,7 +62,7 @@
                                 <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                             </svg>
                         </span>
-                        <input class="w-full sm:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900" type="search" name="search" value="{{ request()->routeIs('admin.leads.index') ? request('search') : '' }}" placeholder="Search leads..." aria-label="Search leads">
+                        <input class="w-full sm:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900" type="search" name="search" value="{{ request()->routeIs('admin.leads.index') && is_string(request('search')) ? request('search') : '' }}" placeholder="Search leads..." aria-label="Search leads">
                     </form>
                     @endcan
                 </div>
@@ -70,7 +70,7 @@
                 <div class="flex items-center space-x-4">
                     <!-- Notifications -->
                     @can('admin-only')
-                    @php $newLeadsCount = \App\Models\Lead::where('status', 'New')->count(); @endphp
+                    @php $newLeadsCount = \App\Models\Lead::query()->genuine()->where('status', 'New')->count(); @endphp
                     <a href="{{ route('admin.leads.index', ['status' => 'New']) }}" aria-label="New leads: {{ $newLeadsCount }}" class="relative rounded text-gray-500 hover:text-gray-700">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
                         @if($newLeadsCount > 0)

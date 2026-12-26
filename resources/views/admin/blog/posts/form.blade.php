@@ -4,7 +4,7 @@
 
 @section('content')
     <x-admin.header :title="$post->exists ? 'Edit post' : 'Add post'" :back="route('admin.blog.posts.index')" back-label="Back to blog posts">
-        @if ($post->exists && $post->status === 'Published')
+        @if ($post->exists && $post->isLive())
             <a href="{{ route('blog.show', $post->slug) }}" target="_blank" rel="noopener" class="admin-button-light">View on the website</a>
         @endif
     </x-admin.header>
@@ -22,7 +22,7 @@
         <x-slot:aside>
             <x-admin.card title="Publishing">
                 <x-admin.select name="status" label="Status" :value="$post->status" :options="['Draft' => 'Draft', 'Published' => 'Published', 'Scheduled' => 'Scheduled']" required />
-                <x-admin.input type="datetime-local" name="published_at" label="Publish date" :value="$post->published_at?->forStaff()->format('Y-m-d\TH:i')" hint="Indian time. Leave empty to use the moment of publishing." />
+                <x-admin.input type="datetime-local" name="published_at" label="Publish date" :value="$post->published_at?->forStaff()->format('Y-m-d\TH:i')" hint="Indian time. A scheduled post appears at this time by itself. Leave empty to publish now." />
                 <x-admin.select name="blog_category_id" label="Category" :value="$post->blog_category_id" :options="$categories" placeholder="Choose a category" required />
             </x-admin.card>
             <x-admin.card title="Main picture">

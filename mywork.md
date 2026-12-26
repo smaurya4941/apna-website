@@ -2,10 +2,35 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** The code for Phases 1 to 5 of 9 is finished and live on the test website. Phase 6 (SEO) is finished on a local copy and still has to go to the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phase 6 on the test website, then Phase 7 (leads and security).
+**Status:** The code for Phases 1 to 5 of 9 is finished and live on the test website. Phases 6 (SEO) and 7 (leads and security) are finished on a local copy and still have to go to the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** put Phases 6 and 7 on the test website and connect a mailbox, then Phase 8 (launch).
 
 ## 26 December 2026
+
+### Phase 7: Leads and security (finished, not on the test website yet)
+
+**Enquiries**
+- We get an email for every enquiry, and "Reply" goes straight to the customer. The customer gets a confirmation
+- If the mail server is down, the enquiry is still saved and the emails are tried again for about a day
+- Advertising and automatic messages go to a separate Spam list and send no emails. We can move a real customer back. Spam is deleted after 30 days
+- One connection can send 10 enquiries in 10 minutes. The same form sent twice is saved once
+
+**In the admin panel**
+- New lead pages: status, priority and assigned person in one form, with a history of who changed what. The assigned person gets an email. Only admins can be chosen, because editors cannot open leads
+- Lead list filters: my leads, not assigned, or one person. A lead can be deleted with its files
+- Company settings: who gets the alerts, whether email and the automatic tasks work, and a test email button
+- Scheduled blog posts appear at their time
+
+**Security**
+- Files from customers are private. The update moves existing ones out of the public folder
+- Browsers only run scripts from our own files. **For the team:** `onclick`, `onsubmit` and inline `<script>` no longer work. Use Alpine, or `data-confirm="Question?"` for a delete button
+- Password guessing is limited per account and per connection. "Forgot password" no longer shows who has an account
+
+**Fixed on the way:** the lead page offered a status that does not exist, filters were lost on page 2, and the file search ignored the chosen category.
+
+**Setup for the team:** after pulling, run `php artisan migrate`. On the server, follow "Email and automatic tasks" in [deploy/README.md](deploy/README.md) once.
+
+**Tested:** all 161 automated tests pass. On a local copy in Chrome, an enquiry with a file reached a test mail receiver, and the lead was assigned and deleted. The database changes were also checked on MySQL. Still to do: a real email from the test website.
 
 ### Phase 6: SEO (finished, not on the test website yet)
 

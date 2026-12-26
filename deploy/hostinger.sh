@@ -5,6 +5,7 @@
 #   First time:  cd ~ && git clone https://github.com/smaurya4941/apna-website.git apna-website-app
 #                bash ~/apna-website-app/deploy/hostinger.sh
 #   Update:      bash ~/apna-website-app/deploy/hostinger.sh
+#   Email setup: bash ~/apna-website-app/deploy/hostinger.sh mail
 #
 # The app stays outside public_html; only its "public" folder is linked there,
 # so files such as .env can never be opened in a browser.
@@ -58,6 +59,30 @@ for candidate in "${PHP_BIN:-}" "$(command -v php || true)" /opt/alt/php84/usr/b
     fi
 done
 [ -n "$PHP" ] || fail "PHP 8.2 or newer was not found. Set it in hPanel: Advanced > PHP Configuration."
+
+# --- Email (hostinger.sh mail) ------------------------------------------------
+if [ "${1:-}" = "mail" ]; then
+    cd "$APP_DIR"
+    [ -f "$INSTALLED" ] || fail "Install the website first: run this script without \"mail\"."
+
+    echo "Create the mailbox first in hPanel: Emails. The website sends its emails from there."
+    ask MAILBOX "Email address of the mailbox"
+    ask_secret MAILBOX_PASS "Password of the mailbox"
+    ask MAIL_SERVER "Mail server" "smtp.hostinger.com"
+
+    set_env MAIL_MAILER smtp
+    set_env MAIL_SCHEME smtps
+    set_env MAIL_HOST "$MAIL_SERVER"
+    set_env MAIL_PORT 465
+    set_env MAIL_USERNAME "$MAILBOX"
+    set_env MAIL_PASSWORD "$MAILBOX_PASS"
+    set_env MAIL_FROM_ADDRESS "$MAILBOX"
+    unset MAILBOX_PASS
+    "$PHP" artisan config:cache
+
+    say "Saved. Now open Company settings in the admin panel and press \"Send a test email\"."
+    exit 0
+fi
 
 COMPOSER_BIN="$(command -v composer2 || command -v composer || true)"
 [ -n "$COMPOSER_BIN" ] || fail "Composer was not found."
@@ -168,5 +193,15 @@ say "Preparing the website for speed"
 artisan config:cache
 artisan route:cache
 artisan view:cache
+
+cat <<CRON
+
+If you have not done it yet, add this cron job in hPanel (Advanced > Cron Jobs, custom, every minute):
+
+* * * * * cd $APP_DIR && $PHP artisan schedule:run >/dev/null 2>&1
+
+It sends failed emails again and publishes scheduled posts.
+Company settings in the admin panel shows whether it is running.
+CRON
 
 say "Done: $(grep '^APP_URL=' .env | cut -d= -f2- | tr -d '"')"

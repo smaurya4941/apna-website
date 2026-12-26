@@ -17,6 +17,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -208,6 +209,7 @@ class DatabaseContentTest extends TestCase
 
         $this->post('/contact/submit', [
             'name' => 'Asha', 'email' => 'asha@example.com', 'message' => 'Need SEO', 'project_type' => 'SEO Services',
+            'form_token' => Crypt::encryptString('form:'.now()->subMinute()->timestamp),
         ])->assertSessionHasNoErrors();
 
         $lead = Lead::sole();

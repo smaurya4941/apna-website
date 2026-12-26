@@ -32,27 +32,27 @@ class DashboardController extends Controller
             ]);
         }
 
-        $totalLeads = Lead::count();
-        $newLeads = Lead::where('status', 'New')->count();
-        $activeDiscussions = Lead::whereIn('status', ['Contacted', 'Discovery Scheduled', 'Proposal Sent', 'Negotiation'])->count();
-        $wonProjects = Lead::where('status', 'Won')->count();
-        $lostOpportunities = Lead::where('status', 'Lost')->count();
-        $monthlyLeads = Lead::whereMonth('created_at', Carbon::now()->month)
+        $totalLeads = Lead::query()->genuine()->count();
+        $newLeads = Lead::query()->genuine()->where('status', 'New')->count();
+        $activeDiscussions = Lead::query()->genuine()->whereIn('status', ['Contacted', 'Discovery Scheduled', 'Proposal Sent', 'Negotiation'])->count();
+        $wonProjects = Lead::query()->genuine()->where('status', 'Won')->count();
+        $lostOpportunities = Lead::query()->genuine()->where('status', 'Lost')->count();
+        $monthlyLeads = Lead::query()->genuine()->whereMonth('created_at', Carbon::now()->month)
             ->whereYear('created_at', Carbon::now()->year)
             ->count();
 
-        $recentLeads = Lead::latest()->take(5)->get();
-        $recentActivities = LeadTimeline::with('lead')->latest()->take(5)->get();
+        $recentLeads = Lead::query()->genuine()->latest()->take(5)->get();
+        $recentActivities = LeadTimeline::with('lead')->whereHas('lead', fn ($lead) => $lead->genuine())->latest()->take(5)->get();
 
-        $leadSources = Lead::select('source', DB::raw('count(*) as total'))
+        $leadSources = Lead::query()->genuine()->select('source', DB::raw('count(*) as total'))
             ->groupBy('source')
             ->get();
 
         // Business Intelligence Analytics
-        $mostRequestedService = Lead::select('project_type')->selectRaw('COUNT(*) as count')->whereNotNull('project_type')->groupBy('project_type')->orderByDesc('count')->first();
-        $mostCommonBudget = Lead::select('budget')->selectRaw('COUNT(*) as count')->whereNotNull('budget')->groupBy('budget')->orderByDesc('count')->first();
-        $mostCommonIndustry = Lead::select('industry')->selectRaw('COUNT(*) as count')->whereNotNull('industry')->groupBy('industry')->orderByDesc('count')->first();
-        $highestConvertingSource = Lead::select('source')->selectRaw('COUNT(*) as count')->where('status', 'Won')->groupBy('source')->orderByDesc('count')->first();
+        $mostRequestedService = Lead::query()->genuine()->select('project_type')->selectRaw('COUNT(*) as count')->whereNotNull('project_type')->groupBy('project_type')->orderByDesc('count')->first();
+        $mostCommonBudget = Lead::query()->genuine()->select('budget')->selectRaw('COUNT(*) as count')->whereNotNull('budget')->groupBy('budget')->orderByDesc('count')->first();
+        $mostCommonIndustry = Lead::query()->genuine()->select('industry')->selectRaw('COUNT(*) as count')->whereNotNull('industry')->groupBy('industry')->orderByDesc('count')->first();
+        $highestConvertingSource = Lead::query()->genuine()->select('source')->selectRaw('COUNT(*) as count')->where('status', 'Won')->groupBy('source')->orderByDesc('count')->first();
 
         return view('admin.dashboard', compact(
             'totalLeads',
