@@ -77,7 +77,7 @@ say "Using PHP $("$PHP" -r 'echo PHP_VERSION;')"
 
 # --- Settings (first time only) -----------------------------------------------
 if [ ! -f "$INSTALLED" ]; then
-    ask DOMAIN "Website address, without https://" "apna-website.kareonsherbal.com"
+    ask DOMAIN "Website address, without https://" "apna.kareonsherbal.com"
 
     # A subdomain is either its own website or a folder inside the main website.
     WEB_DIR="$HOME/domains/$DOMAIN/public_html"

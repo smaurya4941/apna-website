@@ -3,13 +3,13 @@
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
 **Status:** Phases 1 and 2 of 9 are finished and pushed to `smaurya4941/apna-website`. The live site has not changed.
-**Now working on:** the test website on Hostinger. **Next:** Phase 3, the Team page and admin screens.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** Phase 3, the Team page and admin screens.
 
 ## 26 December 2026
 
-### Test website on Hostinger (in progress)
+### Test website on Hostinger (done)
 
-- Preparing `apna-website.kareonsherbal.com` as a test copy, hidden from Google
+- The test copy is live at https://apna.kareonsherbal.com, hidden from Google. All public pages load, and the admin login works
 - Added one script that installs and updates the site; steps are in [deploy/README.md](deploy/README.md)
 - Removed Docker and Render files: this is now a plain PHP Laravel project. **Do not push this version to the old `vexoriq` repo**, because the current live site on Render needs those files
 - Fixed uploaded photos (blog, testimonials) not showing on a server
