@@ -27,8 +27,7 @@ class AppServiceProvider extends ServiceProvider
         if (
             app()->environment('production') ||
             request()->header('x-forwarded-proto') === 'https' ||
-            request()->server('HTTP_X_FORWARDED_PROTO') === 'https' ||
-            str_contains(request()->getHost(), 'render.com')
+            request()->server('HTTP_X_FORWARDED_PROTO') === 'https'
         ) {
             URL::forceScheme('https');
         }

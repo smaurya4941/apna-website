@@ -98,9 +98,9 @@ if [ ! -f "$INSTALLED" ]; then
     ask_secret ADMIN_PASS "Admin password, at least 12 characters"
     [ "${#ADMIN_PASS}" -ge 12 ] || fail "The admin password must have at least 12 characters."
 
-    export DB_PASS
+    export DB_PASS DB_PORT="${DB_PORT:-3306}"
     if ! "$PHP" -r '
-        try { new PDO("mysql:host=localhost;dbname=".$argv[2], $argv[1], getenv("DB_PASS")); }
+        try { new PDO("mysql:host=localhost;port=".getenv("DB_PORT").";dbname=".$argv[2], $argv[1], getenv("DB_PASS")); }
         catch (Throwable $e) { fwrite(STDERR, $e->getMessage()."\n"); exit(1); }
     ' "$DB_USER" "$DB_NAME"; then
         fail "Could not open the database. Check its name, user and password, then run this again."
@@ -124,13 +124,13 @@ if [ ! -f "$INSTALLED" ]; then
     set_env LOG_LEVEL warning
     set_env DB_CONNECTION mysql
     set_env DB_HOST localhost
-    set_env DB_PORT 3306
+    set_env DB_PORT "$DB_PORT"
     set_env DB_DATABASE "$DB_NAME"
     set_env DB_USERNAME "$DB_USER"
     set_env DB_PASSWORD "$DB_PASS"
     set_env SESSION_SECURE_COOKIE true
     set_env ADMIN_EMAIL "$ADMIN_MAIL"
-    unset DB_PASS
+    unset DB_PASS DB_PORT
     artisan config:clear
     grep -Eq '^APP_KEY="?base64:' .env || artisan key:generate --force
 fi
