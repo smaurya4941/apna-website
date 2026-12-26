@@ -1,59 +1,44 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Apna Developer: Company Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Our public website, plus an admin panel for leads and website content. "Apna Developer" is a temporary name; it can be changed in the admin panel under **Company settings**.
 
-## About Laravel
+**Built with:** PHP 8.2+, Laravel 12, MySQL, Blade, Alpine.js, Tailwind CSS 3 and Vite.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Documents
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| File | What it is for |
+|---|---|
+| [ROADMAP.md](ROADMAP.md) | The plan in 9 phases, with what is done and what is open |
+| [mywork.md](mywork.md) | Work log: what changed, and what we need from the team |
+| [SEO.md](SEO.md) | Search terms per page and the steps at launch |
+| [deploy/README.md](deploy/README.md) | Installing and updating the website on Hostinger, email and cron job |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Run it on your computer
 
-## Learning Laravel
+You need PHP 8.2 or newer, Composer and MySQL.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. `composer install`
+2. Copy `.env.example` to `.env`, then run `php artisan key:generate`
+3. In `.env`, set `APP_ENV=local`, `APP_DEBUG=true`, your database (`DB_CONNECTION=mysql` and the other `DB_` lines), `ADMIN_EMAIL` and `ADMIN_PASSWORD`
+4. `php artisan migrate --seed`
+5. `php artisan storage:link`
+6. `php artisan serve`, then open http://localhost:8000. The admin panel is at `/login`
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+On your computer, emails are written to `storage/logs` instead of being sent.
 
-## Laravel Sponsors
+After pulling new code, run `composer install` and `php artisan migrate`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Before you push
 
-### Premium Partners
+- `php artisan test` must pass. It uses its own temporary database. Never set `DB_` variables in the same terminal, because the tests would then empty that database
+- `vendor/bin/pint` fixes the code style
+- After a design or JavaScript change, run `npm install` and `npm run build`, and commit `public/build`. The server has no Node.js
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Rules for the code
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Never commit `.env`, passwords or customer data. This repository is public
+- Do not type the company name, phone or email in a page. Use `config('company.name')` and the other company settings
+- Build pages from the shared components in `resources/views/components`
+- `onclick`, `onsubmit` and inline `<script>` do not run, for security. Use Alpine.js, or `data-confirm="Question?"` on a form that deletes something
+- Read leads with `Lead::query()->genuine()`, so that spam stays out
+- Files from customers belong on the private disk (`LeadFile::DISK`), never in `public`

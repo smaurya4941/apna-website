@@ -9,7 +9,7 @@ Last updated: 26 December 2026
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress: Phases 1 and 2 finished on 26 December 2026. The code for Phases 3 and 4 is finished and live on the test website; they still need the team's profiles, logins and project details. The Phase 5 redesign is live on the test website. Phase 6 is live there too. Phase 7 finished on 26 December 2026: a test enquiry on the test website reached our inbox within a minute.
+- Progress on 26 December 2026: the code for Phases 1 to 7 is finished and live on the test website. Phases 1, 2 and 7 are complete. Phases 3 to 6 still have open **(team)** items, and Phase 6 also needs Google's Rich Results Test. Next is Phase 8.
 
 ## Decisions made
 
@@ -164,7 +164,7 @@ Site-wide tasks:
 - [x] Speed targets on mobile: main content within 2.5 s, layout shift under 0.1, interaction response under 200 ms
 - [x] Keyword plan: one main search term per service page
 - [x] Review the ten existing blog posts and rewrite the thin ones
-- [ ] Put it on the test website
+- [x] Put it on the test website
 - [ ] Check the structured data with Google's Rich Results Test, once a copy is open to Google
 - [ ] **(team)** Read the ten rewritten blog posts, above all the prices, and check the search terms in [SEO.md](SEO.md)
 
@@ -181,6 +181,7 @@ Site-wide tasks:
 - [x] Add security headers and review login protection
 - [x] Tests for the contact form, estimator, admin access and roles
 - [x] **(team)** On the server: connect Gmail and add the cron job (steps in `deploy/README.md`)
+- [ ] On the test website: send an enquiry with a file, and check that visitors are counted by their own internet address
 
 **Done when:** a test enquiry reaches our inbox within a minute, and every admin page is blocked for visitors.
 

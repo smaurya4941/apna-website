@@ -7,6 +7,11 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 ## 26 December 2026
 
+### Documents (done)
+
+- [README.md](README.md) now describes our project: setup, tests and rules for the code. It was Laravel's standard text before
+- The roadmap, this log and the Hostinger guide match what is live
+
 ### Phase 7: Leads and security (done, live on the test website)
 
 **Enquiries**
@@ -185,11 +190,9 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 - **Projects:** real screenshots, the problem, what we built and the results, for all six projects. Smart Attendance, Blood Donation Matcher and Dynamic Pricing have no problem or solution text yet
 - **Project results:** confirm the numbers shown on the website, or remove them
 - **Services:** read the new service pages and correct anything that does not match how we work. Send starting prices if we want them in the estimator
-- **Together:** the final company name and which email should receive leads
+- **Blog:** read the ten rewritten posts, above all the prices
+- **Together:** the final company name, and who should get the alerts about new enquiries. They go to Sachin's Gmail for now and can be changed under Company settings
 
-## After you pull the Phase 1 changes
+## Setup and rules for the code
 
-1. Set `APP_NAME="Apna Developer"` in your `.env`
-2. Run `composer install`, then `php artisan config:clear` and `php artisan view:clear`
-3. If you change any design, run `npm install` and `npm run build`
-4. In new pages, use `config('company.name')` and the other company settings. Do not type the name, phone or email directly.
+They are in [README.md](README.md).
