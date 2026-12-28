@@ -15,16 +15,23 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree Variable', 'Figtree Fallback', ...defaultTheme.fontFamily.sans],
+                // Set per layout in app.css: the website and the admin panel use different fonts.
+                sans: ['var(--font-body)', ...defaultTheme.fontFamily.sans],
+                heading: ['var(--font-heading)', ...defaultTheme.fontFamily.sans],
             },
-            // One accent colour. Everything else is white or slate.
+            // The values are in resources/css/app.css (:root). Change them there.
             colors: {
+                // Text-safe green: links, small text and icons on light backgrounds.
                 primary: {
-                    DEFAULT: '#2563eb',
-                    dark: '#1d4ed8',
-                    soft: '#eff6ff',
+                    DEFAULT: 'rgb(var(--color-emerald-deep) / <alpha-value>)',
+                    dark: 'rgb(var(--color-navy) / <alpha-value>)',
+                    soft: 'rgb(var(--color-emerald-tint) / <alpha-value>)',
                 },
-                dark: '#0f172a',
+                // Bright green: button fills, decoration, and text on navy only.
+                accent: 'rgb(var(--color-emerald) / <alpha-value>)',
+                dark: 'rgb(var(--color-navy) / <alpha-value>)',
+                soft: 'rgb(var(--color-grey) / <alpha-value>)',
+                ink: 'rgb(var(--color-charcoal) / <alpha-value>)',
             },
         },
     },

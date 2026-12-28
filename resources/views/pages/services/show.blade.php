@@ -34,7 +34,7 @@
                     <li class="border-t border-slate-300 pt-5">
                         <h3 class="heading-3">{{ $feature['title'] }}</h3>
                         @if ($feature['text'] ?? null)
-                            <p class="mt-2 leading-relaxed text-slate-600">{{ $feature['text'] }}</p>
+                            <p class="mt-2 leading-relaxed text-ink">{{ $feature['text'] }}</p>
                         @endif
                     </li>
                 @endforeach

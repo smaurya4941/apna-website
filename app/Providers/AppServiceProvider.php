@@ -70,7 +70,7 @@ class AppServiceProvider extends ServiceProvider
         // Times are stored in UTC and shown to the team in local time.
         Carbon::macro('forStaff', fn () => $this->copy()->setTimezone(config('app.display_timezone')));
 
-        View::composer(['partials.footer', 'partials.enquiry-form', 'sections.services'], function ($view) {
+        View::composer(['partials.navbar', 'partials.footer', 'partials.enquiry-form'], function ($view) {
             $view->with('serviceGroups', Service::grouped());
         });
     }

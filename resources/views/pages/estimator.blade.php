@@ -18,7 +18,7 @@
 
             <div x-data="estimator(@js($projectTypes), @js($selected))" x-cloak class="card p-5 sm:p-8">
                 <form x-show="! done" @submit.prevent="next()">
-                    <p class="text-sm font-medium text-slate-600" x-text="`Step ${step + 1} of ${steps.length}`"></p>
+                    <p class="text-sm font-medium text-ink" x-text="`Step ${step + 1} of ${steps.length}`"></p>
                     <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
                         <div class="h-full bg-primary transition-all" :style="`width: ${((step + 1) / steps.length) * 100}%`"></div>
                     </div>
@@ -31,7 +31,7 @@
                                 <input type="radio" :name="current.key" :value="option.value" x-model="answers[current.key]" class="h-5 w-5 border-slate-400 text-primary focus:ring-primary">
                                 <span>
                                     <span class="block font-semibold text-dark" x-text="option.label"></span>
-                                    <span class="block text-sm text-slate-600" x-show="option.text" x-text="option.text"></span>
+                                    <span class="block text-sm text-ink" x-show="option.text" x-text="option.text"></span>
                                 </span>
                             </label>
                         </template>
@@ -47,15 +47,15 @@
                     <h2 x-ref="result" tabindex="-1" class="heading-2 outline-none">Your estimate</h2>
                     <dl class="mt-6 grid gap-6 rounded-lg bg-primary-soft p-6 sm:grid-cols-[2fr_1fr]">
                         <div>
-                            <dt class="text-slate-600">Estimated cost</dt>
+                            <dt class="text-ink">Estimated cost</dt>
                             <dd class="mt-1 text-2xl font-bold text-dark sm:text-3xl" x-text="range"></dd>
                         </div>
                         <div>
-                            <dt class="text-slate-600">Estimated time</dt>
+                            <dt class="text-ink">Estimated time</dt>
                             <dd class="mt-1 text-2xl font-bold text-dark sm:text-3xl" x-text="weeks"></dd>
                         </div>
                     </dl>
-                    <p class="mt-4 text-sm text-slate-600">This is based on common project requirements. The final price may change after we discuss the details.</p>
+                    <p class="mt-4 text-sm text-ink">This is based on common project requirements. The final price may change after we discuss the details.</p>
 
                     <h3 class="heading-3 mt-10 text-xl">Send us this estimate</h3>
                     <form action="{{ route('contact.submit') }}" method="POST" class="mt-5 space-y-5">

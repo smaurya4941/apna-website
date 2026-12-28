@@ -140,6 +140,8 @@ Move content out of the code and into well-structured tables. All changes are ma
 - [x] Put it on the test website
 - [ ] **(team)** Send real project screenshots and blog pictures. The project covers are still stock photos
 
+**Update, 28 December 2026:** the homepage was redesigned again, with new brand colours (navy and emerald), fonts, header and footer on all public pages. This replaces the direction and homepage order above; see [DESIGN.md](DESIGN.md).
+
 **Done when:** all pages share one design and work well on a phone.
 
 ## Phase 6: SEO

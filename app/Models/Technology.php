@@ -8,6 +8,16 @@ use Illuminate\Support\Str;
 
 class Technology extends Model
 {
+    /** What we work with, by area. Shown on the Services page. */
+    public const AREAS = [
+        'Laravel' => ['Laravel', 'Livewire', 'Inertia', 'Forge', 'Vapor'],
+        'Front end' => ['Vue.js', 'React', 'Tailwind CSS', 'Alpine.js'],
+        'MERN stack' => ['MongoDB', 'Express', 'React', 'Node.js'],
+        'Back end' => ['PHP', 'Node.js', 'Python', 'REST APIs', 'GraphQL'],
+        'Databases' => ['MySQL', 'PostgreSQL', 'Redis', 'MongoDB'],
+        'Tools and hosting' => ['Git', 'Docker', 'CI/CD', 'AWS', 'DigitalOcean'],
+    ];
+
     protected $fillable = ['name', 'slug'];
 
     /**

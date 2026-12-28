@@ -35,11 +35,13 @@ return CompanyDetails::withLinks([
     // Who gets an email for each new enquiry, separated by commas. Empty: the company email above.
     'lead_emails' => null,
 
-    // Full profile URLs. Empty entries are not shown.
+    // Full profile URLs. The footer always shows Facebook, X, LinkedIn and YouTube icons; they become links once set here.
     'social' => [
         'linkedin' => env('COMPANY_LINKEDIN'),
         'instagram' => env('COMPANY_INSTAGRAM'),
         'facebook' => env('COMPANY_FACEBOOK'),
         'github' => env('COMPANY_GITHUB'),
+        'x' => env('COMPANY_X'),
+        'youtube' => env('COMPANY_YOUTUBE'),
     ],
 ]);

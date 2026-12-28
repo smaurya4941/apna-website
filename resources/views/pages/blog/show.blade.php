@@ -16,11 +16,11 @@
 
 @section('content')
 <article>
-    <div class="border-b border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="page-top">
         <div class="mx-auto max-w-3xl px-5 sm:px-6">
             <x-breadcrumbs :crumbs="['Home' => route('home'), 'Blog' => route('blog.index')] + ($post->category ? [$post->category->name => route('blog.category', $post->category->slug)] : [])" :current="$post->title" />
             <h1 class="heading-1">{{ $post->title }}</h1>
-            <p class="mt-5 text-slate-600">
+            <p class="mt-5 text-ink">
                 By {{ $post->authorName() ?? config('company.name') }}@if ($post->published_at), <time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time>@endif
             </p>
         </div>
@@ -28,7 +28,7 @@
 
     <div class="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
         @if ($post->featured_image)
-            <x-image :path="$post->featured_image" eager sizes="(min-width: 768px) 720px, 100vw" width="768" height="432" class="mb-10 aspect-video w-full rounded-xl border border-slate-200 object-cover" />
+            <x-image :path="$post->featured_image" eager sizes="(min-width: 768px) 720px, 100vw" width="768" height="432" class="mb-10 aspect-video w-full rounded-3xl border border-slate-200 object-cover" />
         @endif
         <div class="article">
             {!! $post->safe_content !!}

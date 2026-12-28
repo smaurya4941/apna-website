@@ -9,7 +9,7 @@
         @foreach (['Status' => $lead->status, 'Priority' => $lead->priority] + $lead->summary() as $label => $value)
             <tr>
                 <td style="padding:6px 16px 6px 0;color:#64748b;vertical-align:top;white-space:nowrap;">{{ $label }}</td>
-                <td style="padding:6px 0;color:#0f172a;font-weight:600;word-break:break-word;">{{ $value }}</td>
+                <td style="padding:6px 0;color:#0b1f3a;font-weight:600;word-break:break-word;">{{ $value }}</td>
             </tr>
         @endforeach
     </table>

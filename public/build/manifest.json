@@ -3,6 +3,18 @@
     "file": "assets/module.esm-DLuZkmyn.js",
     "name": "module.esm"
   },
+  "node_modules/@fontsource-variable/dm-sans/files/dm-sans-extra-wght-normal.woff2": {
+    "file": "assets/dm-sans-extra-wght-normal-C8QhzAqN.woff2",
+    "src": "node_modules/@fontsource-variable/dm-sans/files/dm-sans-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2": {
+    "file": "assets/dm-sans-latin-ext-wght-normal-B9sJhHgp.woff2",
+    "src": "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2": {
+    "file": "assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2",
+    "src": "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2"
+  },
   "node_modules/@fontsource-variable/figtree/files/figtree-extra-wght-normal.woff2": {
     "file": "assets/figtree-extra-wght-normal-C_w914Rl.woff2",
     "src": "node_modules/@fontsource-variable/figtree/files/figtree-extra-wght-normal.woff2"
@@ -15,8 +27,16 @@
     "file": "assets/figtree-latin-wght-normal-BotCrtXF.woff2",
     "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2"
   },
+  "node_modules/@fontsource/ubuntu/files/ubuntu-latin-500-normal.woff2": {
+    "file": "assets/ubuntu-latin-500-normal-Dn-fecyg.woff2",
+    "src": "node_modules/@fontsource/ubuntu/files/ubuntu-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ubuntu/files/ubuntu-latin-700-normal.woff2": {
+    "file": "assets/ubuntu-latin-700-normal-B2SsIOj7.woff2",
+    "src": "node_modules/@fontsource/ubuntu/files/ubuntu-latin-700-normal.woff2"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-Bxo6Ya6B.css",
+    "file": "assets/app-CacI5TzW.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -34,7 +54,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-9BAdwqw1.js",
+    "file": "assets/app-DHTtXpRa.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

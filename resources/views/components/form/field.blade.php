@@ -5,7 +5,7 @@
     <label for="{{ $name }}" class="field-label">{{ $label }}@unless ($required) <span class="font-normal text-slate-500">(optional)</span>@endunless</label>
     {{ $slot }}
     @if ($help)
-        <p id="{{ $name }}-help" class="mt-1.5 text-sm text-slate-600">{{ $help }}</p>
+        <p id="{{ $name }}-help" class="mt-1.5 text-sm text-ink">{{ $help }}</p>
     @endif
     @error($name)
         <p id="{{ $name }}-error" class="mt-1.5 text-sm font-medium text-red-700">{{ $message }}</p>

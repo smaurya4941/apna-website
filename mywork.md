@@ -7,6 +7,36 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 ## 28 December 2026
 
+### New About page (done locally, not yet on the test website)
+
+- New layout: photo header, our story, numbers, 4 working steps, what you can expect, team, and a contact section with a map and an enquiry form
+- The numbers are counted from the database
+- The technology lists moved from this page to the Services page
+- **For the team:** if we make a company video, it can go in the large photo section, where the round "See our work" badge is
+
+### New Services page (done locally, not yet on the test website)
+
+- New layout: photo header, all 13 services as cards, a technologies section and the projects slider
+- Technologies used in our projects are listed with the number of projects, counted from the database
+- **For the team:** check the technology lists on this page and tell us what to remove
+
+### New homepage design and brand colours (done locally, not yet on the test website)
+
+- The homepage has a new layout: rounded navy header, photo hero, about us, technologies, services slider, industries, projects slider, team, how we work, reviews, FAQ, enquiry form and latest blog posts
+- New brand colours on every public page: navy, emerald green, white and light grey. They are set in one place, at the top of `resources/css/app.css`
+- New fonts on the public website: Ubuntu for headings, DM Sans for text. The admin panel keeps its look
+- The header has a Services dropdown and our phone number. The header and footer are the same on all pages
+- Numbers on the homepage (projects, services, industries, technologies) are counted from the database
+- The logo, browser icon, link preview picture and emails use the new colours
+- The photos are free Unsplash pictures, stored in `public/images/home`
+- How we work now shows four numbered phases, each with its result
+- Social media icons in the footer: Facebook, X, LinkedIn and YouTube
+- Colours, fonts, reference website and design rules are written down in [DESIGN.md](DESIGN.md)
+- **For the team:** send the addresses of our Facebook, X, LinkedIn and YouTube pages. The icons open nothing until they are saved under Company settings
+- **For the team:** our own photos would look better in the team section. Three of us still show initials
+
+**Tested:** all 171 automated tests pass. The homepage was checked in Chrome from 320 to 1920 px wide.
+
 ### Phase 8: Privacy policy and terms (done, not yet on the test website)
 
 - New pages `/privacy-policy` and `/terms`, linked at the bottom of every page and listed in the sitemap

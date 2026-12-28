@@ -1,7 +1,7 @@
 {{-- Top of every inner page. "crumbs" is a [label => url] list of the pages above this one. --}}
 @props(['title', 'intro' => null, 'crumbs' => [], 'current' => null])
 
-<div class="border-b border-slate-200 bg-slate-50 py-12 sm:py-16 lg:py-20">
+<div class="page-top lg:py-20">
     <div class="container-site">
         @if ($crumbs)
             <x-breadcrumbs :$crumbs :current="$current ?? $title" />

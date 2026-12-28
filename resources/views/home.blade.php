@@ -9,12 +9,16 @@
 
 @section('content')
     @include('sections.hero')
+    @include('sections.about')
     @include('sections.technologies')
     @include('sections.services')
+    @include('sections.industries')
     @include('sections.projects')
-    @include('sections.process')
     @include('sections.team')
+    @include('sections.cta')
+    @include('sections.process')
     @include('sections.testimonials')
     @include('sections.faq')
     @include('sections.contact')
+    @include('sections.blog')
 @endsection

@@ -28,9 +28,46 @@ class RedesignTest extends TestCase
     public function test_homepage_sections_are_in_the_agreed_order(): void
     {
         $this->get('/')->assertOk()->assertSeeInOrder([
-            'Get a Quote', 'See Our Work', 'id="technologies-title"', 'id="services"', 'id="work"', 'id="how-we-work"',
-            'id="team"', 'id="testimonials"', 'id="faq"', 'id="contact"',
+            'Get a Quote', 'See Our Work', 'id="about"', 'id="technologies-title"', 'id="services"', 'id="industries"', 'id="work"',
+            'id="team"', 'id="cta-title"', 'id="how-we-work"', 'id="testimonials"', 'id="faq"', 'id="contact"', 'id="blog"',
         ], false);
+    }
+
+    public function test_about_page_sections_and_map_follow_the_company_details(): void
+    {
+        $this->get('/about')->assertOk()
+            ->assertSeeInOrder(['id="our-story"', 'id="numbers"', 'id="how-we-work"', 'id="principles"', 'id="cta-title"', 'id="team"', 'id="contact"'], false)
+            ->assertViewHas('projectCount', Project::published()->count())
+            ->assertSee('OpenStreetMap');
+
+        config(['company.address.locality' => 'Connaught Place, New Delhi']);
+
+        $this->get('/about')->assertOk()->assertSee('Connaught Place')->assertDontSee('OpenStreetMap');
+    }
+
+    public function test_footer_shows_social_icons_and_links_the_ones_with_an_address(): void
+    {
+        config(['company.social' => ['youtube' => 'https://youtube.com/@example']]);
+
+        $footer = str($this->get('/')->assertOk()->getContent())->after('<footer');
+
+        foreach (['title="Facebook"', 'title="X (Twitter)"', 'title="LinkedIn"', 'href="https://youtube.com/@example"'] as $expected) {
+            $this->assertStringContainsString($expected, $footer);
+        }
+        $this->assertStringNotContainsString('title="YouTube"', $footer);
+    }
+
+    public function test_homepage_numbers_and_posts_come_from_the_database(): void
+    {
+        Project::published()->first()->update(['is_published' => false]);
+        BlogPost::create(['title' => 'Our newest article', 'slug' => 'our-newest-article', 'blog_category_id' => BlogCategory::first()->id,
+            'content' => '<p>Text</p>', 'status' => 'Published', 'published_at' => now()]);
+
+        $this->get('/')->assertOk()
+            ->assertViewHas('projectCount', Project::published()->count())
+            ->assertViewHas('serviceCount', Service::published()->count())
+            ->assertSee('Our newest article')
+            ->assertSee('images/home/article-1.webp', false);
     }
 
     public function test_homepage_opens_without_any_content(): void
@@ -38,6 +75,7 @@ class RedesignTest extends TestCase
         Project::query()->delete();
         TeamMember::query()->delete();
         Testimonial::query()->delete();
+        BlogPost::query()->delete();
         Service::query()->update(['is_published' => false]);
 
         $this->get('/')->assertOk()
@@ -46,6 +84,8 @@ class RedesignTest extends TestCase
             ->assertDontSee('id="work"', false)
             ->assertDontSee('id="team"', false)
             ->assertDontSee('id="testimonials"', false)
+            ->assertDontSee('id="industries"', false)
+            ->assertDontSee('id="blog"', false)
             ->assertSee('id="contact"', false);
 
         foreach (['/services', '/portfolio', '/team', '/about', '/testimonials', '/contact', '/project-estimator'] as $path) {
@@ -64,13 +104,13 @@ class RedesignTest extends TestCase
 
     public function test_enquiry_from_each_form_is_saved_and_confirmed(): void
     {
-        foreach (['/', '/contact', '/project-estimator'] as $page) {
+        foreach (['/', '/about', '/contact', '/project-estimator'] as $page) {
             $this->from($page)->followingRedirects()->post('/contact/submit', [
                 'name' => 'Asha', 'email' => 'asha@example.com', 'message' => "Need a website, sent from {$page}", 'project_type' => 'SEO Services',
             ])->assertOk()->assertSee('Your message has been received');
         }
 
-        $this->assertSame(3, Lead::whereNotNull('service_id')->count());
+        $this->assertSame(4, Lead::whereNotNull('service_id')->count());
     }
 
     public function test_failed_enquiry_keeps_the_answers_and_marks_the_field(): void

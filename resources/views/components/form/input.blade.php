@@ -7,6 +7,6 @@
            @if ($help || $errors->has($name)) aria-describedby="{{ trim(($help ? "{$name}-help " : '').($errors->has($name) ? "{$name}-error" : '')) }}" @endif
            {{ $attributes->class([
                'field-input' => $type !== 'file',
-               'block w-full rounded-lg border border-slate-400 bg-white text-sm text-slate-600 file:mr-4 file:min-h-[3rem] file:cursor-pointer file:border-0 file:bg-slate-100 file:px-4 file:font-semibold file:text-dark hover:file:bg-slate-200' => $type === 'file',
+               'block w-full rounded-lg border border-slate-400 bg-white text-sm text-ink file:mr-4 file:min-h-[3rem] file:cursor-pointer file:border-0 file:bg-soft file:px-4 file:font-semibold file:text-dark hover:file:bg-slate-200' => $type === 'file',
            ]) }}>
 </x-form.field>

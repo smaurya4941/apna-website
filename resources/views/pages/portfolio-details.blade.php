@@ -13,7 +13,7 @@
     <div class="container-site grid gap-12 lg:grid-cols-12">
         <div class="space-y-12 lg:col-span-8">
             @if ($project->cover_url)
-                <x-image :path="$project->cover_image" eager sizes="(min-width: 1024px) 800px, 100vw" width="960" height="540" class="aspect-video w-full rounded-xl border border-slate-200 object-cover" />
+                <x-image :path="$project->cover_image" eager sizes="(min-width: 1024px) 800px, 100vw" width="960" height="540" class="aspect-video w-full rounded-3xl border border-slate-200 object-cover" />
             @endif
 
             @if ($project->problem)
@@ -46,7 +46,7 @@
                             <li class="border-t border-slate-300 pt-4">
                                 <h3 class="heading-3">{{ $feature['title'] }}</h3>
                                 @if ($feature['text'] ?? null)
-                                    <p class="mt-1.5 leading-relaxed text-slate-600">{{ $feature['text'] }}</p>
+                                    <p class="mt-1.5 leading-relaxed text-ink">{{ $feature['text'] }}</p>
                                 @endif
                             </li>
                         @endforeach
@@ -70,7 +70,7 @@
                     <h2 id="screenshots" class="heading-2">Screenshots</h2>
                     <div class="mt-6 grid gap-6 md:grid-cols-2">
                         @foreach ($project->images as $image)
-                            <x-image :path="$image->path" :alt="$image->alt_text" sizes="(min-width: 1024px) 400px, 100vw" class="w-full rounded-xl border border-slate-200" />
+                            <x-image :path="$image->path" :alt="$image->alt_text" sizes="(min-width: 1024px) 400px, 100vw" class="w-full rounded-3xl border border-slate-200" />
                         @endforeach
                     </div>
                 </section>
@@ -81,17 +81,17 @@
             <div class="card p-6 lg:sticky lg:top-28">
                 <dl class="space-y-5">
                     @if ($project->client_name)
-                        <div><dt class="text-sm text-slate-600">Client</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->client_name }}</dd></div>
+                        <div><dt class="text-sm text-ink">Client</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->client_name }}</dd></div>
                     @endif
                     @if ($project->industry)
-                        <div><dt class="text-sm text-slate-600">Industry</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->industry->name }}</dd></div>
+                        <div><dt class="text-sm text-ink">Industry</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->industry->name }}</dd></div>
                     @endif
                     @if ($project->completed_on)
-                        <div><dt class="text-sm text-slate-600">Completed</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->completed_on->format('F Y') }}</dd></div>
+                        <div><dt class="text-sm text-ink">Completed</dt><dd class="mt-0.5 font-semibold text-dark">{{ $project->completed_on->format('F Y') }}</dd></div>
                     @endif
                     @if ($project->services->isNotEmpty())
                         <div>
-                            <dt class="text-sm text-slate-600">Services</dt>
+                            <dt class="text-sm text-ink">Services</dt>
                             @foreach ($project->services as $service)
                                 <dd class="mt-0.5"><a href="{{ route('services.show', $service) }}" class="text-link">{{ $service->title }}</a></dd>
                             @endforeach
@@ -99,7 +99,7 @@
                     @endif
                     @if ($project->technologies->isNotEmpty())
                         <div>
-                            <dt class="text-sm text-slate-600">Technologies</dt>
+                            <dt class="text-sm text-ink">Technologies</dt>
                             <dd class="mt-2 flex flex-wrap gap-2">
                                 @foreach ($project->technologies as $technology)
                                     <span class="tag">{{ $technology->name }}</span>

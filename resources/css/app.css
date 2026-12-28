@@ -1,4 +1,7 @@
 @import '@fontsource-variable/figtree';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource/ubuntu/latin-500.css';
+@import '@fontsource/ubuntu/latin-700.css';
 
 /* Arial at the measured size of Figtree, so the text does not move when the font arrives. */
 @font-face {
@@ -21,9 +24,61 @@
     line-gap-override: 0%;
 }
 
+/* The same for the website fonts. */
+@font-face {
+    font-family: 'DM Sans Fallback';
+    font-weight: 100 1000;
+    src: local('Arial');
+    size-adjust: 105.9%;
+    ascent-override: 93.5%;
+    descent-override: 29.3%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Ubuntu Fallback';
+    font-weight: 500;
+    src: local('Arial');
+    size-adjust: 104.3%;
+    ascent-override: 89.2%;
+    descent-override: 18.2%;
+    line-gap-override: 2.7%;
+}
+
+@font-face {
+    font-family: 'Ubuntu Fallback';
+    font-weight: 700;
+    src: local('Arial Bold');
+    size-adjust: 98.7%;
+    ascent-override: 94.2%;
+    descent-override: 19.3%;
+    line-gap-override: 2.8%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ | Brand colours and fonts: the only place to change them.
+ | Colours are "red green blue", so Tailwind can add transparency (bg-dark/50).
+ */
+:root {
+    --color-navy: 11 31 58; /* #0B1F3A primary: headings, header, footer, dark sections */
+    --color-emerald: 16 185 129; /* #10B981 accent: buttons, icons and lines */
+    --color-emerald-deep: 4 120 87; /* #047857 hover states, links, small green text on white */
+    --color-emerald-tint: 236 253 245; /* light emerald behind icons and selected options */
+    --color-grey: 241 245 249; /* #F1F5F9 cards and quiet sections */
+    --color-charcoal: 31 41 55; /* #1F2937 body text */
+
+    --font-body: 'Figtree Variable', 'Figtree Fallback';
+    --font-heading: var(--font-body);
+}
+
+html.site {
+    --font-body: 'DM Sans Variable', 'DM Sans Fallback';
+    --font-heading: 'Ubuntu', 'Ubuntu Fallback';
+}
 
 @layer base {
     html {
@@ -61,9 +116,11 @@
 /*
  | Public website design rules
  |
- | Colour:  white and slate-50 backgrounds, slate text, one accent (primary).
- | Type:    Figtree. heading-1 to heading-3, lead, then normal text.
- | Shape:   rounded-lg for controls, rounded-xl for cards. Borders, not shadows.
+ | Colour:  about 60% white and soft grey, 30% navy, 10% emerald. Values are in :root above.
+ |          White text on bright emerald is too faint to read: use navy on it (btn-primary),
+ |          and "primary" (deep emerald) for green text on light backgrounds.
+ | Type:    Ubuntu for headings, DM Sans for text. heading-1 to heading-3, lead, then normal text.
+ | Shape:   pill buttons, 30px corners for panels and pictures (rounded-panel).
  | Spacing: container-site for width, section for vertical space.
  |
  | Use the Blade components (x-section, x-button, x-card.*, x-form.*) first.
@@ -72,7 +129,11 @@
     /* The admin panel keeps the smaller 90% size set above. */
     html.site {
         font-size: 100%;
-        scroll-padding-top: 6rem;
+        scroll-padding-top: 7rem;
+    }
+
+    .site :is(h1, h2, h3, h4) {
+        font-family: theme('fontFamily.heading');
     }
 
     .site :focus-visible {
@@ -94,27 +155,27 @@
     }
 
     .heading-1 {
-        @apply text-balance font-bold tracking-tight text-dark;
-        font-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+        @apply text-balance font-medium text-dark;
+        font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
         line-height: 1.1;
     }
 
     .heading-2 {
-        @apply text-balance font-bold tracking-tight text-dark;
-        font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+        @apply text-balance font-medium text-dark;
+        font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
         line-height: 1.2;
     }
 
     .heading-3 {
-        @apply text-lg font-semibold leading-snug text-dark;
+        @apply text-lg font-medium leading-snug text-dark;
     }
 
     .lead {
-        @apply text-pretty text-lg leading-relaxed text-slate-600;
+        @apply text-pretty text-lg leading-relaxed text-ink;
     }
 
     .btn {
-        @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-lg border border-transparent px-6 py-2.5 text-center text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 rounded-full border border-transparent px-7 py-2.5 text-center font-heading text-base font-bold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60;
     }
 
     .btn-sm {
@@ -122,7 +183,7 @@
     }
 
     .btn-primary {
-        @apply bg-primary text-white hover:bg-primary-dark;
+        @apply bg-accent text-dark hover:bg-primary hover:text-white;
     }
 
     .btn-secondary {
@@ -130,7 +191,7 @@
     }
 
     .btn-inverse {
-        @apply bg-white text-primary hover:bg-primary-soft;
+        @apply bg-accent text-dark hover:bg-white;
     }
 
     .btn-outline-inverse {
@@ -142,7 +203,7 @@
     }
 
     .card {
-        @apply rounded-xl border border-slate-200 bg-white;
+        @apply rounded-3xl border border-slate-200 bg-white;
     }
 
     .card-link {
@@ -150,7 +211,7 @@
     }
 
     .tag {
-        @apply inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-700;
+        @apply inline-flex items-center rounded-md bg-soft px-2.5 py-1 text-sm font-medium text-ink;
     }
 
     .field-label {
@@ -158,7 +219,7 @@
     }
 
     .field-input {
-        @apply block min-h-[3rem] w-full rounded-lg border-slate-400 bg-white text-base text-dark placeholder:text-slate-500 focus:border-primary focus:ring-1 focus:ring-primary;
+        @apply block min-h-[3rem] w-full rounded-[1.25rem] border-slate-400 bg-white px-5 text-base text-dark placeholder:text-slate-500 focus:border-primary focus:ring-1 focus:ring-primary;
     }
 
     .field-input[aria-invalid='true'] {
@@ -167,7 +228,7 @@
 
     /* Blog articles: HTML written in the admin panel. */
     .article {
-        @apply break-words text-lg leading-relaxed text-slate-700;
+        @apply break-words text-lg leading-relaxed text-ink;
     }
 
     .article > * + * {
@@ -175,11 +236,11 @@
     }
 
     .article h2 {
-        @apply mt-12 text-2xl font-bold leading-snug tracking-tight text-dark sm:text-3xl;
+        @apply mt-12 text-2xl font-medium leading-snug text-dark sm:text-3xl;
     }
 
     .article h3 {
-        @apply mt-9 text-xl font-semibold leading-snug text-dark;
+        @apply mt-9 text-xl font-medium leading-snug text-dark;
     }
 
     .article h4 {
@@ -203,7 +264,7 @@
     }
 
     .article blockquote {
-        @apply border-l-4 border-slate-300 pl-5 text-slate-600;
+        @apply border-l-4 border-slate-300 pl-5 text-ink;
     }
 
     .article img {
@@ -211,11 +272,11 @@
     }
 
     .article code {
-        @apply rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em] text-dark;
+        @apply rounded bg-soft px-1.5 py-0.5 text-[0.9em] text-dark;
     }
 
     .article pre {
-        @apply overflow-x-auto rounded-xl bg-dark p-5 text-base text-slate-100;
+        @apply overflow-x-auto rounded-3xl bg-dark p-5 text-base text-slate-100;
     }
 
     .article pre code {
@@ -229,6 +290,138 @@
     .article th,
     .article td {
         @apply border-b border-slate-200 px-3 py-2;
+    }
+}
+
+/* Shared pieces of the 2026 design: header, panels, section titles, sliders. */
+@layer components {
+    /* Top of an inner page: a soft panel under the header bar. */
+    .page-top {
+        @apply mx-4 rounded-panel bg-soft py-12 sm:py-16 lg:mx-[30px];
+    }
+
+    .rounded-panel {
+        border-radius: 1.875rem;
+    }
+
+    .shell {
+        @apply mx-4 lg:mx-[30px];
+    }
+
+    /* Navy background with soft light lines. Decoration only, drawn in CSS so nothing is downloaded. */
+    .bg-navy-lines {
+        background-color: rgb(var(--color-navy));
+        background-image:
+            radial-gradient(60% 90% at 100% 100%, rgb(var(--color-emerald) / 0.16), transparent 70%),
+            radial-gradient(50% 80% at 0% 0%, rgb(var(--color-emerald-deep) / 0.28), transparent 70%),
+            repeating-linear-gradient(125deg, transparent 0 88px, rgb(255 255 255 / 0.028) 88px 90px, transparent 90px 170px, rgb(255 255 255 / 0.018) 170px 230px);
+    }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-4 font-heading text-base font-bold uppercase leading-none text-primary md:text-xl;
+    }
+
+    .eyebrow::after {
+        content: '';
+        @apply h-0.5 w-[50px] shrink-0 bg-accent md:w-20;
+    }
+
+    /* Inner pages: the line comes first and ends in a dot. */
+    .eyebrow-left .eyebrow::after {
+        @apply order-first h-2 w-14 md:w-[88px];
+        background:
+            radial-gradient(circle at calc(100% - 4px) 50%, rgb(var(--color-emerald)) 0 4px, transparent 4.5px),
+            linear-gradient(rgb(var(--color-emerald)) 0 0) left center / calc(100% - 4px) 2px no-repeat;
+    }
+
+    .bg-dots {
+        background-image: radial-gradient(rgb(var(--color-navy) / 0.13) 1.5px, transparent 2px);
+        background-size: 14px 14px;
+        mask-image: radial-gradient(closest-side, #000, transparent);
+    }
+
+    .title-lg {
+        @apply text-balance font-medium text-dark;
+        font-size: clamp(1.625rem, 1.05rem + 2.35vw, 3rem);
+        line-height: 1.25;
+    }
+
+    .icon-box {
+        @apply flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[15px] bg-primary-soft text-primary;
+    }
+
+    .btn .btn-arrow {
+        @apply h-[1.125rem] w-[1.125rem] transition-transform duration-300;
+    }
+
+    .btn:hover .btn-arrow {
+        transform: rotate(-45deg);
+    }
+
+    /* Sideways scrolling row. It works by touch and keyboard; resources/js/home.js adds the endless autoplay. */
+    .slider {
+        @apply flex snap-x snap-mandatory overflow-x-auto;
+        gap: var(--slider-gap, 30px);
+        scrollbar-width: none;
+    }
+
+    .slider::-webkit-scrollbar {
+        display: none;
+    }
+
+    .slider > li {
+        @apply shrink-0 snap-start;
+        width: calc((100% - var(--slider-gap, 30px) * (var(--per-view, 1) - 1)) / var(--per-view, 1));
+    }
+
+    @media (hover: hover) {
+        .project-hover {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-text {
+            transform: translateY(-30px);
+            transition: transform 0.4s;
+        }
+
+        a:is(:hover, :focus-visible) > .project-hover {
+            opacity: 1;
+        }
+
+        a:is(:hover, :focus-visible) .project-text {
+            transform: none;
+        }
+    }
+
+    /* Added by home.js, so the content stays visible when scripts do not run. */
+    .reveal {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    .reveal-down {
+        transform: translateY(-40px);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: opacity 1s ease, transform 1s ease;
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .split-char {
+        display: inline-block;
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    .is-visible .split-char {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        transition-delay: calc(var(--char) * 10ms + 200ms);
     }
 }
 

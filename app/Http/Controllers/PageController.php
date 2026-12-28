@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogPost;
 use App\Models\Faq;
 use App\Models\Industry;
 use App\Models\Project;
@@ -9,6 +10,7 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Technology;
 use App\Models\Testimonial;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
@@ -18,18 +20,14 @@ class PageController extends Controller
     public function home(): View
     {
         return view('home', [
-            // The most used technologies first.
-            'technologies' => Technology::whereHas('projects', fn ($query) => $query->published())
-                ->withCount(['projects' => fn ($query) => $query->published()])
-                ->orderByDesc('projects_count')
-                ->orderBy('name')
-                ->take(8)
-                ->get(),
-            'projects' => Project::published()->ordered()
-                ->where('is_featured', true)
-                ->with(['industry', 'technologies'])
-                ->take(3)
-                ->get(),
+            'services' => Service::listed(),
+            'serviceCount' => Service::listed()->count(),
+            'projectCount' => Project::published()->count(),
+            'technologyCount' => $this->projectTechnologies()->count(),
+            'industries' => $this->projectIndustries(),
+            'posts' => BlogPost::published()->with('category')->latest('published_at')->take(2)->get(),
+            'technologies' => $this->projectTechnologies()->take(8),
+            'projects' => $this->featuredProjects(),
             'members' => TeamMember::published()->ordered()->take(4)->get(),
             // Cleared by TestimonialController when a testimonial changes.
             'testimonials' => Cache::remember('featured_testimonials', 3600, fn () => Testimonial::where('is_hidden', false)
@@ -44,7 +42,13 @@ class PageController extends Controller
 
     public function about(): View
     {
-        return view('pages.about', ['members' => TeamMember::published()->ordered()->take(4)->get()]);
+        return view('pages.about', [
+            'members' => TeamMember::published()->ordered()->take(4)->get(),
+            'projectCount' => Project::published()->count(),
+            'serviceCount' => Service::listed()->count(),
+            'industryCount' => $this->projectIndustries()->count(),
+            'technologyCount' => $this->projectTechnologies()->count(),
+        ]);
     }
 
     public function team(): View
@@ -54,7 +58,11 @@ class PageController extends Controller
 
     public function services(): View
     {
-        return view('pages.services.index', ['categories' => Service::grouped()]);
+        return view('pages.services.index', [
+            'categories' => Service::grouped(),
+            'technologies' => $this->projectTechnologies(),
+            'projects' => $this->featuredProjects(),
+        ]);
     }
 
     public function service(Service $service): View
@@ -73,7 +81,7 @@ class PageController extends Controller
     {
         return view('pages.portfolio', [
             'projects' => Project::published()->ordered()->with(['industry', 'technologies'])->get(),
-            'industries' => Industry::whereHas('projects', fn ($query) => $query->published())->orderBy('name')->get(),
+            'industries' => $this->projectIndustries(),
         ]);
     }
 
@@ -131,5 +139,32 @@ class PageController extends Controller
         return view('pages.contact', [
             'selectedService' => Service::listed()->firstWhere('slug', $request->string('service')->toString())?->title,
         ]);
+    }
+
+    /** Industries with at least one published project. */
+    private function projectIndustries(): Collection
+    {
+        return Industry::whereHas('projects', fn ($query) => $query->published())->orderBy('name')->get();
+    }
+
+    /** Technologies of the published projects, the most used first. */
+    private function projectTechnologies(): Collection
+    {
+        return once(fn () => Technology::whereHas('projects', fn ($query) => $query->published())
+            ->withCount(['projects' => fn ($query) => $query->published()])
+            ->orderByDesc('projects_count')
+            ->orderBy('name')
+            ->get());
+    }
+
+    /** Featured projects first, then the others, so the sliders are never short. */
+    private function featuredProjects(): Collection
+    {
+        return Project::published()
+            ->orderByDesc('is_featured')
+            ->ordered()
+            ->with(['industry', 'technologies'])
+            ->take(6)
+            ->get();
     }
 }

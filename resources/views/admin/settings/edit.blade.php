@@ -32,8 +32,8 @@
         </x-admin.card>
 
         <x-slot:aside>
-            <x-admin.card title="Social profiles" text="Full addresses. Empty ones are not shown.">
-                @foreach (['linkedin' => 'LinkedIn', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'github' => 'GitHub'] as $network => $label)
+            <x-admin.card title="Social profiles" text="Full addresses. The footer always shows Facebook, X, LinkedIn and YouTube, and an icon opens your page once its address is saved. Instagram and GitHub appear only when filled in.">
+                @foreach (['linkedin' => 'LinkedIn', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'github' => 'GitHub', 'x' => 'X (Twitter)', 'youtube' => 'YouTube'] as $network => $label)
                     <x-admin.input type="url" name="social[{{ $network }}]" :$label :value="config('company.social.'.$network)" placeholder="https://" maxlength="255" />
                 @endforeach
             </x-admin.card>

@@ -7,7 +7,9 @@
         "dev": "vite"
     },
     "devDependencies": {
+        "@fontsource-variable/dm-sans": "^6.0.0",
         "@fontsource-variable/figtree": "^6.0.0",
+        "@fontsource/ubuntu": "^6.0.0",
         "@tailwindcss/forms": "^0.5.2",
         "@tailwindcss/vite": "^4.0.0",
         "alpinejs": "^3.4.2",

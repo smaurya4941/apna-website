@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="site motion-safe:scroll-smooth">
     <head>
-        @include('partials.head-assets')
+        @include('partials.head-assets', ['fonts' => [
+            '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
+            '@fontsource/ubuntu/files/ubuntu-latin-500-normal.woff2',
+        ]])
 
         {{--
             Sections a page can set: title, meta_description, canonical, robots, og_type,
@@ -44,7 +47,7 @@
         <x-json-ld :data="\App\Support\StructuredData::organization()" />
         @stack('schema')
     </head>
-    <body class="min-w-[320px] bg-white font-sans text-slate-700 antialiased">
+    <body class="min-w-[320px] bg-white font-sans text-ink antialiased">
         <a href="#main" class="sr-only z-[70] rounded-lg bg-white px-4 py-3 font-semibold text-primary shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
 
         @include('partials.navbar')

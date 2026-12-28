@@ -40,7 +40,7 @@ class SettingsRequest extends FormRequest
             'address.locality' => ['required', 'string', 'max:150'],
             'address.country' => ['required', 'string', 'max:60'],
             'address.country_code' => ['required', 'alpha:ascii', 'size:2'],
-            'social' => ['nullable', 'array:linkedin,instagram,facebook,github'],
+            'social' => ['nullable', 'array:linkedin,instagram,facebook,github,x,youtube'],
             'social.*' => ['nullable', 'url:http,https', 'max:255'],
             'share_image' => ['nullable', ...ImageUpload::rules()],
             'remove_share_image' => ['boolean'],
@@ -83,6 +83,8 @@ class SettingsRequest extends FormRequest
             'social.instagram' => 'Instagram link',
             'social.facebook' => 'Facebook link',
             'social.github' => 'GitHub link',
+            'social.x' => 'X (Twitter) link',
+            'social.youtube' => 'YouTube link',
         ];
     }
 }

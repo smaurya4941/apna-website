@@ -4,5 +4,5 @@
 @if ($url)
     <img src="{{ $url }}" alt="{{ $alt }}" loading="lazy" {{ $attributes->class('shrink-0 rounded-full object-cover') }}>
 @else
-    <span aria-hidden="true" {{ $attributes->class('inline-flex shrink-0 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700') }}>{{ $initials }}</span>
+    <span aria-hidden="true" {{ $attributes->class('inline-flex shrink-0 items-center justify-center rounded-full bg-primary-soft font-bold text-primary') }}>{{ $initials }}</span>
 @endif

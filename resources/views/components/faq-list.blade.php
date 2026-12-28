@@ -7,7 +7,7 @@
                 {{ $faq->question }}
                 <x-icon name="chevron-down" class="h-5 w-5 text-slate-500 transition-transform group-open:rotate-180" />
             </summary>
-            <p class="pb-6 pr-10 leading-relaxed text-slate-600">{!! nl2br(e($faq->answer)) !!}</p>
+            <p class="pb-6 pr-10 leading-relaxed text-ink">{!! nl2br(e($faq->answer)) !!}</p>
         </details>
     @endforeach
 </div>

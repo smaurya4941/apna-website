@@ -5,7 +5,7 @@
         @else
             <x-button :href="$paginator->previousPageUrl()" variant="secondary" small rel="prev">Previous</x-button>
         @endif
-        <span class="text-slate-600">Page {{ $paginator->currentPage() }} of {{ $paginator->lastPage() }}</span>
+        <span class="text-ink">Page {{ $paginator->currentPage() }} of {{ $paginator->lastPage() }}</span>
         @if ($paginator->hasMorePages())
             <x-button :href="$paginator->nextPageUrl()" variant="secondary" small rel="next">Next</x-button>
         @else

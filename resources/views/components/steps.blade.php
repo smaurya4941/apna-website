@@ -7,7 +7,7 @@
             <span class="text-sm font-semibold text-primary" aria-hidden="true">{{ $loop->iteration }}</span>
             <h3 class="heading-3 mt-1">{{ $step['title'] }}</h3>
             @if ($step['text'] ?? null)
-                <p class="mt-2 leading-relaxed text-slate-600">{{ $step['text'] }}</p>
+                <p class="mt-2 leading-relaxed text-ink">{{ $step['text'] }}</p>
             @endif
         </li>
     @endforeach

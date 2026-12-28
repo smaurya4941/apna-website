@@ -16,7 +16,7 @@
             <h2 id="contact-details" class="heading-2 mb-6">Contact details</h2>
             @include('partials.contact-details')
             <div class="mt-8 border-t border-slate-200 pt-6">
-                <p class="text-slate-600">Want a rough price first?</p>
+                <p class="text-ink">Want a rough price first?</p>
                 <a href="{{ route('estimator') }}" class="text-link mt-1">Use the cost estimator <x-icon name="arrow-right" class="h-4 w-4" /></a>
             </div>
         </section>

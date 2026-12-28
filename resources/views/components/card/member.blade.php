@@ -6,17 +6,17 @@
     <div class="{{ $brief ? 'min-w-0' : 'mt-5 flex flex-1 flex-col' }}">
         <{{ $heading }} class="heading-3">{{ $member->name }}</{{ $heading }}>
         @if ($member->designation)
-            <p class="mt-0.5 text-slate-600">{{ $member->designation }}</p>
+            <p class="mt-0.5 text-ink">{{ $member->designation }}</p>
         @endif
         @unless ($brief)
             @if ($member->bio)
-                <p class="mt-3 leading-relaxed text-slate-600">{!! nl2br(e($member->bio)) !!}</p>
+                <p class="mt-3 leading-relaxed text-ink">{!! nl2br(e($member->bio)) !!}</p>
             @endif
             @if ($member->social_links)
                 <ul class="-ml-2.5 mt-auto flex flex-wrap pt-4">
                     @foreach (array_intersect_key(\App\Models\TeamMember::NETWORKS, $member->social_links) as $network => $label)
                         <li>
-                            <a href="{{ $member->social_links[$network] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }}: {{ $label }}" class="flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:text-primary">
+                            <a href="{{ $member->social_links[$network] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }}: {{ $label }}" class="flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:text-primary">
                                 <x-social-icon :$network class="h-5 w-5" />
                             </a>
                         </li>

@@ -1,4 +1,4 @@
-{{-- Shared by the public, admin and login layouts. "script" is the JavaScript entry file. --}}
+{{-- Shared by the public, admin and login layouts. "script" is the JavaScript entry file, "fonts" the font files to load first. --}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -9,6 +9,8 @@
 <link rel="alternate icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
-<link rel="preload" href="{{ Vite::asset('node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+@foreach ($fonts ?? ['@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2'] as $font)
+    <link rel="preload" href="{{ Vite::asset('node_modules/'.$font) }}" as="font" type="font/woff2" crossorigin>
+@endforeach
 
 @vite(['resources/css/app.css', $script ?? 'resources/js/app.js'])

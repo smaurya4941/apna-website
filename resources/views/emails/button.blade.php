@@ -1,1 +1,1 @@
-<p style="margin:24px 0 0;"><a href="{{ $url }}" style="display:inline-block;padding:12px 22px;border-radius:8px;background:#2563eb;color:#ffffff;font-weight:600;text-decoration:none;">{{ $text }}</a></p>
+<p style="margin:24px 0 0;"><a href="{{ $url }}" style="display:inline-block;padding:12px 22px;border-radius:8px;background:#047857;color:#ffffff;font-weight:600;text-decoration:none;">{{ $text }}</a></p>

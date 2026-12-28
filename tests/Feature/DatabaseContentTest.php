@@ -83,6 +83,9 @@ class DatabaseContentTest extends TestCase
         foreach (Service::all() as $service) {
             $page->assertSee(route('services.show', $service));
         }
+
+        $page->assertSeeInOrder(['id="technologies"', 'OpenAI API', 'id="work"'], false)
+            ->assertViewHas('technologies', fn ($technologies) => $technologies->contains('name', 'Laravel'));
     }
 
     public function test_services_and_projects_link_to_each_other(): void
@@ -99,12 +102,12 @@ class DatabaseContentTest extends TestCase
         $this->get('/services/laravel-development')->assertDontSee('/portfolio/inventory-management-system');
     }
 
-    public function test_menu_has_the_agreed_links(): void
+    public function test_menu_has_the_agreed_links_and_service_categories(): void
     {
-        $header = str($this->get('/about')->getContent())->between('<header', '</header>');
+        $header = str($this->get('/about')->getContent())->between('<header', '</header>')->replaceMatches('/<svg.*?<\/svg>/s', '');
 
-        preg_match_all('/<a [^>]*>\s*([\w ]+?)\s*<\/a>/', $header, $links);
-        $this->assertSame(['Home', 'Services', 'Work', 'Team', 'About', 'Blog', 'Contact', 'Get a Quote'], $links[1]);
+        preg_match_all('/<a [^>]*>\s*(\w[\w ]*?)\s*<\/a>/', $header, $links);
+        $this->assertSame(['Home', 'Services', ...Service::grouped()->pluck('name'), 'Work', 'Team', 'About', 'Blog', 'Contact', 'Get a Quote'], $links[1]);
         $this->assertSame(1, $header->substrCount('aria-current="page"'));
     }
 

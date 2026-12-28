@@ -15,7 +15,7 @@ class Setting extends Model
     public const KEYS = [
         'name', 'tagline', 'description', 'email', 'phone', 'whatsapp',
         'address.locality', 'address.country', 'address.country_code',
-        'social.linkedin', 'social.instagram', 'social.facebook', 'social.github',
+        'social.linkedin', 'social.instagram', 'social.facebook', 'social.github', 'social.x', 'social.youtube',
         'share_image', 'lead_emails',
     ];
 
