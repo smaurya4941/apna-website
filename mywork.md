@@ -7,12 +7,12 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 ## 28 December 2026
 
-### Fix for "Error 500" on the test website (not yet on the test website)
+### Fix for "Error 500" on the test website (live on the test website)
 
 - We checked every public page of the test website. All pages open, but several visits at the same moment sometimes gave "Error 500"
 - Cause: every page load opened a new database connection, and the server refuses them when too many open at once
 - Fix: connections are now reused, and a refused connection is tried again for up to 2 seconds
-- Tested: all 186 automatic tests pass. On my computer, 12 page loads opened 12 new connections before and none now. Still to do: repeat the check on the test website after the update
+- Tested: all 186 automatic tests pass. On my computer, 12 page loads opened 12 new connections before and none now. After the update we opened all 46 pages of the test website one by one, then three times with 4 at once: no errors. All links and images work
 
 ### New Work page and project pages (live on the test website)
 
