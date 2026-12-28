@@ -2,12 +2,19 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status, 28 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are finished and pushed, but the test website still shows the old version until `deploy/hostinger.sh` is run there. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Status, 28 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are live there too. We still need our profiles, logins and project details. The old website on Render has not changed.
 **Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the client reviews and the cost estimator, then the rest of Phase 8 (launch).
 
 ## 28 December 2026
 
-### New Work page and project pages (pushed, not yet on the test website)
+### Fix for "Error 500" on the test website (not yet on the test website)
+
+- We checked every public page of the test website. All pages open, but several visits at the same moment sometimes gave "Error 500"
+- Cause: every page load opened a new database connection, and the server refuses them when too many open at once
+- Fix: connections are now reused, and a refused connection is tried again for up to 2 seconds
+- Tested: all 186 automatic tests pass. On my computer, 12 page loads opened 12 new connections before and none now. Still to do: repeat the check on the test website after the update
+
+### New Work page and project pages (live on the test website)
 
 - Work page: photo header and large project cards. A click on the industry shows only its projects. Page numbers appear from the ninth project
 - Project pages: large cover, project information box, what we built, results, a link to the matching service, and previous and next project
@@ -15,21 +22,21 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 - **For the team:** the pages look unfinished without real screenshots, client names and completion dates. Please also confirm the results we show, such as "Saved 500+ lives" and "10,000+ active monthly users", or remove them
 - Tested: all 182 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px)
 
-### New Team page (pushed, not yet on the test website)
+### New Team page (live on the test website)
 
 - New layout: photo header, heading and a large card for each member, with photo, name, designation, bio and social icons
 - Everything on the cards comes from the admin panel, under Team
 - **For the team:** add your photo, designation, short bio and profile addresses there. Without a photo, the card shows your initials
 - Tested: all 180 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px)
 
-### New service pages (pushed, not yet on the test website)
+### New service pages (live on the test website)
 
 - All 13 service pages have the new layout: photo header, large photo, benefits, photos, numbers, what we do, how we work, related projects, questions and related services
 - Each service has its own large photo. The text still comes from the admin panel
 - The numbers are counted from the database
 - Tested: all 179 automatic tests pass; two service pages were checked in a browser from phone (320 px) to large screen (1920 px)
 
-### New article page and blog search (pushed, not yet on the test website)
+### New article page and blog search (live on the test website)
 
 - New layout: photo, author, category, date and reading time, the article, tags, share links and related articles
 - New column on the right: search, categories, recent posts and popular tags
@@ -39,7 +46,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 - Tested: all 178 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px), with search, tags, links and the question form
 
 
-### New Blog page (pushed, not yet on the test website)
+### New Blog page (live on the test website)
 
 - New layout: photo header, article cards with picture, category, date and reading time, and round page numbers
 - Six articles on a page, newest first. Category pages have the same look
@@ -48,7 +55,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Tested:** all 175 automated tests pass. The page was checked in Chrome from 320 to 1920 px wide, including the links and page numbers.
 
-### New logo (pushed, not yet on the test website)
+### New logo (live on the test website)
 
 - The new "AD" logo is in the header, footer, admin panel, login page, error page and emails
 - New browser icon, phone icon, link preview picture and logo for Google
@@ -57,7 +64,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Tested:** all 174 automated tests pass. The logo was checked in Chrome at phone and computer width.
 
-### New Contact page (pushed, not yet on the test website)
+### New Contact page (live on the test website)
 
 - New layout: photo header, address, phone, email and response time with icons, social icons, enquiry form in a card, and a wide map above the footer
 - The form still sends everything to the admin panel under Leads. Budget, timeline and file open with one click
@@ -66,26 +73,26 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Tested:** all 173 automated tests pass. The page was checked in Chrome from 320 to 1920 px wide, and the form was filled in and sent there.
 
-### Social icons for team members (pushed, not yet on the test website)
+### Social icons for team members (live on the test website)
 
 - Each team card on the homepage, About and Team pages shows Facebook, X, LinkedIn and YouTube icons
 - YouTube is a new field in the admin panel, under Team. GitHub, Instagram and Website icons show when their address is saved
 - **For the team:** add your profile addresses under Team. An icon opens nothing until its address is saved
 
-### New About page (pushed, not yet on the test website)
+### New About page (live on the test website)
 
 - New layout: photo header, our story, numbers, 4 working steps, what you can expect, team, and a contact section with a map and an enquiry form
 - The numbers are counted from the database
 - The technology lists moved from this page to the Services page
 - **For the team:** if we make a company video, it can go in the large photo section, where the round "See our work" badge is
 
-### New Services page (pushed, not yet on the test website)
+### New Services page (live on the test website)
 
 - New layout: photo header, all 13 services as cards, a technologies section and the projects slider
 - Technologies used in our projects are listed with the number of projects, counted from the database
 - **For the team:** check the technology lists on this page and tell us what to remove
 
-### New homepage design and brand colours (pushed, not yet on the test website)
+### New homepage design and brand colours (live on the test website)
 
 - The homepage has a new layout: rounded navy header, photo hero, about us, technologies, services slider, industries, projects slider, team, how we work, reviews, FAQ, enquiry form and latest blog posts
 - New brand colours on every public page: navy, emerald green, white and light grey. They are set in one place, at the top of `resources/css/app.css`

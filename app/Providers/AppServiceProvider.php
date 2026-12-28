@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\RetryingMySqlConnector;
 use App\Support\Seo;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -25,7 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Laravel looks for this name before it uses its own MySQL connector.
+        $this->app->bind('db.connector.mysql', RetryingMySqlConnector::class);
     }
 
     /**
