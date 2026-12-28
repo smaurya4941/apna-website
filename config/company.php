@@ -16,6 +16,8 @@ use App\Support\CompanyDetails;
 
 return CompanyDetails::withLinks([
     'name' => env('APP_NAME', 'Apna Developer'),
+    // The name drawn in the logo files. With another company name, the website shows the symbol and the name as text.
+    'logo_name' => 'Apna Developer',
     'tagline' => env('COMPANY_TAGLINE', 'Think Smart. Build Beyond.'),
     'description' => 'We design and build websites, web applications and mobile apps, and help businesses grow with SEO and digital marketing.',
 

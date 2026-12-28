@@ -14,7 +14,7 @@
             <x-admin.textarea name="bio" label="Short bio" :value="$member->bio" rows="5" maxlength="600" hint="Two or three sentences, up to 600 characters." />
         </x-admin.card>
 
-        <x-admin.card title="Profile links" text="Full addresses, starting with https://. Empty ones are not shown.">
+        <x-admin.card title="Profile links" text="Full addresses, starting with https://. Facebook, X, LinkedIn and YouTube icons always show on the website, and open the profile once its address is saved. The others show only with an address.">
             <div class="grid gap-5 sm:grid-cols-2">
                 @foreach (\App\Models\TeamMember::NETWORKS as $network => $label)
                     <x-admin.input type="url" name="social_links[{{ $network }}]" :$label :value="$member->social_links[$network] ?? null" placeholder="https://" maxlength="255" />

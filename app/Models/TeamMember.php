@@ -22,6 +22,7 @@ class TeamMember extends Model
         'linkedin' => 'LinkedIn',
         'github' => 'GitHub',
         'x' => 'X (Twitter)',
+        'youtube' => 'YouTube',
         'instagram' => 'Instagram',
         'facebook' => 'Facebook',
         'website' => 'Website',

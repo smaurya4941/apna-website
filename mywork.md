@@ -7,6 +7,30 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 ## 28 December 2026
 
+### New logo (done locally, not yet on the test website)
+
+- The new "AD" logo is in the header, footer, admin panel, login page, error page and emails
+- New browser icon, phone icon, link preview picture and logo for Google
+- On navy backgrounds, "A" and "Apna" are white so they can be seen
+- If the company name is changed in the admin panel, the symbol stays and the new name shows as text
+
+**Tested:** all 174 automated tests pass. The logo was checked in Chrome at phone and computer width.
+
+### New Contact page (done locally, not yet on the test website)
+
+- New layout: photo header, address, phone, email and response time with icons, social icons, enquiry form in a card, and a wide map above the footer
+- The form still sends everything to the admin panel under Leads. Budget, timeline and file open with one click
+- The page and the map follow the address, phone and email in Company settings
+- **For the team:** if we have fixed opening hours, tell us and we will show them
+
+**Tested:** all 173 automated tests pass. The page was checked in Chrome from 320 to 1920 px wide, and the form was filled in and sent there.
+
+### Social icons for team members (done locally, not yet on the test website)
+
+- Each team card on the homepage, About and Team pages shows Facebook, X, LinkedIn and YouTube icons
+- YouTube is a new field in the admin panel, under Team. GitHub, Instagram and Website icons show when their address is saved
+- **For the team:** add your profile addresses under Team. An icon opens nothing until its address is saved
+
 ### New About page (done locally, not yet on the test website)
 
 - New layout: photo header, our story, numbers, 4 working steps, what you can expect, team, and a contact section with a map and an enquiry form

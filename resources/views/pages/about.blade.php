@@ -8,8 +8,6 @@
     // The ring around each number closes by a quarter with every step.
     $ring = 2 * M_PI * 69;
     $place = config('company.address.locality').', '.config('company.address.country');
-    // A saved picture of the area, so no map service follows our visitors. Shown only while the address matches it.
-    $map = str_contains(config('company.address.locality'), 'Sector 62') ? 'images/about/map-sector-62-noida.webp' : null;
 @endphp
 
 @section('content')
@@ -145,14 +143,7 @@
                     <dd class="mt-2"><x-social-links circle="h-10 w-10 border-slate-300 text-dark" class="gap-1.5" /></dd>
                 </div>
             </dl>
-            @if ($map)
-                <div data-reveal class="relative mt-12 overflow-hidden rounded-panel border-[5px] border-white">
-                    <img src="{{ asset($map) }}" alt="Map of {{ $place }}" width="1000" height="390" loading="lazy" decoding="async" class="h-[250px] w-full object-cover">
-                    <span class="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full bg-dark text-accent shadow-lg" aria-hidden="true"><x-icon name="pin" class="h-6 w-6" /></span>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($place) }}" target="_blank" rel="noopener noreferrer" class="absolute left-3 top-3 rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary shadow hover:text-dark">Open in Maps</a>
-                    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="absolute bottom-0 right-0 rounded-tl-lg bg-white/90 px-2 py-0.5 text-xs text-ink hover:underline">© OpenStreetMap contributors</a>
-                </div>
-            @endif
+            <x-area-map data-reveal class="mt-12 h-[260px] rounded-panel border-[5px] border-white" />
         </div>
         <div data-reveal class="self-start rounded-panel bg-white px-5 pb-12 pt-10 sm:px-10">
             <h3 class="mb-6 text-2xl font-medium text-dark">Send us a message</h3>

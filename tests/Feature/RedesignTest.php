@@ -45,6 +45,41 @@ class RedesignTest extends TestCase
         $this->get('/about')->assertOk()->assertSee('Connaught Place')->assertDontSee('OpenStreetMap');
     }
 
+    public function test_contact_page_sections_and_map_follow_the_company_details(): void
+    {
+        $this->get('/contact?service=seo-services')->assertOk()
+            ->assertSeeInOrder(['id="contact-information"', 'Our Address', 'Contact Number', 'Email Address', 'id="enquiry"', 'map-sector-62-noida-wide.webp'], false)
+            ->assertSeeInOrder(['name="name"', 'name="email"', 'name="phone"', 'name="company"', 'name="project_type"', 'name="message"', 'name="budget"', 'name="timeline"', 'name="file"'], false)
+            ->assertSee('placeholder="Email address*"', false)
+            ->assertSee('value="SEO Services" selected', false)
+            ->assertDontSee('<details open class', false);
+
+        config(['company.address.locality' => 'Connaught Place, New Delhi']);
+
+        $this->get('/contact')->assertOk()->assertSee('Connaught Place')->assertDontSee('OpenStreetMap');
+    }
+
+    public function test_contact_page_opens_the_extra_fields_when_they_need_attention(): void
+    {
+        $this->from('/contact')->followingRedirects()->post('/contact/submit', [
+            'name' => 'Asha', 'email' => 'not-an-email', 'message' => 'Need a website', 'budget' => '₹1L+',
+        ])->assertSee('<details open class', false)->assertSee('value="₹1L+" selected', false);
+    }
+
+    public function test_logo_shows_only_with_the_name_drawn_in_it(): void
+    {
+        foreach (['logo.png', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'images/logo.svg', 'images/logo-inverse.svg', 'images/logo-mark.svg', 'images/logo-mark-inverse.svg', 'images/logo-email.png'] as $file) {
+            $this->assertFileExists(public_path($file));
+        }
+
+        config(['company.name' => config('company.logo_name')]);
+        $this->get('/')->assertOk()->assertSee('images/logo-inverse.svg', false);
+        $this->get('/login')->assertOk()->assertSee('images/logo.svg', false);
+
+        config(['company.name' => 'New Studio']);
+        $this->get('/')->assertOk()->assertSee('images/logo-mark-inverse.svg', false)->assertDontSee('images/logo-inverse.svg', false);
+    }
+
     public function test_footer_shows_social_icons_and_links_the_ones_with_an_address(): void
     {
         config(['company.social' => ['youtube' => 'https://youtube.com/@example']]);

@@ -12,17 +12,7 @@
             @if ($member->bio)
                 <p class="mt-3 leading-relaxed text-ink">{!! nl2br(e($member->bio)) !!}</p>
             @endif
-            @if ($member->social_links)
-                <ul class="-ml-2.5 mt-auto flex flex-wrap pt-4">
-                    @foreach (array_intersect_key(\App\Models\TeamMember::NETWORKS, $member->social_links) as $network => $label)
-                        <li>
-                            <a href="{{ $member->social_links[$network] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }}: {{ $label }}" class="flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:text-primary">
-                                <x-social-icon :$network class="h-5 w-5" />
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
+            <x-social-links :links="$member->social_links ?? []" :owner="$member->name" circle="h-11 w-11 border-slate-300 text-ink" class="mt-auto gap-2.5 pt-5" />
         @endunless
     </div>
 </div>

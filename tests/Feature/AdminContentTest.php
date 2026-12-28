@@ -54,11 +54,11 @@ class AdminContentTest extends TestCase
         $this->post('/admin/team', [
             'name' => 'Riya Sharma', 'bio' => 'Builds <b>apps</b>.', 'is_published' => '1',
             'photo' => UploadedFile::fake()->image('riya.jpg', 2000, 1000),
-            'social_links' => ['linkedin' => 'https://linkedin.com/in/riya', 'github' => ''],
+            'social_links' => ['linkedin' => 'https://linkedin.com/in/riya', 'youtube' => 'https://youtube.com/@riya', 'github' => ''],
         ])->assertSessionHasNoErrors()->assertRedirect('/admin/team');
 
         $member = TeamMember::firstWhere('slug', 'riya-sharma');
-        $this->assertSame(['linkedin' => 'https://linkedin.com/in/riya'], $member->social_links);
+        $this->assertSame(['linkedin' => 'https://linkedin.com/in/riya', 'youtube' => 'https://youtube.com/@riya'], $member->social_links);
         $this->assertSame(5, (int) $member->sort_order);
         Storage::disk('public')->assertExists($member->photo);
         $this->assertStringEndsWith('.webp', $member->photo);
@@ -70,6 +70,14 @@ class AdminContentTest extends TestCase
             ->assertSee('https://linkedin.com/in/riya')
             ->assertSee('/storage/'.$member->photo)
             ->assertDontSee('mt-1 font-medium text-primary', false);
+        $member->update(['sort_order' => 0]); // the homepage and About show the first four members
+        foreach (['/', '/about', '/team'] as $path) {
+            $this->get($path)
+                ->assertSee('aria-label="Riya Sharma: LinkedIn"', false)
+                ->assertSee('href="https://youtube.com/@riya"', false)
+                ->assertDontSee('aria-label="Riya Sharma: Facebook"', false) // no address: an icon, not a link
+                ->assertDontSee('Riya Sharma: GitHub');
+        }
         $this->get('/sitemap.xml')->assertSee(route('team'));
 
         // A replaced or removed photo does not stay on the server.

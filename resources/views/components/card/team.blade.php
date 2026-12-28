@@ -16,16 +16,6 @@
         @if ($member->designation)
             <p class="mt-1 text-ink">{{ $member->designation }}</p>
         @endif
-        @if ($member->social_links)
-            <ul class="mt-4 flex flex-wrap gap-1.5">
-                @foreach (array_intersect_key(\App\Models\TeamMember::NETWORKS, $member->social_links) as $network => $label)
-                    <li>
-                        <a href="{{ $member->social_links[$network] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }}: {{ $label }}" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 text-dark transition-colors hover:border-accent hover:bg-accent">
-                            <x-social-icon :$network class="h-3.5 w-3.5" />
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
+        <x-social-links :links="$member->social_links ?? []" :owner="$member->name" circle="h-11 w-11 border-slate-300 text-ink" class="mt-5 gap-2.5" />
     </div>
 </div>

@@ -20,6 +20,24 @@ About 60% white and light grey, 30% navy, 10% emerald. The values are set once, 
 
 Do not put white text on emerald `#10B981`: it is too faint to read. Buttons use navy text, and white text on deep emerald when hovered.
 
+## Logo
+
+The "AD" logo, since 28 December 2026. It is in use for now and may still change.
+
+| File in `public` | Use |
+|---|---|
+| `images/logo.svg` | White and light backgrounds: login page, error page |
+| `images/logo-inverse.svg` | Navy backgrounds: header, footer, admin menu. "A" and "Apna" are white here, because navy on navy cannot be seen |
+| `images/logo-mark.svg`, `images/logo-mark-inverse.svg` | The symbol alone |
+| `images/logo-email.png` | Emails |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser tab and phone home screen |
+| `logo.png` | Google |
+| `images/share-default.png` | Link preview picture |
+
+- The SVG files were redrawn from the two PNG files we received, so they stay sharp at every size
+- The name is part of the drawing. If the company name in Company settings is changed, the website shows the symbol with the new name as text. After a rename, replace the files and set `logo_name` in `config/company.php`
+- In Blade use `<x-application-logo />`, with `inverse` on navy
+
 ## Fonts and shapes
 
 - Ubuntu for headings, DM Sans for text
@@ -53,9 +71,22 @@ Photo header, our story, numbers, working process, photo with a round badge, wha
 - Photos are in `public/images/about`
 - Inner pages wrap their content in `eyebrow-left`: the line stands before the green label and ends in a dot
 
+## Contact page
+
+Reference: https://nayonacademy.com/html/fexo/contact.html
+
+Photo header, contact information with four icon boxes and social icons, form in an outlined card, map across the full width above the footer.
+
+- The reference form has name, email, company and message. Ours also has phone and service. Budget, timeline and file are behind "Add a budget, timeline or file", so the card stays short
+- On this page the names of the fields are inside the fields, as in the reference (`bare` on the `x-form` components). Screen readers still get a normal label
+- The reference shows opening hours. We show our response time, because we have no fixed hours
+- `x-area-map` is the saved map for the About page and, with `wide`, for this page. It hides itself when the address is no longer in Sector 62
+- The header photo is `public/images/page-contact.webp` (Unsplash)
+
 ## Notes
 
 - Numbers are counted from the database. The "+" after projects and services is part of the design
 - Sliders, counting numbers and scroll effects are in `resources/js/home.js`. They stop for visitors who ask for less motion
 - The footer always shows Facebook, X, LinkedIn and YouTube. An icon becomes a link when its address is saved in the admin panel, under Company settings
+- Team cards (homepage, About, Team page) follow the same rule. A member's addresses are saved in the admin panel, under Team
 - Photos are free Unsplash pictures in `public/images/home`. A service card uses `service-<slug>.webp`

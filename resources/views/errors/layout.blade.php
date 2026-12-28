@@ -27,8 +27,11 @@
 <body>
     <header>
         <a href="/">
-            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#10b981"/><path d="M25 21 14 32l11 11M39 21l11 11-11 11" stroke="#0b1f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            {{ config('company.name') }}
+            @if (config('company.name') === config('company.logo_name'))
+                <img src="/images/logo.svg" alt="{{ config('company.name') }}" width="233" height="36">
+            @else
+                <img src="/images/logo-mark.svg" alt="" width="58" height="36"> {{ config('company.name') }}
+            @endif
         </a>
     </header>
     <main>
