@@ -44,10 +44,7 @@ class PageController extends Controller
     {
         return view('pages.about', [
             'members' => TeamMember::published()->ordered()->take(4)->get(),
-            'projectCount' => Project::published()->count(),
-            'serviceCount' => Service::listed()->count(),
-            'industryCount' => $this->projectIndustries()->count(),
-            'technologyCount' => $this->projectTechnologies()->count(),
+            ...$this->companyNumbers(),
         ]);
     }
 
@@ -71,9 +68,10 @@ class PageController extends Controller
 
         return view('pages.services.show', [
             'service' => $service->load('category'),
-            'projects' => $service->projects()->published()->ordered()->with('industry')->take(3)->get(),
+            'projects' => $service->projects()->published()->ordered()->with(['industry', 'technologies'])->take(3)->get(),
             'relatedServices' => $service->related(),
             'faqs' => $service->faqs()->published()->ordered()->get(),
+            ...$this->companyNumbers(),
         ]);
     }
 
@@ -166,5 +164,16 @@ class PageController extends Controller
             ->with(['industry', 'technologies'])
             ->take(6)
             ->get();
+    }
+
+    /** @return array<string, int> */
+    private function companyNumbers(): array
+    {
+        return [
+            'projectCount' => Project::published()->count(),
+            'serviceCount' => Service::listed()->count(),
+            'industryCount' => $this->projectIndustries()->count(),
+            'technologyCount' => $this->projectTechnologies()->count(),
+        ];
     }
 }

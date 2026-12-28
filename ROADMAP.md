@@ -147,8 +147,9 @@ Move content out of the code and into well-structured tables. All changes are ma
 - [x] Home, Services, About, Contact
 - [x] Blog list, category and article pages
 - [ ] Work and project pages
-- [ ] Team
-- [ ] Service pages, cost estimator and client reviews
+- [x] Team
+- [x] Service pages
+- [ ] Cost estimator and client reviews
 - [ ] Put the new design on the test website
 
 **Done when:** all pages share one design and work well on a phone.

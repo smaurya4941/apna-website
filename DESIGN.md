@@ -4,7 +4,7 @@ The look of the public website, since 28 December 2026. The admin panel has its 
 
 **Reference website:** https://nayonacademy.com/html/fexo/index-2.html (Fexo, "IT Solution" homepage). We follow its layout and motion, with our own colours, text and photos. Its pictures and made-up statistics are not used.
 
-**In the new layout:** Home, Services, About, Contact, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** Work, project pages, Team, service pages, cost estimator and client reviews.
+**In the new layout:** Home, Services, the page of each service, About, Team, Contact, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** Work, project pages, cost estimator and client reviews.
 
 ## Colours
 
@@ -61,6 +61,19 @@ Photo header with the path, all services as cards (4 columns), technologies, pro
 - The menu and footer link to the first card of each service group
 - `x-page-hero` is the photo header. Use it for other inner pages when they are redesigned
 
+## Service pages
+
+Reference: https://nayonacademy.com/html/fexo/service-details.html
+
+Photo header, large photo, headline, text, benefits, quote buttons, three photos, numbers, what we do, photo with a round badge, how we work, related work, questions, related services. All services share this layout (`pages/services/show`), and the text comes from the admin panel.
+
+- The large photo is `public/images/services/<address of the service>.webp`, else `default.webp`. If the address of a service changes, rename its file too
+- The three photos depend on the service category: `Service::GALLERIES`
+- The numbers are the same as on the About page, counted from the database
+- The reference has a video button. We use the round "See our work" badge (`x-work-badge`, also on the About page). It goes to the related projects of the service, or to the Work page
+- Added, because the reference has no such parts: quote buttons, how we work, related work and related services
+- Project names are always visible here (`titled` on `x-card.project-slide`)
+
 ## About page
 
 Reference: https://nayonacademy.com/html/fexo/about.html
@@ -72,6 +85,17 @@ Photo header, our story, numbers, working process, photo with a round badge, wha
 - The map is a saved OpenStreetMap picture of Sector 62, Noida. A live Google map would be blocked by our security rules and would follow visitors, which our privacy policy would have to mention. The map hides itself when the address in Company settings is no longer in Sector 62. Keep the "© OpenStreetMap contributors" line
 - Photos are in `public/images/about`
 - Inner pages wrap their content in `eyebrow-left`: the line stands before the green label and ends in a dot
+
+## Team page
+
+Reference: https://nayonacademy.com/html/fexo/team.html
+
+Photo header, centred heading, team cards (4 columns, 2 on tablets, 1 on phones), then the footer. The old "Have a project in mind?" banner is gone, as in the reference.
+
+- `x-card.team` is the card for the homepage, About and this page. Here it has `profile`: a wider photo, the bio when there is one, and the place that links from the other pages jump to
+- In the reference a name opens a page for that person. We have no such pages, so names are not links here
+- Without a photo, the card shows the initials on navy. Designation and bio show when they are saved in the admin panel, under Team
+- The header photo is `public/images/page-team.webp` (Unsplash)
 
 ## Contact page
 

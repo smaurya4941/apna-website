@@ -26,6 +26,15 @@ class Service extends Model
         ['title' => 'Launch and support', 'text' => 'We put it live, show your team how to use it and stay available for fixes and improvements.'],
     ];
 
+    /** Photos on the service pages, by category address. */
+    private const GALLERIES = [
+        'web-development' => ['images/blog/common-website-mistakes-businesses-make.webp', 'images/blog/laravel-vs-mern-for-business-applications.webp', 'images/about/desk.webp'],
+        'mobile-apps' => ['images/blog/why-every-business-needs-a-website-in-2026.webp', 'images/blog/common-website-mistakes-businesses-make.webp', 'images/about/desk.webp'],
+        'desktop-custom-software' => ['images/blog/crm-vs-erp-explained.webp', 'images/blog/benefits-of-admin-dashboards.webp', 'images/about/desk.webp'],
+        'seo' => ['images/blog/seo-basics-for-local-businesses.webp', 'images/blog/benefits-of-admin-dashboards.webp', 'images/blog/why-fast-hosting-matters-for-seo.webp'],
+        'digital-marketing' => ['images/blog/crm-vs-erp-explained.webp', 'images/blog/seo-basics-for-local-businesses.webp', 'images/about/expect.webp'],
+    ];
+
     protected function casts(): array
     {
         return [
@@ -99,6 +108,24 @@ class Service extends Model
             ->sortBy(fn (self $service) => $service->service_category_id === $this->service_category_id ? 0 : 1)
             ->take($limit)
             ->values();
+    }
+
+    /** The wide photo on the service page: a file named after its address, or a general one. */
+    public function picture(): string
+    {
+        $file = "images/services/{$this->slug}.webp";
+
+        return is_file(public_path($file)) ? $file : 'images/services/default.webp';
+    }
+
+    /**
+     * Three photos that suit the service category.
+     *
+     * @return list<string>
+     */
+    public function gallery(): array
+    {
+        return self::GALLERIES[$this->category?->slug] ?? self::GALLERIES['desktop-custom-software'];
     }
 
     public function hasEstimate(): bool

@@ -148,6 +148,37 @@ class RedesignTest extends TestCase
         $this->assertSame(4, Lead::whereNotNull('service_id')->count());
     }
 
+    public function test_service_page_follows_the_new_layout(): void
+    {
+        $this->get('/services/laravel-development')->assertOk()
+            ->assertSeeInOrder(['images/services/laravel-development.webp', 'aria-label="Key benefits"', 'images/blog/', 'id="what-we-do"',
+                'href="#related-work"', 'id="how-we-work"', 'id="related-work"', 'id="faq"', 'id="related-services"'], false)
+            ->assertViewHas('projectCount', Project::published()->count());
+
+        foreach (Service::all() as $service) {
+            $this->assertNotSame('images/services/default.webp', $service->picture(), $service->slug);
+            array_map(fn ($photo) => $this->assertFileExists(public_path($photo)), $service->gallery());
+        }
+
+        Service::firstWhere('slug', 'seo-services')->update(['slug' => 'search-help']);
+        $this->get('/services/search-help')->assertOk()->assertSee('images/services/default.webp')->assertDontSee('href="#related-work"', false);
+    }
+
+    public function test_team_page_shows_every_member_as_a_card(): void
+    {
+        $page = $this->get('/team')->assertOk()
+            ->assertSeeInOrder(['images/page-team.webp', 'Our Team', 'Expert team', 'Meet the leadership team'], false);
+        $this->assertFileExists(public_path('images/page-team.webp'));
+
+        foreach (TeamMember::published()->get() as $member) {
+            $page->assertSee('id="'.$member->slug.'"', false)->assertSee($member->name);
+            $this->get('/')->assertSee('/team#'.$member->slug, false);
+        }
+
+        TeamMember::query()->delete();
+        $this->get('/team')->assertOk()->assertSee('Team profiles are coming soon.');
+    }
+
     public function test_failed_enquiry_keeps_the_answers_and_marks_the_field(): void
     {
         $this->from('/contact')->followingRedirects()->post('/contact/submit', [

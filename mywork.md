@@ -3,9 +3,23 @@
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
 **Status, 28 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are finished and pushed, but the test website still shows the old version until `deploy/hostinger.sh` is run there. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the Work, Team and service pages, then the rest of Phase 8 (launch).
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the Work and project pages, then the rest of Phase 8 (launch).
 
 ## 28 December 2026
+
+### New Team page (pushed, not yet on the test website)
+
+- New layout: photo header, heading and a large card for each member, with photo, name, designation, bio and social icons
+- Everything on the cards comes from the admin panel, under Team
+- **For the team:** add your photo, designation, short bio and profile addresses there. Without a photo, the card shows your initials
+- Tested: all 180 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px)
+
+### New service pages (pushed, not yet on the test website)
+
+- All 13 service pages have the new layout: photo header, large photo, benefits, photos, numbers, what we do, how we work, related projects, questions and related services
+- Each service has its own large photo. The text still comes from the admin panel
+- The numbers are counted from the database
+- Tested: all 179 automatic tests pass; two service pages were checked in a browser from phone (320 px) to large screen (1920 px)
 
 ### New article page and blog search (pushed, not yet on the test website)
 

@@ -8,23 +8,22 @@
 @endpush
 
 @section('content')
-<x-page-header title="Meet Our Team" intro="You work directly with the people who plan, build and support your project." />
+<div class="eyebrow-left">
+<x-page-hero title="Our Team" image="page-team.webp" />
 
-<section class="section bg-white" aria-label="Team members">
+<section id="team" aria-labelledby="team-title" class="py-20 lg:py-[120px]">
     <div class="container-site">
+        <x-section-title id="team-title" label="Expert team" title="Meet the leadership team" center class="mx-auto max-w-2xl" />
         @if ($members->isEmpty())
-            <p class="lead">Team profiles are coming soon.</p>
+            <p class="lead mt-6 text-center">Team profiles are coming soon.</p>
         @else
-            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                 @foreach ($members as $member)
-                    <li><x-card.member :$member /></li>
+                    <li data-reveal data-delay="{{ ($loop->index % 4) * 120 }}"><x-card.team :$member profile /></li>
                 @endforeach
             </ul>
         @endif
     </div>
 </section>
-
-<x-cta title="Have a project in mind?" text="Tell us what you need and we will suggest a clear next step.">
-    <x-button :href="route('contact')" variant="inverse">Talk to Us</x-button>
-</x-cta>
+</div>
 @endsection
