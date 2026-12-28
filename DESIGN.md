@@ -4,6 +4,8 @@ The look of the public website, since 28 December 2026. The admin panel has its 
 
 **Reference website:** https://nayonacademy.com/html/fexo/index-2.html (Fexo, "IT Solution" homepage). We follow its layout and motion, with our own colours, text and photos. Its pictures and made-up statistics are not used.
 
+**In the new layout:** Home, Services, About, Contact, Blog list and blog categories. **Still in the old layout, with the new colours:** Work, project pages, Team, single article, service pages, cost estimator and client reviews.
+
 ## Colours
 
 About 60% white and light grey, 30% navy, 10% emerald. The values are set once, at the top of `resources/css/app.css`.
@@ -101,4 +103,4 @@ Photo header, articles as cards (3 columns, 6 on a page), round page numbers. Ca
 - Sliders, counting numbers and scroll effects are in `resources/js/home.js`. They stop for visitors who ask for less motion
 - The footer always shows Facebook, X, LinkedIn and YouTube. An icon becomes a link when its address is saved in the admin panel, under Company settings
 - Team cards (homepage, About, Team page) follow the same rule. A member's addresses are saved in the admin panel, under Team
-- Photos are free Unsplash pictures in `public/images/home`. A service card uses `service-<slug>.webp`
+- Photos are free Unsplash pictures in `public/images`: `home`, `about`, `blog` and one `page-….webp` for each page header. A service card uses `service-<slug>.webp`

@@ -2,14 +2,14 @@
 
 Goal: turn the current site into a production-ready company website for our software and digital services team.
 
-Last updated: 26 December 2026
+Last updated: 28 December 2026
 
 ## How to use this file
 
 - Work through the phases in order. Finish the "Done when" line before starting the next phase.
 - Tick a box when the task is finished and checked in the browser.
 - Items marked **(team)** need information or a decision from us, not code.
-- Progress on 26 December 2026: the code for Phases 1 to 7 is finished and live on the test website. Phases 1, 2 and 7 are complete. Phases 3 to 6 still have open **(team)** items, and Phase 6 also needs Google's Rich Results Test. Next is Phase 8.
+- Progress on 28 December 2026: the code for Phases 1 to 7 is finished and live on the test website. The new design (see Phase 5), the new logo and the privacy and terms pages are pushed, but not yet on the test website. Phases 1, 2 and 7 are complete. Phases 3 to 6 still have open **(team)** items, and Phase 6 also needs Google's Rich Results Test. Next: finish the new design, then Phase 8.
 
 ## Decisions made
 
@@ -22,6 +22,8 @@ Last updated: 26 December 2026
 | Projects | They are real. Keep all six. |
 | Testimonials | Keep the sample ones for now. |
 | Theme | Light mode only. No dark mode and no switch. |
+| Design | Navy and emerald, after the Fexo template. Rules are in [DESIGN.md](DESIGN.md). |
+| Logo | The "AD" logo, for now. |
 | Database | MySQL (`apna_web_db` locally). |
 
 ## Phase 1: Clean base
@@ -140,7 +142,15 @@ Move content out of the code and into well-structured tables. All changes are ma
 - [x] Put it on the test website
 - [ ] **(team)** Send real project screenshots and blog pictures. The project covers are still stock photos
 
-**Update, 28 December 2026:** the homepage was redesigned again, with new brand colours (navy and emerald), fonts, header and footer on all public pages. This replaces the direction and homepage order above; see [DESIGN.md](DESIGN.md).
+**Update, 28 December 2026:** the homepage was redesigned again, with new brand colours (navy and emerald), fonts, header and footer on all public pages. This replaces the direction and homepage order above; see [DESIGN.md](DESIGN.md). Pages in the new layout:
+
+- [x] Home, Services, About, Contact
+- [x] Blog list and category pages
+- [ ] Single article
+- [ ] Work and project pages
+- [ ] Team
+- [ ] Service pages, cost estimator and client reviews
+- [ ] Put the new design on the test website
 
 **Done when:** all pages share one design and work well on a phone.
 
@@ -192,7 +202,7 @@ Site-wide tasks:
 - [ ] **(team)** Confirm the final company name after checking the domain, company register and trademarks
 - [ ] **(team)** Buy the domain and set up business email (`trixoiq.com` was never registered, so the old email address does not work)
 - [ ] **(team)** Choose the business structure with a CA
-- [ ] Update the name, logo and contact details in one place
+- [ ] Update the name, logo and contact details in one place (steps for the logo are in [DESIGN.md](DESIGN.md))
 - [ ] Hosting with a permanent MySQL database and file storage (the current hosting loses its data on redeploy)
 - [ ] New strong admin passwords
 - [ ] Daily backups, with one test restore
@@ -220,5 +230,6 @@ Site-wide tasks:
 | Photo, bio, designation and social links for all four members | Phase 3 |
 | Details and screenshots for the six projects, and proof for the results shown | Phase 4 |
 | A check of the new service page text, and starting prices if we want them shown | Phase 4 |
-| Email address that should receive leads | Phase 7 |
-| Final company name, domain and logo | Phase 8 |
+| Email address that should receive leads (Sachin's Gmail for now) | Phase 7 |
+| Addresses of our company pages on social media | Phase 8 |
+| Final company name and domain, and whether the new logo is final | Phase 8 |

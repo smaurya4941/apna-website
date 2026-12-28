@@ -2,12 +2,12 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status:** The code for Phases 1 to 7 of 9 is finished and live on the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** Phase 8 (launch).
+**Status, 28 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are finished and pushed, but the test website still shows the old version until `deploy/hostinger.sh` is run there. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the Work, Team and single article pages, then the rest of Phase 8 (launch).
 
 ## 28 December 2026
 
-### New Blog page (done locally, not yet on the test website)
+### New Blog page (pushed, not yet on the test website)
 
 - New layout: photo header, article cards with picture, category, date and reading time, and round page numbers
 - Six articles on a page, newest first. Category pages have the same look
@@ -17,7 +17,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Tested:** all 175 automated tests pass. The page was checked in Chrome from 320 to 1920 px wide, including the links and page numbers.
 
-### New logo (done locally, not yet on the test website)
+### New logo (pushed, not yet on the test website)
 
 - The new "AD" logo is in the header, footer, admin panel, login page, error page and emails
 - New browser icon, phone icon, link preview picture and logo for Google
@@ -26,7 +26,7 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Tested:** all 174 automated tests pass. The logo was checked in Chrome at phone and computer width.
 
-### New Contact page (done locally, not yet on the test website)
+### New Contact page (pushed, not yet on the test website)
 
 - New layout: photo header, address, phone, email and response time with icons, social icons, enquiry form in a card, and a wide map above the footer
 - The form still sends everything to the admin panel under Leads. Budget, timeline and file open with one click
@@ -35,26 +35,26 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 **Tested:** all 173 automated tests pass. The page was checked in Chrome from 320 to 1920 px wide, and the form was filled in and sent there.
 
-### Social icons for team members (done locally, not yet on the test website)
+### Social icons for team members (pushed, not yet on the test website)
 
 - Each team card on the homepage, About and Team pages shows Facebook, X, LinkedIn and YouTube icons
 - YouTube is a new field in the admin panel, under Team. GitHub, Instagram and Website icons show when their address is saved
 - **For the team:** add your profile addresses under Team. An icon opens nothing until its address is saved
 
-### New About page (done locally, not yet on the test website)
+### New About page (pushed, not yet on the test website)
 
 - New layout: photo header, our story, numbers, 4 working steps, what you can expect, team, and a contact section with a map and an enquiry form
 - The numbers are counted from the database
 - The technology lists moved from this page to the Services page
 - **For the team:** if we make a company video, it can go in the large photo section, where the round "See our work" badge is
 
-### New Services page (done locally, not yet on the test website)
+### New Services page (pushed, not yet on the test website)
 
 - New layout: photo header, all 13 services as cards, a technologies section and the projects slider
 - Technologies used in our projects are listed with the number of projects, counted from the database
 - **For the team:** check the technology lists on this page and tell us what to remove
 
-### New homepage design and brand colours (done locally, not yet on the test website)
+### New homepage design and brand colours (pushed, not yet on the test website)
 
 - The homepage has a new layout: rounded navy header, photo hero, about us, technologies, services slider, industries, projects slider, team, how we work, reviews, FAQ, enquiry form and latest blog posts
 - New brand colours on every public page: navy, emerald green, white and light grey. They are set in one place, at the top of `resources/css/app.css`
@@ -267,6 +267,9 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 - **Project results:** confirm the numbers shown on the website, or remove them
 - **Services:** read the new service pages and correct anything that does not match how we work. Send starting prices if we want them in the estimator
 - **Blog:** read the ten rewritten posts, above all the prices
+- **Social media:** the addresses of our company pages on Facebook, X, LinkedIn and YouTube. They are added under Company settings
+- **Contact page:** our opening hours, if we have fixed ones
+- **Logo:** tell us if the new "AD" logo is final. We use it for now
 - **Together:** the final company name, and who should get the alerts about new enquiries. They go to Sachin's Gmail for now and can be changed under Company settings
 
 ## Setup and rules for the code
