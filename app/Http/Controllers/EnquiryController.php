@@ -34,7 +34,7 @@ class EnquiryController extends Controller
     private function isRepeat(EnquiryRequest $request): bool
     {
         return ! $request->hasFile('file') && Lead::where('email', $request->validated('email'))
-            ->where('message', $request->validated('message'))
+            ->where('message', $request->fullMessage())
             ->where('project_type', $request->validated('project_type'))
             ->where('created_at', '>=', now()->subMinutes(10))
             ->exists();
@@ -51,7 +51,8 @@ class EnquiryController extends Controller
 
                 $lead = new Lead([
                     ...$request->session()->get(RememberLeadOrigin::SESSION_KEY, []),
-                    ...$request->safe()->except('file'),
+                    ...$request->safe()->except('file', 'article'),
+                    'message' => $request->fullMessage(),
                     'service_id' => $service ? Service::where('title', $service)->value('id') : null,
                     'status' => 'New',
                     'priority' => 'Medium',

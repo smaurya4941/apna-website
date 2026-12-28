@@ -199,6 +199,53 @@ class RedesignTest extends TestCase
         }
     }
 
+    public function test_article_page_shows_sidebar_related_posts_and_share_links(): void
+    {
+        $post = BlogPost::with('category')->firstWhere('slug', 'laravel-vs-mern-for-business-applications');
+        $related = BlogPost::where('blog_category_id', $post->blog_category_id)->whereKeyNot($post->id)->firstOrFail();
+        $this->assertContains('Laravel', $post->topics());
+
+        $page = $this->get("/blog/{$post->slug}")->assertOk()
+            ->assertSeeInOrder(['Blog Details', '<h1', 'class="article"', 'Tag:', 'Share:', 'id="related-title"', 'id="ask"', 'id="blog-search"', 'id="categories-title"', 'id="recent-title"', 'id="topics-title"'], false)
+            ->assertSee('https://wa.me/?text=', false)
+            ->assertSee(route('blog.index', ['search' => 'Laravel']), false);
+        $this->assertSame(1, substr_count($page->getContent(), '"'.route('blog.show', $related->slug).'"'));
+
+        BlogPost::whereKeyNot($post->id)->update(['status' => 'Draft']);
+        $this->get("/blog/{$post->slug}")->assertOk()->assertDontSee('id="related-title"', false)->assertDontSee('id="recent-title"', false);
+    }
+
+    public function test_blog_search_finds_words_and_ignores_html(): void
+    {
+        $category = BlogCategory::create(['name' => 'Many', 'slug' => 'many']);
+        foreach (range(1, 8) as $number) {
+            BlogPost::create(['title' => "Zebra {$number}", 'slug' => "zebra-{$number}", 'blog_category_id' => $category->id,
+                'content' => '<p class="quokka">Rapidly striped</p>', 'status' => $number === 8 ? 'Draft' : 'Published', 'published_at' => now()]);
+        }
+
+        $this->get('/blog?search=ZEBRA+striped')->assertOk()->assertSee('7 articles found')->assertSee('noindex, follow', false)->assertSee('search=ZEBRA%20striped&amp;page=2', false);
+        $this->get('/blog?search=zebra&page=2')->assertOk()->assertSee('Page 2 of 2');
+        $this->get('/blog?search=quokka')->assertOk()->assertSee('No articles found');
+        $this->get('/blog?search='.urlencode('<script>%_(['))->assertOk()->assertSee('No articles found')->assertDontSee('<script>%', false);
+        foreach (['/blog?search[]=a', '/blog?search=', '/blog?search=%20'] as $path) {
+            $this->get($path)->assertOk()->assertSee('Our Blog')->assertDontSee('noindex');
+        }
+    }
+
+    public function test_question_from_an_article_reaches_the_team(): void
+    {
+        $post = BlogPost::published()->firstOrFail();
+        $data = ['name' => 'Asha', 'email' => 'asha@example.com', 'message' => 'Which one for a shop?', 'article' => $post->slug];
+
+        foreach (range(1, 2) as $time) {
+            $this->from("/blog/{$post->slug}")->followingRedirects()->post('/contact/submit', $data)->assertOk()->assertSee('Your message has been received');
+        }
+        $this->assertSame("Which one for a shop?\n\nSent from the article: {$post->title}", Lead::sole()->message);
+
+        $this->post('/contact/submit', [...$data, 'article' => 'no-such-post'])->assertSessionHasNoErrors();
+        $this->assertSame('Which one for a shop?', Lead::latest('id')->first()->message);
+    }
+
     public function test_blog_lists_every_post_once_across_pages(): void
     {
         $category = BlogCategory::create(['name' => 'Many', 'slug' => 'many']);

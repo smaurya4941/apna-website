@@ -3,9 +3,19 @@
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
 **Status, 28 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are finished and pushed, but the test website still shows the old version until `deploy/hostinger.sh` is run there. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the Work, Team and single article pages, then the rest of Phase 8 (launch).
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the Work, Team and service pages, then the rest of Phase 8 (launch).
 
 ## 28 December 2026
+
+### New article page and blog search (pushed, not yet on the test website)
+
+- New layout: photo, author, category, date and reading time, the article, tags, share links and related articles
+- New column on the right: search, categories, recent posts and popular tags
+- Visitors can search the blog
+- Readers can ask a question under an article. It arrives under Leads, with the title of the article. Nothing is published
+- We have no comments on the blog, so the page shows related articles in that place
+- Tested: all 178 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px), with search, tags, links and the question form
+
 
 ### New Blog page (pushed, not yet on the test website)
 
@@ -13,7 +23,6 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 - Six articles on a page, newest first. Category pages have the same look
 - Each of our ten articles has a fitting photo. A picture added in the admin panel replaces it
 - The homepage shows the same photos for its latest articles
-- **For the team:** the single article page still has the old layout, with the new cards under "Read next"
 
 **Tested:** all 175 automated tests pass. The page was checked in Chrome from 320 to 1920 px wide, including the links and page numbers.
 

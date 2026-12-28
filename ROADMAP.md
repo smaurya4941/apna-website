@@ -145,8 +145,7 @@ Move content out of the code and into well-structured tables. All changes are ma
 **Update, 28 December 2026:** the homepage was redesigned again, with new brand colours (navy and emerald), fonts, header and footer on all public pages. This replaces the direction and homepage order above; see [DESIGN.md](DESIGN.md). Pages in the new layout:
 
 - [x] Home, Services, About, Contact
-- [x] Blog list and category pages
-- [ ] Single article
+- [x] Blog list, category and article pages
 - [ ] Work and project pages
 - [ ] Team
 - [ ] Service pages, cost estimator and client reviews

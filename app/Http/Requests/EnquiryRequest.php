@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\BlogPost;
 use App\Support\FormGuard;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,8 +23,19 @@ class EnquiryRequest extends FormRequest
             'budget' => ['nullable', 'string', 'max:50'],
             'timeline' => ['nullable', 'string', 'max:50'],
             'message' => ['required', 'string', 'max:5000'],
+            // Address of the blog post the question was sent from.
+            'article' => ['nullable', 'string', 'max:255'],
             'file' => ['nullable', 'file', 'mimes:pdf,docx,doc,png,jpg,jpeg', 'extensions:pdf,docx,doc,png,jpg,jpeg', 'max:10240'],
         ];
+    }
+
+    /** The message for the team, with the blog post it was sent from. */
+    public function fullMessage(): string
+    {
+        $slug = $this->validated('article');
+        $title = $slug ? BlogPost::published()->where('slug', $slug)->value('title') : null;
+
+        return $this->validated('message').($title ? "\n\nSent from the article: {$title}" : '');
     }
 
     public function spamReason(): ?string

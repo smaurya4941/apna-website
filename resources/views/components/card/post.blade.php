@@ -3,7 +3,7 @@
 
 <div class="group relative flex h-full flex-col rounded-panel bg-white shadow-[0_4px_64px_rgba(11,31,58,0.09)]">
     <div class="aspect-[376/315] shrink-0 overflow-hidden rounded-panel bg-soft">
-        <x-image :path="$post->picture()" sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw" width="900" height="754" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <x-image :path="$post->picture()" sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw" width="1200" height="1005" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
     </div>
     <div class="flex flex-1 flex-col px-5 pb-[30px] pt-7">
         <p class="flex flex-wrap items-center gap-x-5 gap-y-1 text-ink">

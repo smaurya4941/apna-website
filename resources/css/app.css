@@ -264,11 +264,30 @@ html.site {
     }
 
     .article blockquote {
-        @apply border-l-4 border-slate-300 pl-5 text-ink;
+        @apply rounded-[20px] bg-soft px-5 pb-6 pt-7 text-ink sm:px-[30px];
+    }
+
+    /* The name under a quote: <cite>Name</cite> at its end. */
+    .article blockquote cite {
+        @apply mt-3 flex items-center gap-4 font-heading font-medium not-italic text-primary;
+    }
+
+    .article blockquote cite::before {
+        content: '';
+        @apply h-0.5 w-[50px] shrink-0 bg-accent;
+    }
+
+    /* Two or more pictures in one paragraph stand side by side. */
+    .article p:has(> img + img) {
+        @apply grid gap-6 sm:grid-cols-2;
+    }
+
+    .article p:has(> img + img) img {
+        @apply aspect-[375/262] h-full w-full object-cover;
     }
 
     .article img {
-        @apply h-auto max-w-full rounded-xl;
+        @apply h-auto max-w-full rounded-panel;
     }
 
     .article code {

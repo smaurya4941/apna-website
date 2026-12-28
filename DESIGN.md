@@ -4,7 +4,7 @@ The look of the public website, since 28 December 2026. The admin panel has its 
 
 **Reference website:** https://nayonacademy.com/html/fexo/index-2.html (Fexo, "IT Solution" homepage). We follow its layout and motion, with our own colours, text and photos. Its pictures and made-up statistics are not used.
 
-**In the new layout:** Home, Services, About, Contact, Blog list and blog categories. **Still in the old layout, with the new colours:** Work, project pages, Team, single article, service pages, cost estimator and client reviews.
+**In the new layout:** Home, Services, About, Contact, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** Work, project pages, Team, service pages, cost estimator and client reviews.
 
 ## Colours
 
@@ -96,6 +96,20 @@ Photo header, articles as cards (3 columns, 6 on a page), round page numbers. Ca
 - The picture of a card comes from the admin panel. Without one, the card uses `public/images/blog/<address of the post>.webp`, else one of two general photos. If the address of a post changes, rename its file too
 - Page numbers are in `partials/pagination`, also used by the client reviews page
 - The header photo is `public/images/page-blog.webp`. All photos are from Unsplash
+
+## Article page
+
+Reference: https://nayonacademy.com/html/fexo/blog-details.html
+
+Photo header, then two columns. Left: picture, author line, title, text, tags and share links, related articles, question form. Right: search, categories, recent posts, popular tags. On a phone the right column comes last.
+
+- The header says "Blog Details" as in the reference, but the main heading (H1) is the title of the article, for Google
+- The reference has comments. We have none in the database, so related articles of the same category use that place and look
+- "Leave a Reply" became "Ask Us a Question". It is not published: it arrives under Leads and by email, with the title of the article
+- Tags are not typed in. `BlogPost::TOPICS` is a list of words, and an article gets a tag when it uses the word at least twice. A tag opens a search for the word. Add new words to that list
+- Search looks at the title, category, summary and text. Result pages stay out of Google
+- Share links are plain links, without code from the social networks
+- In the text of an article, two pictures in one paragraph stand side by side, and `<cite>Name</cite>` at the end of a quote shows the name with a green line
 
 ## Notes
 
