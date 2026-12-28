@@ -9,21 +9,23 @@
 @endif
 
 @section('content')
-<x-page-header :title="$category->name" :intro="$category->description" :crumbs="['Home' => route('home'), 'Blog' => route('blog.index')]">
-    @include('pages.blog.categories', ['current' => $category])
-</x-page-header>
+<x-page-hero :title="$category->name" image="page-blog.webp" :crumbs="['Home' => route('home'), 'Blog' => route('blog.index')]" />
 
-<section class="section bg-white" aria-label="Articles">
+<section class="py-20 lg:py-[120px]" aria-label="Articles">
     <div class="container-site">
+        @if ($category->description)
+            <p class="lead mx-auto mb-12 max-w-2xl text-center">{{ $category->description }}</p>
+        @endif
         @if ($posts->isEmpty())
-            <p class="lead">There are no articles in this category yet. <a href="{{ route('blog.index') }}" class="text-link">See all posts</a></p>
+            <p class="lead text-center">There are no articles in this category yet. <a href="{{ route('blog.index') }}" class="text-link">See all posts</a></p>
         @else
-            <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <ul class="grid gap-x-6 gap-y-[30px] sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($posts as $post)
-                    <li><x-card.post :$post /></li>
+                    <li data-reveal data-delay="{{ $loop->index % 3 * 120 }}"><x-card.post :$post /></li>
                 @endforeach
             </ul>
             {{ $posts->links('partials.pagination') }}
+            <p class="mt-12 text-center"><x-button :href="route('blog.index')" variant="secondary">See all posts</x-button></p>
         @endif
     </div>
 </section>

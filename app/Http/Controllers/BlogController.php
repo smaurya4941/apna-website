@@ -7,42 +7,36 @@ use App\Models\BlogPost;
 
 class BlogController extends Controller
 {
+    /** Posts on one page: two rows of three cards. */
+    private const PER_PAGE = 6;
+
     public function index()
     {
-        $featuredPost = BlogPost::with('category', 'author')
+        $posts = BlogPost::with('category')
             ->published()
             ->latest('published_at')
-            ->first();
+            ->latest('id')
+            ->paginate(self::PER_PAGE);
+        abort_if($posts->currentPage() > 1 && $posts->isEmpty(), 404);
 
-        $latestPosts = BlogPost::with('category', 'author')
-            ->published()
-            ->when($featuredPost, function ($query, $featuredPost) {
-                return $query->where('id', '!=', $featuredPost->id);
-            })
-            ->latest('published_at')
-            ->paginate(9);
-        abort_if($latestPosts->currentPage() > 1 && $latestPosts->isEmpty(), 404);
-
-        $popularCategories = $this->popularCategories();
-
-        return view('pages.blog.index', compact('featuredPost', 'latestPosts', 'popularCategories'));
+        return view('pages.blog.index', compact('posts'));
     }
 
     public function category($slug)
     {
         $category = BlogCategory::where('slug', $slug)->firstOrFail();
 
-        $posts = BlogPost::with('category', 'author')
+        $posts = BlogPost::with('category')
             ->where('blog_category_id', $category->id)
             ->published()
             ->latest('published_at')
-            ->paginate(9);
+            ->latest('id')
+            ->paginate(self::PER_PAGE);
         abort_if($posts->currentPage() > 1 && $posts->isEmpty(), 404);
 
         return view('pages.blog.category', [
             'category' => $category,
             'posts' => $posts,
-            'popularCategories' => $this->popularCategories(),
         ]);
     }
 
@@ -62,16 +56,5 @@ class BlogController extends Controller
             ->get();
 
         return view('pages.blog.show', compact('post', 'relatedPosts'));
-    }
-
-    private function popularCategories()
-    {
-        $published = fn ($query) => $query->published();
-
-        return BlogCategory::whereHas('posts', $published)
-            ->withCount(['posts' => $published])
-            ->orderByDesc('posts_count')
-            ->take(5)
-            ->get();
     }
 }

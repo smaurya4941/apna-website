@@ -6,8 +6,7 @@
             @foreach ($posts as $post)
                 <li data-reveal data-delay="{{ $loop->index * 150 }}" class="flex flex-col items-start">
                     <a href="{{ route('blog.show', $post->slug) }}" tabindex="-1" aria-hidden="true" class="group block aspect-[576/400] w-full overflow-hidden rounded-panel bg-soft">
-                        {{-- Posts without a picture get one of ours. --}}
-                        <x-image :path="$post->featured_image ?: 'images/home/article-'.($loop->index % 2 + 1).'.webp'" sizes="(min-width: 768px) 600px, 100vw" width="1000" height="694" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <x-image :path="$post->picture()" sizes="(min-width: 768px) 600px, 100vw" width="1000" height="694" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     </a>
                     <p class="mt-5 flex flex-wrap items-center gap-x-4 text-ink">
                         @if ($post->category)

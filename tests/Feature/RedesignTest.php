@@ -180,6 +180,25 @@ class RedesignTest extends TestCase
         $this->get('/')->assertDontSee($testimonial->client_name);
     }
 
+    public function test_blog_cards_show_picture_category_and_reading_time(): void
+    {
+        $post = BlogPost::with('category')->firstWhere('slug', 'crm-vs-erp-explained');
+        $post->update(['published_at' => now(), 'content' => '<p>'.str_repeat('word ', 399).'end</p><p>one more</p>']);
+
+        $this->assertSame(3, $post->readingMinutes());
+        $this->get('/blog')->assertOk()
+            ->assertSee('images/blog/crm-vs-erp-explained.webp', false)
+            ->assertSee(route('blog.category', $post->category->slug), false)
+            ->assertSee('3 min read');
+
+        $post->update(['featured_image' => 'https://example.com/own.jpg']);
+        $this->get('/blog')->assertSee('https://example.com/own.jpg', false)->assertDontSee('images/blog/crm-vs-erp-explained.webp', false);
+
+        foreach (glob(public_path('images/blog/*.webp')) as $file) {
+            $this->assertTrue(BlogPost::where('slug', basename($file, '.webp'))->exists(), $file);
+        }
+    }
+
     public function test_blog_lists_every_post_once_across_pages(): void
     {
         $category = BlogCategory::create(['name' => 'Many', 'slug' => 'many']);
@@ -196,6 +215,13 @@ class RedesignTest extends TestCase
         foreach (range(1, 12) as $number) {
             $link = '"'.route('blog.show', "post-{$number}").'"';
             $this->assertSame(1, substr_count($first->getContent().$second->getContent(), $link), "Post {$number}");
+        }
+
+        // The same on the main list, where the posts of all categories come together.
+        $pages = (int) ceil(BlogPost::published()->count() / 6);
+        $list = collect(range(1, $pages))->map(fn ($page) => $this->get("/blog?page={$page}")->assertOk()->getContent())->implode('');
+        foreach (BlogPost::published()->pluck('slug') as $slug) {
+            $this->assertSame(1, substr_count($list, '"'.route('blog.show', $slug).'"'), $slug);
         }
 
         $this->get('/blog/category/nothing-here')->assertOk()->assertSee('no articles in this category');

@@ -26,7 +26,7 @@
                 <x-admin.select name="blog_category_id" label="Category" :value="$post->blog_category_id" :options="$categories" placeholder="Choose a category" required />
             </x-admin.card>
             <x-admin.card title="Main picture">
-                <x-admin.image name="featured_image" label="Picture" :url="\App\Support\Media::url($post->featured_image)" />
+                <x-admin.image name="featured_image" label="Picture" :url="\App\Support\Media::url($post->featured_image)" hint="Without a picture, the blog list shows a standard photo." />
                 @if ($post->featured_image)
                     <x-admin.toggle name="remove_featured_image" label="Remove the current picture" />
                 @endif

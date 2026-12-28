@@ -83,6 +83,18 @@ Photo header, contact information with four icon boxes and social icons, form in
 - `x-area-map` is the saved map for the About page and, with `wide`, for this page. It hides itself when the address is no longer in Sector 62
 - The header photo is `public/images/page-contact.webp` (Unsplash)
 
+## Blog page
+
+Reference: https://nayonacademy.com/html/fexo/blog-grid.html
+
+Photo header, articles as cards (3 columns, 6 on a page), round page numbers. Category pages use the same layout and add the category description.
+
+- The reference shows the number of comments. We have no comments, so the card shows the reading time, counted from the text
+- The category on a card opens the category page. The old row of category buttons is gone, as in the reference
+- The picture of a card comes from the admin panel. Without one, the card uses `public/images/blog/<address of the post>.webp`, else one of two general photos. If the address of a post changes, rename its file too
+- Page numbers are in `partials/pagination`, also used by the client reviews page
+- The header photo is `public/images/page-blog.webp`. All photos are from Unsplash
+
 ## Notes
 
 - Numbers are counted from the database. The "+" after projects and services is part of the design

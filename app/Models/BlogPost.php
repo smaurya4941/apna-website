@@ -50,6 +50,23 @@ class BlogPost extends Model
         return $this->meta_description ?: ($this->excerpt ?: Str::limit(Str::squish(strip_tags($this->content)), 150));
     }
 
+    /** The post's own picture, or one of ours: named after the post, else one of two general ones. */
+    public function picture(): string
+    {
+        $ours = "images/blog/{$this->slug}.webp";
+
+        return $this->featured_image ?: (is_file(public_path($ours)) ? $ours : 'images/home/article-'.(2 - $this->id % 2).'.webp');
+    }
+
+    /** Time to read the post, at about 200 words a minute. */
+    public function readingMinutes(): int
+    {
+        // Tags become spaces, so the last word of a paragraph does not join the next one.
+        $words = preg_split('/\s+/u', trim(html_entity_decode(strip_tags(str_replace('<', ' <', $this->content)))), -1, PREG_SPLIT_NO_EMPTY);
+
+        return max(1, (int) ceil(count($words ?: []) / 200));
+    }
+
     /** Editors write HTML, so it is cleaned before it reaches a browser. */
     protected function safeContent(): Attribute
     {

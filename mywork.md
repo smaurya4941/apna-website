@@ -7,6 +7,16 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 ## 28 December 2026
 
+### New Blog page (done locally, not yet on the test website)
+
+- New layout: photo header, article cards with picture, category, date and reading time, and round page numbers
+- Six articles on a page, newest first. Category pages have the same look
+- Each of our ten articles has a fitting photo. A picture added in the admin panel replaces it
+- The homepage shows the same photos for its latest articles
+- **For the team:** the single article page still has the old layout, with the new cards under "Read next"
+
+**Tested:** all 175 automated tests pass. The page was checked in Chrome from 320 to 1920 px wide, including the links and page numbers.
+
 ### New logo (done locally, not yet on the test website)
 
 - The new "AD" logo is in the header, footer, admin panel, login page, error page and emails
