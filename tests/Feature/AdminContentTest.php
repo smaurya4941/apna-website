@@ -220,7 +220,7 @@ class AdminContentTest extends TestCase
         $this->assertCount(2, $project->images);
 
         $this->get('/portfolio/clinic-app')->assertOk()
-            ->assertSeeInOrder(['Clinic App', 'Long queues.', 'Online booking.', 'Screenshots', 'City Clinic', 'November 2026', 'https://clinic.example.com']);
+            ->assertSeeInOrder(['Clinic App', 'Long queues.', '/storage/'.$project->images[0]->path, 'November 2026', 'City Clinic', 'https://clinic.example.com', 'Online booking.', 'Booking', 'Shorter queues']);
         $this->get('/portfolio')->assertSee('Healthcare');
 
         [$first, $second] = $project->images->all();

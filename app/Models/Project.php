@@ -41,6 +41,14 @@ class Project extends Model
         return Attribute::get(fn () => Media::url($this->cover_image));
     }
 
+    /** The cover for the wide photo on the project page. Unsplash links ask for a small picture, so request a larger one. */
+    public function largeCover(): ?string
+    {
+        return str_starts_with((string) $this->cover_image, 'https://images.unsplash.com/')
+            ? preg_replace('/([?&]w=)\d+/', '${1}1400', $this->cover_image)
+            : $this->cover_image;
+    }
+
     public function industry(): BelongsTo
     {
         return $this->belongsTo(Industry::class);

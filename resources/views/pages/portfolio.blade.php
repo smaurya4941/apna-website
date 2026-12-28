@@ -1,32 +1,37 @@
 @extends('layouts.app')
+@use('App\Support\Seo')
 
-@section('title', 'Our Work')
-@section('meta_description', 'See projects by ' . config('company.name') . ': school management, inventory, attendance, healthcare, AI and e-commerce systems.')
+@section('title', Seo::paged($industry ? $industry->name.' Projects' : 'Our Work', $projects))
+@section('meta_description', Seo::paged('See projects by '.config('company.name').': school management, inventory, attendance, healthcare, AI and e-commerce systems.', $projects))
+@section('canonical', Seo::canonical($projects))
+@if ($industry)
+    @section('robots', 'noindex, follow')
+@endif
 
 @section('content')
-<x-page-header title="Real projects, real solutions" intro="Websites, platforms and systems built to solve real business problems." />
+@if ($industry)
+    <x-page-hero :title="$industry->name.' Projects'" image="page-work.webp" :current="$industry->name" :crumbs="['Home' => route('home'), 'Work' => route('portfolio')]" />
+@else
+    <x-page-hero title="Our Work" image="page-work.webp" current="Work" />
+@endif
 
-<section class="section bg-white" aria-label="Projects" x-data="{ filter: 'all' }">
-    <div class="container-site">
-        @if ($industries->count() > 1)
-            <div role="group" aria-label="Filter by industry" class="mb-10 flex flex-wrap gap-2.5">
-                @foreach (['all' => 'All projects'] + $industries->pluck('name', 'slug')->all() as $key => $label)
-                    <button type="button" @click="filter = @js($key)" aria-pressed="{{ $key === 'all' ? 'true' : 'false' }}" :aria-pressed="(filter === @js($key)).toString()"
-                            class="btn btn-sm border-slate-300 bg-white text-dark hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white">{{ $label }}</button>
-                @endforeach
-            </div>
+<section id="projects" aria-labelledby="projects-title" class="py-20 lg:py-[120px]">
+    <div class="mx-auto w-full max-w-[1720px] px-5 lg:px-10">
+        <h2 id="projects-title" class="sr-only">Projects</h2>
+        @if ($industry)
+            <p class="mb-12 text-center"><x-button :href="route('portfolio')" variant="secondary">All Projects <x-icon name="arrow-right" class="btn-arrow" /></x-button></p>
         @endif
-
-        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            @foreach ($projects as $project)
-                <li x-show="filter === 'all' || filter === @js($project->industry?->slug)"><x-card.project :$project heading="h2" /></li>
-            @endforeach
-        </ul>
+        @if ($projects->isEmpty())
+            <p class="lead text-center">Our projects are coming soon.</p>
+        @else
+            {{-- Flex, so that a short last row stands in the middle. --}}
+            <ul class="flex flex-wrap justify-center gap-x-6 gap-y-[30px]">
+                @foreach ($projects as $project)
+                    <li data-reveal data-delay="{{ $loop->index % 4 * 120 }}" class="w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]"><x-card.project-panel :$project /></li>
+                @endforeach
+            </ul>
+            {{ $projects->links('partials.pagination') }}
+        @endif
     </div>
 </section>
-
-<x-cta title="Have a similar project in mind?" text="Tell us how you work today and we will suggest a solution that fits.">
-    <x-button :href="route('contact')" variant="inverse">Talk to Us</x-button>
-    <x-button :href="route('estimator')" variant="outline-inverse">Estimate the Cost</x-button>
-</x-cta>
 @endsection

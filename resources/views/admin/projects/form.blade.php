@@ -10,7 +10,7 @@
             <x-admin.input name="title" label="Title" :value="$project->title" required maxlength="150" />
             <x-admin.input name="slug" label="Page address" :value="$project->slug" maxlength="150" :hint="url('/portfolio').'/… Leave empty to make it from the title. After a change, the old address redirects to the new one.'" />
             <x-admin.textarea name="summary" label="Summary" :value="$project->summary" rows="3" required maxlength="500" />
-            <x-admin.input name="industry" label="Industry" :value="$project->industry?->name" list="industry-options" maxlength="60" autocomplete="off" hint="Choose one or type a new one. Visitors can filter projects by it." />
+            <x-admin.input name="industry" label="Industry" :value="$project->industry?->name" list="industry-options" maxlength="60" autocomplete="off" hint="Choose one or type a new one. On the Work page, it opens the list of its projects." />
             <datalist id="industry-options">
                 @foreach ($industries as $industry)
                     <option value="{{ $industry }}"></option>

@@ -179,6 +179,45 @@ class RedesignTest extends TestCase
         $this->get('/team')->assertOk()->assertSee('Team profiles are coming soon.');
     }
 
+    public function test_work_page_lists_projects_by_page_and_industry(): void
+    {
+        $page = $this->get('/portfolio')->assertOk()->assertSee('images/page-work.webp')->assertDontSee('noindex')
+            ->assertSee('/portfolio?industry=healthcare', false);
+        foreach (Project::published()->get() as $project) {
+            $page->assertSee(route('portfolio.details', $project));
+        }
+
+        $this->get('/portfolio?industry=healthcare')->assertOk()
+            ->assertSee('Healthcare Projects')->assertSee('Blood Donation Matcher')->assertDontSee('AI Resume Builder')->assertSee('noindex, follow');
+        foreach (['?industry=unknown', '?industry[]=healthcare', '?page=2'] as $query) {
+            $this->get('/portfolio'.$query)->assertNotFound();
+        }
+
+        foreach (range(1, 4) as $number) {
+            Project::create(['title' => "Extra {$number}", 'slug' => "extra-{$number}", 'summary' => 'Text', 'sort_order' => 90 + $number, 'industry_id' => Project::first()->industry_id]);
+        }
+        $this->get('/portfolio')->assertSee('Page 1 of 2')->assertDontSee('Extra 3');
+        $this->get('/portfolio?page=2')->assertOk()->assertSee('Extra 3')->assertSee('Extra 4')->assertDontSee('Extra 2');
+    }
+
+    public function test_project_page_shows_its_information_and_neighbours(): void
+    {
+        [$first, $second] = Project::published()->ordered()->get()->all();
+        $last = Project::published()->ordered()->get()->last();
+
+        $this->get(route('portfolio.details', $first))->assertOk()
+            ->assertSeeInOrder(['Project Details', '<h1', $first->title, 'The problem', 'Project Information', 'Category:', $first->industry->name,
+                'What we built', 'The results of our project', 'Need something similar?', '/contact?service=school-management-software', 'More projects'], false)
+            ->assertSeeInOrder([route('portfolio.details', $last).'" rel="prev"', route('portfolio.details', $second).'" rel="next"'], false)
+            ->assertSee('w=1400', false);
+
+        Project::whereKeyNot([$first->id, $second->id])->delete();
+        $this->get(route('portfolio.details', $second))->assertSee('rel="next"', false)->assertDontSee('rel="prev"', false);
+        $second->delete();
+        $first->services()->detach();
+        $this->get(route('portfolio.details', $first))->assertOk()->assertDontSee('More projects')->assertSee('images/services/default.webp');
+    }
+
     public function test_failed_enquiry_keeps_the_answers_and_marks_the_field(): void
     {
         $this->from('/contact')->followingRedirects()->post('/contact/submit', [

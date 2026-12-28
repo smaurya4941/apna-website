@@ -3,9 +3,17 @@
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
 **Status, 28 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are finished and pushed, but the test website still shows the old version until `deploy/hostinger.sh` is run there. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the Work and project pages, then the rest of Phase 8 (launch).
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the client reviews and the cost estimator, then the rest of Phase 8 (launch).
 
 ## 28 December 2026
+
+### New Work page and project pages (pushed, not yet on the test website)
+
+- Work page: photo header and large project cards. A click on the industry shows only its projects. Page numbers appear from the ninth project
+- Project pages: large cover, project information box, what we built, results, a link to the matching service, and previous and next project
+- Everything comes from the admin panel, under Projects
+- **For the team:** the pages look unfinished without real screenshots, client names and completion dates. Please also confirm the results we show, such as "Saved 500+ lives" and "10,000+ active monthly users", or remove them
+- Tested: all 182 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px)
 
 ### New Team page (pushed, not yet on the test website)
 

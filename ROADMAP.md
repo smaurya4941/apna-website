@@ -146,7 +146,7 @@ Move content out of the code and into well-structured tables. All changes are ma
 
 - [x] Home, Services, About, Contact
 - [x] Blog list, category and article pages
-- [ ] Work and project pages
+- [x] Work and project pages
 - [x] Team
 - [x] Service pages
 - [ ] Cost estimator and client reviews

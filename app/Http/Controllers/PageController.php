@@ -17,6 +17,9 @@ use Illuminate\View\View;
 
 class PageController extends Controller
 {
+    /** Projects on one page: two rows of four cards. */
+    private const PROJECTS_PER_PAGE = 8;
+
     public function home(): View
     {
         return view('home', [
@@ -75,12 +78,19 @@ class PageController extends Controller
         ]);
     }
 
-    public function portfolio(): View
+    public function portfolio(Request $request): View
     {
-        return view('pages.portfolio', [
-            'projects' => Project::published()->ordered()->with(['industry', 'technologies'])->get(),
-            'industries' => $this->projectIndustries(),
-        ]);
+        $slug = $request->query('industry');
+        $industry = $slug === null ? null : Industry::where('slug', is_string($slug) ? $slug : '')->firstOrFail();
+
+        $projects = Project::published()->ordered()
+            ->when($industry, fn ($query) => $query->whereBelongsTo($industry))
+            ->with('industry')
+            ->paginate(self::PROJECTS_PER_PAGE)
+            ->appends(array_filter(['industry' => $industry?->slug]));
+        abort_if(($industry || $projects->currentPage() > 1) && $projects->isEmpty(), 404);
+
+        return view('pages.portfolio', compact('projects', 'industry'));
     }
 
     public function portfolioDetails(Project $project): View
@@ -88,19 +98,29 @@ class PageController extends Controller
         abort_unless($project->is_published, 404);
 
         $project->load([
-            'industry', 'technologies', 'images',
+            'technologies', 'images', 'industry',
             'services' => fn ($query) => $query->published()->ordered(),
         ]);
 
-        // Projects from the same industry first, then the normal order.
-        $relatedProjects = Project::published()->ordered()
-            ->whereKeyNot($project->id)
-            ->with('industry')
-            ->get()
-            ->sortBy(fn (Project $other) => $other->industry_id === $project->industry_id ? 0 : 1)
-            ->take(3);
+        return view('pages.portfolio-details', ['project' => $project, ...$this->neighbours($project)]);
+    }
 
-        return view('pages.portfolio-details', compact('project', 'relatedProjects'));
+    /**
+     * The projects before and after this one, in the order of the Work page. The last one leads back to the first.
+     *
+     * @return array{previous: ?Project, next: ?Project}
+     */
+    private function neighbours(Project $project): array
+    {
+        $projects = Project::published()->ordered()->get(['id', 'title', 'slug', 'cover_image']);
+        $count = $projects->count();
+        $position = $projects->search(fn (Project $other) => $other->is($project));
+
+        return [
+            // With two projects, both links would open the same page.
+            'previous' => $count > 2 ? $projects[($position - 1 + $count) % $count] : null,
+            'next' => $count > 1 ? $projects[($position + 1) % $count] : null,
+        ];
     }
 
     public function estimator(Request $request): View

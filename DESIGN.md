@@ -4,7 +4,7 @@ The look of the public website, since 28 December 2026. The admin panel has its 
 
 **Reference website:** https://nayonacademy.com/html/fexo/index-2.html (Fexo, "IT Solution" homepage). We follow its layout and motion, with our own colours, text and photos. Its pictures and made-up statistics are not used.
 
-**In the new layout:** Home, Services, the page of each service, About, Team, Contact, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** Work, project pages, cost estimator and client reviews.
+**In the new layout:** Home, Services, the page of each service, About, Team, Work, project pages, Contact, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** cost estimator and client reviews.
 
 ## Colours
 
@@ -85,6 +85,29 @@ Photo header, our story, numbers, working process, photo with a round badge, wha
 - The map is a saved OpenStreetMap picture of Sector 62, Noida. A live Google map would be blocked by our security rules and would follow visitors, which our privacy policy would have to mention. The map hides itself when the address in Company settings is no longer in Sector 62. Keep the "© OpenStreetMap contributors" line
 - Photos are in `public/images/about`
 - Inner pages wrap their content in `eyebrow-left`: the line stands before the green label and ends in a dot
+
+## Work page
+
+Reference: https://nayonacademy.com/html/fexo/projects.html
+
+Photo header, project cards almost as wide as the screen (4 columns, a white panel over each photo), round page numbers, footer. The old industry buttons and the closing banner are gone, as in the reference.
+
+- The industry on a card opens the list of its projects (`/portfolio?industry=healthcare`). These lists stay out of Google
+- 8 projects on a page. Page numbers show from the ninth project. A short last row stands in the middle
+- The card is `x-card.project-panel`. The header photo is `public/images/page-work.webp` (Unsplash), also used on project pages
+
+## Project pages
+
+Reference: https://nayonacademy.com/html/fexo/project-details.html
+
+Photo header, large cover, title and text with two screenshots beside "Project Information", what we built, results, "Need something similar?" with a photo, previous and next project.
+
+- The header says "Project Details" as in the reference, but the main heading (H1) is the title of the project, for Google
+- Everything comes from the admin panel, under Projects. Empty parts are left out. The first two screenshots stand beside the information box, the others under "More screenshots"
+- The reference shows location and budget. We show services, technologies and the live website, because we do not store the other two
+- On phones the reference shows the information box above the title. We show the title first
+- The reference ends with filler text. "Need something similar?" uses the text, features and photo of the first related service, and its button opens the contact form with that service chosen
+- Previous and next follow the order in the admin panel and replace the old related projects. The last project leads to the first
 
 ## Team page
 
