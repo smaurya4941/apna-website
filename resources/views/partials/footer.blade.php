@@ -49,11 +49,15 @@
     <div class="border-t border-slate-200">
         <div class="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5 pr-24 text-sm text-slate-600">
             <p>&copy; {{ date('Y') }} {{ config('company.name') }}. All rights reserved.</p>
-            @auth
-                <a href="{{ route('dashboard') }}" class="py-1.5 hover:text-primary">Dashboard</a>
-            @else
-                <a href="{{ route('login') }}" class="py-1.5 hover:text-primary" rel="nofollow">Staff login</a>
-            @endauth
+            <div class="flex flex-wrap gap-x-6 gap-y-1">
+                <a href="{{ route('privacy') }}" class="py-1.5 hover:text-primary">Privacy policy</a>
+                <a href="{{ route('terms') }}" class="py-1.5 hover:text-primary">Terms of use</a>
+                @auth
+                    <a href="{{ route('dashboard') }}" class="py-1.5 hover:text-primary">Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" class="py-1.5 hover:text-primary" rel="nofollow">Staff login</a>
+                @endauth
+            </div>
         </div>
     </div>
 </footer>

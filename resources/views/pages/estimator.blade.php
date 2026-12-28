@@ -71,6 +71,7 @@
                             <x-form.input name="phone" label="Phone number" type="tel" autocomplete="tel" maxlength="20" />
                             <x-form.input name="company" label="Business name" autocomplete="organization" maxlength="255" />
                         </div>
+                        <x-form.privacy-note />
                         <div class="flex flex-col gap-3 sm:flex-row">
                             <x-button type="submit">Send enquiry</x-button>
                             <x-button variant="secondary" @click="restart()">Start again</x-button>

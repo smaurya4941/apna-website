@@ -39,6 +39,8 @@ class SitemapController extends Controller
                 $posts->where('blog_category_id', $category->id)->max('updated_at'),
             ]),
             ...$posts->map(fn (BlogPost $post) => [Seo::route('blog.show', $post->slug), $post->updated_at]),
+            [Seo::route('privacy')],
+            [Seo::route('terms')],
         ];
 
         return response()->view('sitemap', compact('pages'))->header('Content-Type', 'application/xml; charset=UTF-8');

@@ -53,5 +53,7 @@
         <x-form.input name="file" label="Attach a file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" help="PDF, Word, PNG or JPG, up to 10 MB" />
     @endif
 
+    <x-form.privacy-note />
+
     <x-button type="submit" class="w-full sm:w-auto" ::disabled="sending"><span x-text="sending ? 'Sending…' : 'Send enquiry'">Send enquiry</span></x-button>
 </form>

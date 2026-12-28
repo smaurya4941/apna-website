@@ -195,7 +195,8 @@ Site-wide tasks:
 - [ ] New strong admin passwords
 - [ ] Daily backups, with one test restore
 - [ ] HTTPS, error alerts and uptime monitoring
-- [ ] Privacy policy and terms pages
+- [x] Privacy policy and terms pages
+- [ ] **(team)** Read both pages, and have the CA or a lawyer check them before launch
 - [ ] Replace sample testimonials with real ones, or hide the section until we have them
 - [ ] Analytics and Google Search Console, with the sitemap submitted
 - [ ] Final check of every page, form and link

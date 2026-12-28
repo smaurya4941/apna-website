@@ -31,7 +31,7 @@ class SiteBrandingTest extends TestCase
             '/services/app-development', '/services/mern-stack-development', '/services/wordpress-development',
             '/services/ecommerce-development', '/services/desktop-application-development',
             '/services/google-meta-ads', '/services/social-media-marketing', '/portfolio', '/portfolio/school-management-system',
-            '/contact', '/project-estimator', '/testimonials', '/blog', '/login',
+            '/contact', '/project-estimator', '/testimonials', '/blog', '/privacy-policy', '/terms', '/login',
         ];
 
         return array_combine($paths, array_map(fn (string $path) => [$path], $paths));

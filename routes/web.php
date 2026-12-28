@@ -44,6 +44,9 @@ Route::middleware('lead.origin')->group(function () {
     Route::get('/contact', [PageController::class, 'contact'])->name('contact');
     Route::get('/project-estimator', [PageController::class, 'estimator'])->name('estimator');
     Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonials.index');
+
+    Route::view('/privacy-policy', 'pages.privacy')->name('privacy');
+    Route::view('/terms', 'pages.terms')->name('terms');
 });
 
 Route::post('/contact/submit', [EnquiryController::class, 'store'])->middleware('throttle:enquiries')->name('contact.submit');

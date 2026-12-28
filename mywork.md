@@ -5,6 +5,18 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 **Status:** The code for Phases 1 to 7 of 9 is finished and live on the test website. We still need our profiles, logins and project details. The old website on Render has not changed.
 **Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** Phase 8 (launch).
 
+## 28 December 2026
+
+### Phase 8: Privacy policy and terms (done, not yet on the test website)
+
+- New pages `/privacy-policy` and `/terms`, linked at the bottom of every page and listed in the sitemap
+- Every enquiry form has a short note with a link to the privacy policy
+- The name, email and phone come from Company settings
+- **For the team:** the privacy policy describes what the website does today. Update it before adding analytics, a new form field or a new cookie. The terms must agree with our FAQs, for example that the client owns the code after the final invoice
+- **To do:** we read both pages, and the CA or a lawyer checks them before launch
+
+**Tested:** all 168 automated tests pass. Both pages and the contact form were checked in Chrome at computer and phone width.
+
 ## 26 December 2026
 
 ### Documents (done)
