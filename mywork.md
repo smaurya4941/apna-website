@@ -7,21 +7,28 @@ By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](RO
 
 ## 29 December 2026
 
-### New 404, privacy and terms pages (not yet on the test website)
+### Check of the test website after the update
+
+- We opened every public page, image and style file: no errors and no broken links. The new pages are live, and the estimator gives the same result as on my computer
+- The admin panel asks for a login, and the test website is still hidden from Google
+- Hostinger sometimes shows "Checking your browser" for a few seconds. It showed this to our automatic test browser. Before launch, check in the Hostinger panel that this does not stop visitors or Google
+- Not checked yet: sending an enquiry, its emails, and the pages inside the admin panel
+
+### New 404, privacy and terms pages (live on the test website)
 
 - With these three, every public page has the new design
 - 404 page: photo header, our own "404" drawing, buttons to the homepage and contact page, and links to four popular pages
 - Privacy policy and terms: photo header, and a box with the summary and the date. The text has not changed
 - Tested: all 188 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px)
 
-### New cost estimator page (not yet on the test website)
+### New cost estimator page (live on the test website)
 
 - New layout: photo header, one question at a time in a large card with a progress bar, and a navy box with the next steps and our contact details
 - The questions and the price calculation have not changed
 - **For the team:** please check the starting prices and weeks in the admin panel, under Services. The estimate is built on them
 - Tested: all 188 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px), from the first question to the sent enquiry
 
-### New client reviews page (not yet on the test website)
+### New client reviews page (live on the test website)
 
 - New layout: photo header, review cards, a box with our projects and team, and a call to action. The homepage uses the same new cards
 - The average rating and the number of reviews appear by themselves after the first real review. Sample reviews are never counted
