@@ -4,7 +4,7 @@ The look of the public website, since 28 December 2026. The admin panel has its 
 
 **Reference website:** https://nayonacademy.com/html/fexo/index-2.html (Fexo, "IT Solution" homepage). We follow its layout and motion, with our own colours, text and photos. Its pictures and made-up statistics are not used.
 
-**In the new layout:** Home, Services, the page of each service, About, Team, Work, project pages, Contact, client reviews, cost estimator, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** 404 page, privacy policy and terms.
+**In the new layout:** Home, Services, the page of each service, About, Team, Work, project pages, Contact, client reviews, cost estimator, Blog list, blog categories, single articles, privacy policy, terms and the 404 page. All public pages follow it now.
 
 ## Colours
 
@@ -178,6 +178,21 @@ Photo header, then two columns. Left: picture, author line, title, text, tags an
 - Search looks at the title, category, summary and text. Result pages stay out of Google
 - Share links are plain links, without code from the social networks
 - In the text of an article, two pictures in one paragraph stand side by side, and `<cite>Name</cite>` at the end of a quote shows the name with a green line
+
+## Privacy policy and terms
+
+Fexo has no page like these. Photo header, a light grey box with the summary and the date, then the text in a narrow column. Both use `x-legal-page`, and the text is in `pages/privacy` and `pages/terms`. The header photo is `public/images/page-legal.webp` (Unsplash).
+
+## 404 page
+
+Reference: https://nayonacademy.com/html/fexo/404.html
+
+Photo header, a large "404", a short text and a button to the homepage.
+
+- The picture of the reference belongs to the template. We drew our own "404" with a magnifying glass as the zero
+- Added: a button to the contact page and four popular pages, so visitors find their way back
+- The header photo is `public/images/page-404.webp` (Unsplash)
+- The other error pages (such as 500 and 503) stay plain on purpose (`errors/layout`). They must open when the database or the built CSS is not available
 
 ## Notes
 

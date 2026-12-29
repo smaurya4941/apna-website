@@ -29,6 +29,7 @@ class LegalPagesTest extends TestCase
         foreach (['/privacy-policy' => 'Privacy Policy', '/terms' => 'Terms of Use'] as $path => $title) {
             $this->get($path)->assertOk()
                 ->assertSee($title)
+                ->assertSee('images/page-legal.webp', false)
                 ->assertSee('run by Example Studio')
                 ->assertSee('mailto:team@example.com', false)
                 ->assertDontSee('Apna Developer');

@@ -197,6 +197,7 @@ class SeoTest extends TestCase
     {
         $this->get('/missing-page')->assertNotFound()
             ->assertSee('We could not find that page')
+            ->assertSee('images/page-404.webp', false)
             ->assertSee('noindex, follow', false)
             ->assertDontSee('rel="canonical"', false)
             ->assertSee(route('services.index'));
