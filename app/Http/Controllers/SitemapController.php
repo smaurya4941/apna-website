@@ -32,7 +32,7 @@ class SitemapController extends Controller
             [Seo::route('about')],
             [Seo::route('contact')],
             [Seo::route('estimator')],
-            ...(Testimonial::anyReal() ? [[Seo::route('testimonials.index')]] : []),
+            ...(Testimonial::real()->exists() ? [[Seo::route('testimonials.index')]] : []),
             [Seo::route('blog.index'), $posts->max('updated_at')],
             ...$categories->map(fn (BlogCategory $category) => [
                 Seo::route('blog.category', $category->slug),

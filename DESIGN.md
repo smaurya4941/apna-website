@@ -4,7 +4,7 @@ The look of the public website, since 28 December 2026. The admin panel has its 
 
 **Reference website:** https://nayonacademy.com/html/fexo/index-2.html (Fexo, "IT Solution" homepage). We follow its layout and motion, with our own colours, text and photos. Its pictures and made-up statistics are not used.
 
-**In the new layout:** Home, Services, the page of each service, About, Team, Work, project pages, Contact, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** cost estimator and client reviews.
+**In the new layout:** Home, Services, the page of each service, About, Team, Work, project pages, Contact, client reviews, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** cost estimator, 404 page, privacy policy and terms.
 
 ## Colours
 
@@ -119,6 +119,18 @@ Photo header, centred heading, team cards (4 columns, 2 on tablets, 1 on phones)
 - In the reference a name opens a page for that person. We have no such pages, so names are not links here
 - Without a photo, the card shows the initials on navy. Designation and bio show when they are saved in the admin panel, under Team
 - The header photo is `public/images/page-team.webp` (Unsplash)
+
+## Client reviews page
+
+Reference: the reviews section of https://nayonacademy.com/html/fexo/index.html (Fexo has no page for reviews)
+
+Photo header, heading with the average rating on the right, navy box, review cards (3 columns, 12 on a page), call to action.
+
+- The reference shows invented numbers (4.9, 150 reviews, 98%). Our rating and number of reviews are counted from real, visible reviews. Without a real review, that part is hidden. Sample reviews never count (`Testimonial::real()`)
+- The navy box shows the number of projects and the team. The reference shows a retention rate and Trustpilot, which we do not have. On wide screens the box stays in view while the reviews scroll
+- The reference has a moving slider. This page shows all reviews as a grid, so they can be read in peace
+- `x-card.testimonial` is also the card on the homepage. `x-stars` draws the stars
+- The header photo is `public/images/page-reviews.webp` (Unsplash)
 
 ## Contact page
 

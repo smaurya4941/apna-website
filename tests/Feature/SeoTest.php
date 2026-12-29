@@ -188,7 +188,7 @@ class SeoTest extends TestCase
         $this->assertSame(['Person', 'Asha "A" </script>'], [$article['author']['@type'], $article['author']['name']]);
 
         foreach (['/', '/testimonials', '/services/seo-services'] as $path) {
-            $this->assertStringNotContainsString('Review', json_encode($this->schema($path)));
+            $this->assertStringNotContainsString('"@type":"Review"', json_encode($this->schema($path)));
             $this->assertStringNotContainsString('aggregateRating', json_encode($this->schema($path)));
         }
     }

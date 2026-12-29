@@ -149,7 +149,16 @@ class PageController extends Controller
             ->paginate(12));
         abort_if($page > 1 && $testimonials->isEmpty(), 404);
 
-        return view('pages.testimonials', ['testimonials' => $testimonials, 'indexable' => Testimonial::anyReal()]);
+        $reviewCount = Testimonial::real()->count();
+
+        return view('pages.testimonials', [
+            'testimonials' => $testimonials,
+            'indexable' => $reviewCount > 0,
+            'reviewCount' => $reviewCount,
+            'averageRating' => round((float) Testimonial::real()->avg('rating'), 1),
+            'projectCount' => Project::published()->count(),
+            'members' => TeamMember::published()->ordered()->take(4)->get(),
+        ]);
     }
 
     public function contact(Request $request): View

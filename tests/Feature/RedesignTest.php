@@ -250,6 +250,23 @@ class RedesignTest extends TestCase
         $this->get('/')->assertDontSee($testimonial->client_name);
     }
 
+    public function test_reviews_page_counts_only_real_visible_reviews(): void
+    {
+        $this->get('/testimonials')->assertOk()
+            ->assertSee('images/page-reviews.webp', false)
+            ->assertSee(Testimonial::first()->client_name)
+            ->assertViewHas('projectCount', Project::published()->count())
+            ->assertDontSee('Based on');
+
+        $review = ['client_name' => 'Real Client', 'feedback' => 'Good work', 'is_sample' => false];
+        Testimonial::create([...$review, 'rating' => 5]);
+        $this->get('/testimonials')->assertSee('Based on 1 review')->assertDontSee('Based on 1 reviews');
+
+        Testimonial::create([...$review, 'rating' => 4]);
+        Testimonial::create([...$review, 'rating' => 1, 'is_hidden' => true]);
+        $this->get('/testimonials')->assertSee('4.5 out of 5 stars')->assertSee('Based on 2 reviews');
+    }
+
     public function test_blog_cards_show_picture_category_and_reading_time(): void
     {
         $post = BlogPost::with('category')->firstWhere('slug', 'crm-vs-erp-explained');

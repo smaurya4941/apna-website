@@ -2,8 +2,17 @@
 
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
-**Status, 28 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are live there too. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the client reviews and the cost estimator, then the rest of Phase 8 (launch).
+**Status, 29 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are live there too. We still need our profiles, logins and project details. The old website on Render has not changed.
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the cost estimator, the 404 page and the privacy and terms pages, then the rest of Phase 8 (launch).
+
+## 29 December 2026
+
+### New client reviews page (not yet on the test website)
+
+- New layout: photo header, review cards, a box with our projects and team, and a call to action. The homepage uses the same new cards
+- The average rating and the number of reviews appear by themselves after the first real review. Sample reviews are never counted
+- **For the team:** the five reviews on the website are still samples with invented people. Please collect real reviews, add them in the admin panel under Testimonials, and hide or delete the samples before launch
+- Tested: all 187 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px)
 
 ## 28 December 2026
 

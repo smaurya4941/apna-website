@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -36,10 +37,10 @@ class Testimonial extends Model
         ];
     }
 
-    /** Samples may fill the page while we collect reviews, but search engines should not list them. */
-    public static function anyReal(): bool
+    /** Samples may fill the page while we collect reviews, but they do not count: not for search engines, not for the rating. */
+    public function scopeReal(Builder $query): void
     {
-        return static::query()->where('is_hidden', false)->where('is_sample', false)->exists();
+        $query->where('is_hidden', false)->where('is_sample', false);
     }
 
     public function project(): BelongsTo
