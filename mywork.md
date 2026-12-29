@@ -3,9 +3,16 @@
 By Sachin Maurya. Newest work is at the top. The full plan is in [ROADMAP.md](ROADMAP.md).
 
 **Status, 29 December 2026:** Phases 1 to 7 of 9 are live on the test website. The new design, new logo and the privacy and terms pages are live there too. We still need our profiles, logins and project details. The old website on Render has not changed.
-**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the cost estimator, the 404 page and the privacy and terms pages, then the rest of Phase 8 (launch).
+**Test website:** https://apna.kareonsherbal.com (hidden from Google). **Next:** the new design for the 404 page and the privacy and terms pages, then the rest of Phase 8 (launch).
 
 ## 29 December 2026
+
+### New cost estimator page (not yet on the test website)
+
+- New layout: photo header, one question at a time in a large card with a progress bar, and a navy box with the next steps and our contact details
+- The questions and the price calculation have not changed
+- **For the team:** please check the starting prices and weeks in the admin panel, under Services. The estimate is built on them
+- Tested: all 188 automatic tests pass; checked in a browser from phone (320 px) to large screen (1920 px), from the first question to the sent enquiry
 
 ### New client reviews page (not yet on the test website)
 

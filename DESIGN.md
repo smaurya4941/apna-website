@@ -4,7 +4,7 @@ The look of the public website, since 28 December 2026. The admin panel has its 
 
 **Reference website:** https://nayonacademy.com/html/fexo/index-2.html (Fexo, "IT Solution" homepage). We follow its layout and motion, with our own colours, text and photos. Its pictures and made-up statistics are not used.
 
-**In the new layout:** Home, Services, the page of each service, About, Team, Work, project pages, Contact, client reviews, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** cost estimator, 404 page, privacy policy and terms.
+**In the new layout:** Home, Services, the page of each service, About, Team, Work, project pages, Contact, client reviews, cost estimator, Blog list, blog categories and single articles. **Still in the old layout, with the new colours:** 404 page, privacy policy and terms.
 
 ## Colours
 
@@ -131,6 +131,15 @@ Photo header, heading with the average rating on the right, navy box, review car
 - The reference has a moving slider. This page shows all reviews as a grid, so they can be read in peace
 - `x-card.testimonial` is also the card on the homepage. `x-stars` draws the stars
 - The header photo is `public/images/page-reviews.webp` (Unsplash)
+
+## Cost estimator page
+
+Fexo has no page like this, so it is our own design from the same parts: photo header, the questions in an outlined card like the form on the Contact page, and a navy box beside it.
+
+- One question at a time, with a progress bar. The questions and the calculation are in `resources/js/estimator.js`. The starting price and weeks of a service come from the admin panel, under Services
+- A service without a starting price opens the contact form with that service chosen
+- The navy box says what happens after the estimate and shows our contact details (`partials/contact-details`, only used here)
+- The header photo is `public/images/page-estimator.webp` (Unsplash)
 
 ## Contact page
 

@@ -240,6 +240,13 @@ class RedesignTest extends TestCase
         $this->get('/project-estimator')->assertOk()->assertViewHas('selected', null);
     }
 
+    public function test_estimator_follows_the_new_layout(): void
+    {
+        $this->get('/project-estimator')->assertOk()
+            ->assertSeeInOrder(['images/page-estimator.webp', 'id="estimate-title"', 'x-data="estimator(', 'What happens next', 'Prefer to talk?'], false)
+            ->assertSee(config('company.phone'));
+    }
+
     public function test_homepage_shows_testimonial_changes_at_once(): void
     {
         $testimonial = Testimonial::where('is_featured', true)->orderBy('sort_order')->latest()->first();
